@@ -1,3 +1,4 @@
+import SwiftData
 import SwiftUI
 
 /// The main screen: the app's three main sections in a tab bar (Module 1 design).
@@ -21,4 +22,5 @@ struct ContentView: View {
 
 #Preview {
     ContentView()
+        .modelContainer(for: CityStamp.self, inMemory: true)   // the Passport tab reads stamps with @Query
 }

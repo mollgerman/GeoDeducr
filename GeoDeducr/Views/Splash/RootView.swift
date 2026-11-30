@@ -1,3 +1,4 @@
+import SwiftData
 import SwiftUI
 
 /// The first view of the app. It decides which screen is on show:
@@ -47,4 +48,5 @@ struct RootView: View {
 
 #Preview {
     RootView()
+        .modelContainer(for: CityStamp.self, inMemory: true)   // the Passport tab reads stamps with @Query
 }
