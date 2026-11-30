@@ -4,7 +4,18 @@ Everything a new Claude Code session needs to continue without losing anything. 
 
 ---
 
-## 1. State right now
+## 0. Update, 30 Nov evening (Claude Code session) – read this before §1
+
+- GitHub `main` now also contains, on top of the map v3 (`61d2b82`): WeatherService (`546daa8`), SoundPlayer (`3ee8c04`), splash + onboarding (`34f2d4a`), game summary + timed rounds + pause (`eb3fc6a`), sounds + live weather called from GameViewModel (`fd4ae2b`), and `cities.json` with 15 cities + `docs/MEDIA_TODO.md`. **All of it was written on Windows and was not compiled when written**; the first lab build decides what needs fixing. The parallel plan of §7 has been carried out (agents A–D); §1 and §6 below describe the state *before* it.
+- New files: `Services/WeatherService`, `Services/SoundPlayer`, `Models/CurrentWeather(+ClueText)`, `Models/SoundEffect`, `Models/RoundResult+Preview`, `Views/Splash/` (RootView, SplashView, LaunchState), `Views/Onboarding/` (OnboardingView, OnboardingVideoPage, OnboardingRuleCard), `Views/Components/` (ChunkyButton, PageDots), `Views/Game/` (GameSummaryView, PauseOverlay, CountdownLabel, UnlockClueButton, GameButtonLabel). `GeoDeducrApp` opens `RootView`. `RoundResult.guess`/`distanceKm` are optional (time-out with no pin). `GameMapView` takes `roundsStarted` instead of `roundIndex`.
+- **Map:** only the API usage was checked against Apple's docs. The student's real concern (borders + country names heavy and not good-looking) is still unanswered until it runs on the Mac. Also check: does a double-tap zoom move the pin.
+- **Decisions Claude took to keep moving – the student has not confirmed them:** every revealed clue costs 1,000, automatic ones too (so a time-out guess is worth at most 1,000; Blitz 4,000); clue k arrives at (k−1) × seconds ÷ clues; "Restart" restarts the whole game (design says round), no confirmation; auto-pause when the app leaves the foreground; splash 1.5 s with "Loading…"; rule cards use SF Symbols.
+- **Still missing:** all media files (15 photos, `tutorial.mp4`, `pin_drop/clue_reveal/round_result.m4a`, hello clips; candidates and commands in `docs/MEDIA_TODO.md`, **downloads need the student's OK**); the required "Weather data by Open-Meteo.com" credit in the app; 3.6 leftovers (card flip, pin drop feel); merging `ChunkyButton` and `GameButtonLabel`; lecture PDFs in `docs/lectures/`; teaching + quizzes for everything written on 30 Nov (see LEARNING_LOG).
+- Still open from §4: distance penalty, 1.8 iPhone run, Module 2 assessment date.
+
+---
+
+## 1. State on 30 Nov, before the Claude Code session
 
 | Where | State |
 |---|---|

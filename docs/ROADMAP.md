@@ -79,5 +79,6 @@
 | Before 1 | 22 Nov | Exercise replaced by real models (Part 2) | |
 | 1 | 17 + 22 Nov | 1.1–1.7 written | 1.8 iPhone run open; 22 Nov code not compiled yet |
 | 2 | 22 Nov | 2.1–2.5 written | 2.6 photos open; test in the lab |
-| 3 | | | |
+| 2 (map) | 30 Nov | Map v3 with MKMapView pushed | to compile and judge in the lab |
+| 3 | 30 Nov | 3.1–3.7 written (Claude Code, parallel) | not compiled when written; media files missing (photos, tutorial.mp4, sounds); cities.json has 15 cities |
 | 4 | | | |

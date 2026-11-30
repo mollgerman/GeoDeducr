@@ -70,3 +70,11 @@ Single source of truth between sessions. Read this first in every new session.
 ### 2026-11-30 (home, Windows, Claude session)
 - Map rewritten with UIKit MKMapView (UIViewRepresentable): one MKMultiPolygon for all borders, country names decluttered by displayPriority, satellite imagery, no city names. Not compiled yet: test first at the next lab.
 - Handoff for Claude Code written: CLAUDE.md (rules) + docs/HANDOFF.md (state, decisions, parallel plan, test checklist).
+
+### 2026-11-30 (Claude Code session, during the lab – written on Windows, nothing below compiled when written)
+- Map v3 checked API by API against Apple's documentation (declarations match); pushed for the lab. Whether it is still heavy / good-looking can only be judged on the Mac.
+- Class 3 written in parallel and pushed: WeatherService + CurrentWeather (Open-Meteo, 3.7), SoundPlayer + SoundEffect (3.4), RootView + SplashView + OnboardingView with VideoPlayer and @AppStorage (3.5, splash of 3.6), GameSummaryView + stars, timed rounds with tick(now:), PauseOverlay, small animations (3.1–3.3, 3.6). Sounds and weather are called from GameViewModel.
+- cities.json: 15 cities, facts checked (Paris and Tokyo facts corrected). docs/MEDIA_TODO.md lists candidate photos, greetings and sound effects with licences; nothing downloaded yet.
+- Decisions taken by Claude to keep moving, to confirm: every revealed clue (automatic too) costs 1,000; clues arrive every seconds ÷ clues; Restart restarts the whole game; auto-pause when the app leaves the foreground; splash 1.5 s with "Loading…".
+- Still open: media files (15 photos, tutorial.mp4, 3 sound effects, hello clips), Open-Meteo credit in the app, distance-penalty decision, 1.8 iPhone run, merging ChunkyButton and GameButtonLabel.
+- Not yet taught or quizzed: UIViewRepresentable + Coordinator + delegate, MKMultiPolygon, annotation views; and everything written today (async/await + URLSession, AVAudioPlayer, VideoPlayer, @AppStorage, the timer, transitions).
