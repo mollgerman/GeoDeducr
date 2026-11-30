@@ -32,14 +32,21 @@ final class GameViewModel {
     /// When tick(now:) last ran with the countdown running; nil while it is stopped.
     private var lastTick: Date?
 
+    /// The weather download of the current round, kept so it can be cancelled when the round changes.
+    private var weatherTask: Task<Void, Never>?
+
     private let service: CityService
     private let countryService: CountryService
+    private let weatherService: WeatherService
+    private let soundPlayer = SoundPlayer()
 
     init(mode: GameMode, service: CityService = CityService(),
-         countryService: CountryService = CountryService()) {
+         countryService: CountryService = CountryService(),
+         weatherService: WeatherService = WeatherService()) {
         self.mode = mode
         self.service = service
         self.countryService = countryService
+        self.weatherService = weatherService
     }
 
     // MARK: - Values derived from the state (the View only reads these)
@@ -109,12 +116,14 @@ final class GameViewModel {
     func unlockNextClue() {
         guard canUnlockClue else { return }
         cluesShown += 1
+        soundPlayer.play(.clueReveal)
     }
 
     /// The player tapped the map. The pin can move until the round is scored, but not while paused.
     func placePin(at coordinate: CLLocationCoordinate2D) {
         guard lastResult == nil, !isPaused else { return }
         pin = coordinate
+        soundPlayer.play(.pinDrop)
     }
 
     /// "Confirm guess": scores the pin against the real city.
@@ -211,6 +220,36 @@ final class GameViewModel {
         timeLeft = roundDuration   // the full time again; nil in untimed modes
         lastTick = nil             // the countdown starts with the next tick
         roundsStarted += 1
+        startWeatherDownload()
+    }
+
+    /// Starts downloading the weather for this round's live clue. The round does not wait for it.
+    private func startWeatherDownload() {
+        weatherTask?.cancel()   // the previous round's download is not needed any more
+        weatherTask = nil
+
+        // Blitz picks 2 random clues, so a round may have no live clue: then there is nothing to download.
+        guard let city = currentCity, clues.contains(where: { $0.kind == .live }) else { return }
+        let round = roundsStarted
+        weatherTask = Task {
+            await loadWeather(for: city, round: round)
+        }
+    }
+
+    /// Adds the weather to the live clue when it arrives, e.g. "It's 14°C and cloudy. Local time is 15:40."
+    /// If the download fails (no internet), the clue keeps showing the local time only.
+    private func loadWeather(for city: City, round: Int) async {
+        do {
+            let weather = try await weatherService.currentWeather(latitude: city.latitude,
+                                                                  longitude: city.longitude)
+            // A late answer must not change the clue of another round.
+            guard !Task.isCancelled, round == roundsStarted,
+                  let index = clues.firstIndex(where: { $0.kind == .live }) else { return }
+            let text = CurrentWeather.liveClueText(weather: weather, localTime: city.localTime(at: .now))
+            clues[index] = Clue(kind: .live, text: text)
+        } catch {
+            // WeatherService has already logged the error. The local-time clue stays as it is.
+        }
     }
 
     /// Timed modes: shows every clue whose time has come. Each one lowers the maximum by 1,000,
@@ -221,6 +260,7 @@ final class GameViewModel {
         let cluesDue = min(Int(elapsed / secondsPerClue) + 1, clues.count)
         if cluesDue > cluesShown {
             cluesShown = cluesDue
+            soundPlayer.play(.clueReveal)
         }
     }
 
@@ -231,6 +271,7 @@ final class GameViewModel {
         let result = RoundResult(city: city, guess: pin, cluesShown: cluesShown)
         lastResult = result
         results.append(result)
+        soundPlayer.play(.roundResult)
         Logger.game.info("Round \(self.roundNumber): \(result.score) points")
     }
 }

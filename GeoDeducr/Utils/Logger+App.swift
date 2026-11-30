@@ -8,6 +8,7 @@ extension Logger {
     static let cities = Logger(subsystem: subsystem, category: "Cities")
     static let game = Logger(subsystem: subsystem, category: "Game")
     static let map = Logger(subsystem: subsystem, category: "Map")
-    static let audio = Logger(subsystem: subsystem, category: "Audio")
+    static let weather = Logger(subsystem: subsystem, category: "Weather")
+    static let audio =Logger(subsystem: subsystem, category: "Audio")
     static let onboarding = Logger(subsystem: subsystem, category: "Onboarding")
 }

@@ -28,12 +28,6 @@ struct WeatherService {
         }
     }
 
-    // The service's own logger, built like the ones in Utils/Logger+App.swift.
-    private static let logger = Logger(
-        subsystem: Bundle.main.bundleIdentifier ?? "GeoDeducr",
-        category: "Weather"
-    )
-
     private static let endpoint = "https://api.open-meteo.com/v1/forecast"   // HTTPS only
 
     /// The temperature and weather code at the given coordinates, right now.
@@ -59,7 +53,7 @@ struct WeatherService {
             )
         } catch {
             // Log every failure (no internet, bad status, unexpected JSON), then pass it on to the caller.
-            Self.logger.error("Loading the weather failed: \(String(describing: error))")
+            Logger.weather.error("Loading the weather failed: \(String(describing: error))")
             throw error
         }
     }

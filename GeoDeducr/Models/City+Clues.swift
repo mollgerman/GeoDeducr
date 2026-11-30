@@ -24,7 +24,8 @@ extension City {
     /// One random fact for the kind, or the city's local time for the live clue.
     private func clueText(for kind: ClueKind, now: Date) -> String? {
         switch kind {
-        case .live:      return localTimeText(at: now)
+        // No weather yet: GameViewModel adds it to this clue when the download arrives.
+        case .live:      return CurrentWeather.liveClueText(weather: nil, localTime: localTime(at: now))
         case .geography: return facts.geography.randomElement()
         case .language:  return facts.language.randomElement()
         case .food:      return facts.food.randomElement()
@@ -32,10 +33,10 @@ extension City {
         }
     }
 
-    /// e.g. "Local time is 15:40." The live weather joins this clue in step 3.7.
-    private func localTimeText(at date: Date) -> String {
+    /// The city's clock time, e.g. "15:40". CurrentWeather.liveClueText builds the clue sentence from it.
+    func localTime(at date: Date) -> String {
         var style = Date.FormatStyle(date: .omitted, time: .shortened)   // e.g. 15:40 or 3:40 PM
         style.timeZone = TimeZone(identifier: timeZone) ?? .current       // the city's clock, not ours
-        return "Local time is \(date.formatted(style))."
+        return date.formatted(style)
     }
 }
