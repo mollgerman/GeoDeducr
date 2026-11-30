@@ -4,7 +4,8 @@ import SwiftUI
 /// While it is on screen the ViewModel's countdown is stopped.
 struct PauseOverlay: View {
     let viewModel: GameViewModel
-    /// "Quit to Home": GameView asks "Quit this game?" before it closes the game.
+    /// "Quit to Home": GameView closes the game. Pausing first and then choosing Quit is
+    /// already a deliberate two-step action, so there is no extra "Are you sure?" alert.
     let onQuit: () -> Void
 
     var body: some View {

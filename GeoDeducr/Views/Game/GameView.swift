@@ -8,7 +8,6 @@ struct GameView: View {
     /// for as long as the screen is open, so the game is not reset when HomeView redraws.
     @State var viewModel: GameViewModel
 
-    @State private var isConfirmingQuit = false
     @Environment(\.dismiss) private var dismiss
     /// Active while the app is in front and in use; inactive or background when the player leaves it.
     @Environment(\.scenePhase) private var scenePhase
@@ -44,32 +43,30 @@ struct GameView: View {
                 viewModel.pause()
             }
         }
-        .alert("Quit this game?", isPresented: $isConfirmingQuit) {
-            Button("Quit", role: .destructive) { dismiss() }
-            Button("Keep playing", role: .cancel) { }
-        } message: {
-            Text("Your points from this game will be lost.")
-        }
     }
 
-    /// The map with the clue panel under it, the pause button, and the pause card while paused.
+    /// The full-screen map with the clue drawer over its bottom, the pause button,
+    /// and the pause card while paused.
     private var gameScreen: some View {
-        GameMapView(
-            countries: viewModel.countries,
-            pin: viewModel.pin,
-            result: viewModel.lastResult,
-            roundsStarted: viewModel.roundsStarted,
-            onTap: { viewModel.placePin(at: $0) }
-        )
-        .safeAreaInset(edge: .bottom) {
-            CluePanel(viewModel: viewModel)
-                .padding(.horizontal, 12)
-                .padding(.bottom, 8)
+        ZStack(alignment: .topLeading) {
+            GameMapView(
+                countries: viewModel.countries,
+                pin: viewModel.pin,
+                result: viewModel.lastResult,
+                roundsStarted: viewModel.roundsStarted,
+                onTap: { viewModel.placePin(at: $0) }
+            )
+            // The map fills the whole screen: behind the status bar and behind the drawer below.
+            .ignoresSafeArea()
+
+            pauseButton   // stays inside the safe area, under the status bar
         }
-        .overlay(alignment: .topLeading) { pauseButton }
+        // safeAreaInset puts the drawer at the bottom, over the map, and adds its height to the
+        // safe area, so the map knows which part of it is covered.
+        .safeAreaInset(edge: .bottom) { bottomControls }
         .overlay {
             if viewModel.isPaused {
-                PauseOverlay(viewModel: viewModel, onQuit: { isConfirmingQuit = true })
+                PauseOverlay(viewModel: viewModel, onQuit: { dismiss() })
                     .transition(.opacity)
             }
         }
@@ -77,6 +74,27 @@ struct GameView: View {
         .task {
             await runCountdown()
         }
+    }
+
+    /// "Confirm guess" floating above the clue drawer (as in the Figma design).
+    /// The button only exists once there is a pin to confirm.
+    private var bottomControls: some View {
+        VStack(spacing: 10) {
+            if viewModel.canConfirmGuess {
+                Button {
+                    viewModel.confirmGuess()
+                } label: {
+                    GameButtonLabel(title: "Confirm guess")
+                }
+                .buttonStyle(.plain)
+                .padding(.horizontal, 60)
+                .transition(.opacity)
+            }
+            CluePanel(viewModel: viewModel)
+        }
+        .padding(.horizontal, 12)
+        .padding(.bottom, 8)
+        .animation(.default, value: viewModel.canConfirmGuess)   // the button fades in when the pin is placed
     }
 
     /// Drives the countdown of the timed modes. The rules are in GameViewModel.tick(now:);

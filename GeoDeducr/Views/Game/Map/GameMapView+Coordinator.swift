@@ -114,10 +114,11 @@ extension GameMapView {
                                         width: margin * 2, height: margin * 2)
             }
 
-            // The big bottom padding keeps the pin and the city above the clue panel.
+            // edgePadding = extra space around the rectangle, so the markers are not at the very edge.
+            // The clue drawer is added with safeAreaInset, so it is part of the map's safe area.
             mapView.setVisibleMapRect(
                 visibleRect,
-                edgePadding: UIEdgeInsets(top: 120, left: 60, bottom: 380, right: 60),
+                edgePadding: UIEdgeInsets(top: 60, left: 50, bottom: 40, right: 50),
                 animated: animatesMap
             )
         }
