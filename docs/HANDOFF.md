@@ -11,7 +11,15 @@ Everything a new Claude Code session needs to continue without losing anything. 
 - **Map:** only the API usage was checked against Apple's docs. The student's real concern (borders + country names heavy and not good-looking) is still unanswered until it runs on the Mac. Also check: does a double-tap zoom move the pin.
 - **Decisions Claude took to keep moving – the student has not confirmed them:** every revealed clue costs 1,000, automatic ones too (so a time-out guess is worth at most 1,000; Blitz 4,000); clue k arrives at (k−1) × seconds ÷ clues; "Restart" restarts the whole game (design says round), no confirmation; auto-pause when the app leaves the foreground; splash 1.5 s with "Loading…"; rule cards use SF Symbols.
 - **Still missing:** all media files (15 photos, `tutorial.mp4`, `pin_drop/clue_reveal/round_result.m4a`, hello clips; candidates and commands in `docs/MEDIA_TODO.md`, **downloads need the student's OK**); the required "Weather data by Open-Meteo.com" credit in the app; 3.6 leftovers (card flip, pin drop feel); merging `ChunkyButton` and `GameButtonLabel`; lecture PDFs in `docs/lectures/`; teaching + quizzes for everything written on 30 Nov (see LEARNING_LOG).
-- Still open from §4: distance penalty, 1.8 iPhone run, Module 2 assessment date.
+- Still open from §4: 1.8 iPhone run, Module 2 assessment date.
+
+### Later on 30 Nov (same session, after the lab build)
+- The student built and ran everything up to `753d0c9` on the lab Mac: map v3, Class 3 code, drawer, palette colours. "Looks good."
+- **Decisions confirmed by the student (30 Nov):** distance penalty stays **0.4 points per km** beyond 25 km; a time-out guess is **capped** (every revealed clue costs 1,000, automatic ones too); the pause card's button **restarts the whole game**; "Quit to Home" has **no second confirmation**; downloads from **Wikimedia Commons are approved**.
+- Changed after the build (uncompiled when written): full-screen map with the clue drawer added by `safeAreaInset` (handle to minimize it), "Confirm guess" floating above the drawer, HUD pills (countdown, max points) at the top of the map, clue progress bar and dots, clue icons (`ClueKind+Style`), Open-Meteo credit on the live clue, `ChunkyButton` replaces `GameButtonLabel`, `StorageKey` for UserDefaults keys, app locked to light mode in `RootView`.
+- **Reminder for the student (asked on 30 Nov): check Epidemic Sound for the sound effects.** Before using it, check that its licence allows bundling audio inside an app and that it fits the lecturer's W3 source rules; otherwise use the CC0 Freesound candidates in `docs/MEDIA_TODO.md`.
+- Running at the time of writing: Class 4 (saving + Passport, Settings), media downloads from Wikimedia Commons, and a three-part adversarial review (Apple API correctness; lecturer rules + requirements; UX/UI). Their results are in the commits and notes that follow this one.
+- Found missing while re-reading the requirements: **no app icon**, **no LICENSE file**, **no test target** (Module 3), bundle identifier still the template placeholder, the project still allows iPad/landscape, the Daily mode says "Same 5 cities for everyone" but picks random cities, the design promised about 100 cities (the app has 15).
 
 ---
 
