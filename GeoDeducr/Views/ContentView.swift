@@ -1,6 +1,7 @@
 import SwiftUI
 
-/// The root view: the app's three main sections in a tab bar (Module 1 design).
+/// The main screen: the app's three main sections in a tab bar (Module 1 design).
+/// RootView shows it after the splash and the onboarding.
 struct ContentView: View {
     var body: some View {
         TabView {
