@@ -1,0 +1,185 @@
+# GeoDeducr – handoff (2026-11-30)
+
+Everything a new Claude Code session needs to continue without losing anything. Rules and environment are in `/CLAUDE.md`; the plan is `docs/ROADMAP.md`; lecturer rules `docs/PROFESSOR_RULES.md`; progress `docs/LEARNING_LOG.md`.
+
+---
+
+## 1. State right now
+
+| Where | State |
+|---|---|
+| GitHub `main` | `58a7669` "map modifications in lab" (23 Nov, lab). Before it: `53701a6` game screen, `65683b5` service + ViewModel, `947c035` models + cities.json, `3285bd9` tab bar, `36f96ac` home view |
+| Windows clone (`C:\Users\German Moll\source\repos\GeoDeducr`) | at `58a7669` **plus uncommitted changes**: the new MKMapView map (`GeoDeducr/Views/Game/Map/*` 5 files, `GameView.swift` simplified, old `Views/Game/GameMapView.swift` moved into `Map/`), and this handoff (`CLAUDE.md`, `docs/HANDOFF.md`). Other "M" files are only CRLF line endings (`git diff --ignore-cr-at-eol` is empty for them) |
+| Lab Mac | at `58a7669` |
+
+**First actions in the new session**
+1. `git status`, `git diff --ignore-cr-at-eol --stat`: confirm only the map files + handoff differ.
+2. Commit: `Draw the game map with MKMapView: one border overlay, decluttered country names` (+ a separate commit `Add Claude handoff and project instructions`). Push.
+3. Ask the student: **next lab date**, **Module 2 assessment date (class 12)**, **did step 1.8 (run on iPhone) happen**, and **distance-penalty decision** (§4).
+4. The map rewrite has **never been compiled**. It's the first thing to build and test at the next lab (§8).
+
+---
+
+## 2. Architecture (MVVM, by layer)
+
+```
+GeoDeducr/
+├── GeoDeducrApp.swift            @main → WindowGroup → ContentView
+├── Info.plist                    UIAppFonts (Nunito-SemiBold/Bold/ExtraBold/Black.ttf, LuckiestGuy-Regular.ttf)
+├── Assets.xcassets               Color Sets (generated symbols Color.x): Cream Wood accent brand brandAccent
+│                                 feedbackDanger/Success/Warning ground modeBlitz/Classic/Daily/Hints/Speed Fill+Lip
+│                                 modeDailyText outline skyBottom skyTop surfaceBoard surfaceCard surfaceLip
+│                                 textOnBoard textPrimary textSecondary. NO city photos yet.
+├── Models/
+│   ├── GameMode.swift            enum daily/classic/speedRun/fewHints/blitz: title, subtitle, clueCount (5/5/5/3/2),
+│   │                             secondsPerRound (60/nil/30/nil/15), icon (SF Symbol). CaseIterable, Identifiable
+│   ├── ClueKind.swift            enum live/geography/language/food/famousFor (Int raw 0–4 = reveal order), title
+│   ├── Clue.swift                kind + text, id = kind
+│   ├── CityFacts.swift           Codable lists: geography, language, food, famousFor
+│   ├── City.swift                Codable: id, name, country, latitude, longitude, timeZone, photo, helloAudio?, funFact, facts; coordinate
+│   ├── City+Clues.swift          makeClues(for:now:): one random fact per kind; fewHints = first 3; blitz = 2 random in order;
+│   │                             live clue = "Local time is HH:MM." (Date.FormatStyle with the city's TimeZone)
+│   ├── Scoring.swift             caseless enum: maxPointsPerRound 5,000; −1,000 per extra clue; full points ≤ 25 km;
+│   │                             penaltyPerKm 0.4 (DECISION PENDING, see §4)
+│   ├── RoundResult.swift         city, guess, distanceKm (CLLocation.distance/1000), maxPoints, penalty, score ≥ 0; id UUID
+│   └── Country.swift             name, labelCoordinate, labelRank (2–7), outlines [[CLLocationCoordinate2D]]
+├── Services/
+│   ├── CityService.swift         loads Resources/cities.json (Bundle + JSONDecoder .convertFromSnakeCase), throws LoadError
+│   └── CountryService.swift      loads Resources/countries.geojson with MKGeoJSONDecoder; Properties via CodingKeys (NAME, LABEL_X, LABEL_Y, LABELRANK)
+├── ViewModels/
+│   └── GameViewModel.swift       @MainActor @Observable final. State: cities (5 random), roundIndex, clues, cluesShown, pin,
+│                                 lastResult, results, errorMessage, countries. Derived: currentCity, roundNumber,
+│                                 visibleClues, canUnlockClue, currentMaxPoints, canConfirmGuess, isLastRound, totalScore.
+│                                 Actions: startGame(), unlockNextClue(), placePin(at:), confirmGuess(), nextRound().
+│                                 Countries load failure is only logged (borders are decoration).
+├── Utils/
+│   ├── Theme.swift               Font.gdLogo (LuckiestGuy 52), gdLargeTitle (Nunito-Black 34), gdTitle1 28 / gdTitle2 22 /
+│   │                             gdTitle3 20 / gdHeadline 17 (ExtraBold), gdBody 17 / gdCallout 16 (SemiBold),
+│   │                             gdSubheadline 15 / gdFootnote 13 (Bold), gdCaption 12 (ExtraBold); all relativeTo: Dynamic Type
+│   └── Logger+App.swift          Logger.cities / .game / .map (subsystem = bundle id)
+├── Resources/                    Fonts/ (5 ttf), cities.json (5 cities: paris, wroclaw, tokyo, lisbon, buenos-aires), countries.geojson (Natural Earth 1:110m, 177 countries, public domain)
+└── Views/
+    ├── ContentView.swift         TabView: Tab Home (house.fill), Passport (book.closed.fill), Settings (gearshape.fill); .tint(Color.accent)
+    ├── LogoView.swift            "Geo"(brandAccent) + "Deducr"(brand), Luckiest Guy, 4 hard shadows = outline + lip
+    ├── Components/               ChunkyBackground (ViewModifier + .chunkyBackground), ModeCard, GameMode+Style (fill/lip/textColor), SkyBackground (gradient, sun, lawn)
+    ├── Home/                     HomeView (@State selectedMode → fullScreenCover(item:) → GameView(viewModel: GameViewModel(mode:))), ModeBoard (@Binding selectedMode, wooden board, nails), ScorePanel (sample 999,999)
+    ├── Game/                     GameView (error state, map, CluePanel in safeAreaInset(edge: .bottom), quit ✕ + alert), CluePanel (round header, ★ max points, newest/all clues, Unlock −1,000, Confirm guess), ClueCard, RoundResultView (photo placeholder, km, breakdown, Next round / Back to Home)
+    │   └── Map/                  GameMapView (UIViewRepresentable around MKMapView), GameMapView+Coordinator (MKMapViewDelegate, tap, sync), CountryLabelAnnotation, CountryLabelView, GameMarkerAnnotation
+    ├── Passport/PassportView     placeholder ContentUnavailableView
+    └── Settings/SettingsView     placeholder ContentUnavailableView
+docs/  ROADMAP.md, PROFESSOR_RULES.md, LEARNING_LOG.md, CREDITS.md, HANDOFF.md, GeoDeducr/ (Module 1 PDF, .fig, 13 screenshots), swiftfiddle/ (old practice exercise, outside the build)
+```
+
+Not yet existing: SoundPlayer, Onboarding, Splash, GameSummary, Pause, timer, WeatherService, persistence (SwiftData), Passport, Settings content, tests.
+
+---
+
+## 3. Design decisions already taken (don't re-open without the student)
+
+1. Folder names follow the lecturer: `Models` (not Apple's `Model`). `ContentView` keeps Apple's template name. `MyApp` was renamed `GeoDeducrApp`.
+2. Home is the **first** tab (Figma had Passport left, Home middle; design text lists Home first).
+3. `GameView` receives its ViewModel as `@State var viewModel` (lecturer's W5 "Good MVVM" pattern); `@State` keeps the first instance.
+4. Clue panel = bottom panel (`safeAreaInset`), **not** a draggable sheet (sheet over fullScreenCover complicates dismiss). Noted in ROADMAP 2.4.
+5. Clue order: live → geography → language & culture → food → famous for (vague → revealing). Live clue = local time; live weather comes in 3.7.
+6. **Map (final, after a long investigation, §5):** satellite imagery, **country borders + country names**, **no city names, no city dots, no subdivisions**. Zoom minimum **5 km** (student changed it from 1,500 km so players can find the city on the satellite).
+7. Media licensing: lecture W3 says "NC – an app with ads or paid features is commercial → avoid NC". GeoDeducr is free with no ads, so **NC is acceptable** (prefer non-NC). ND not allowed. Credits in `docs/CREDITS.md`.
+
+---
+
+## 4. Open decisions (ask the student)
+
+- **Distance penalty**: currently 0.4 pt/km beyond 25 km (412 km → −155, matches the design doc example −150). Problem raised: choosing Warsaw instead of Wrocław (~300 km) costs only ~110 points, so a wrong deduction scores almost like a right one. Option discussed: steeper, e.g. **2 pt/km** (Warsaw vs Wrocław ≈ −550) or a fixed penalty beyond 25 km. One constant in `Models/Scoring.swift`. Not decided.
+- Stars thresholds from the design doc: 1★ ≥ 5,000, 2★ ≥ 12,000, 3★ ≥ 20,000 (verify in the PDF).
+- Whether 1.8 (iPhone run) was done; bundle id + Team.
+
+---
+
+## 5. The map: what was tried and why the current design
+
+- v1 (22 Nov): SwiftUI `Map` + `MapReader` tap-to-pin + `MapCameraBounds` + `.mapStyle(.imagery)`. Worked.
+- v2 (23 Nov): + Natural Earth borders as ~290 `MapPolygon`s + country names as SwiftUI `Annotation`s (zoom-dependent by label rank). **App froze** (button stays pressed, satellite never loads). Also: `.annotationTitles(.hidden)` is a **MapContent** modifier, not a View modifier (compile error fixed); `.automatic` camera frames all content (whole world with borders), so a custom framing rect was needed.
+- Research: many separate MapKit overlays are a known performance problem; Apple's answer is **one `MKMultiPolygon` + `MKMultiPolygonRenderer`**, which **SwiftUI's Map cannot take** (Apple Frameworks Engineer, forum thread 756877) → only UIKit's `MKMapView`.
+- Rejected: Apple standard/hybrid styles (always show city names; no option to hide only city labels); InteractiveMap / FSInteractiveMap SVG libraries (tap gives region id, **no lat/lon**, so km scoring impossible); **Mapbox** (proprietary Terms of Service since Dec 2020 → breaks lecturer's MIT/BSD/Apache rule; needs access token in a public repo; mandatory wordmark + telemetry opt-out); own `Canvas` map (no satellite imagery); **MapLibre + EOX Sentinel-2 cloudless** (possible: BSD engine, EOX CC BY-NC-SA acceptable, but third-party SDK + 2 online services (imagery + label glyphs) and not Apple docs). Student prefers Apple-official.
+- **v3 (30 Nov, current, uncompiled):** `GameMapView: UIViewRepresentable` around `MKMapView`:
+  - `preferredConfiguration = MKImageryMapConfiguration()` (satellite, no labels), `cameraZoomRange` min 5,000 m, compass hidden, region = world (center 30,10; span 100×140).
+  - Coordinator (`MKMapViewDelegate`): `UITapGestureRecognizer` → `mapView.convert(_:toCoordinateFrom:)` → `onTap` → `viewModel.placePin(at:)`; borders added once as **one `MKMultiPolygon`** (white 0.8 alpha, 1 pt, clear fill) at `.aboveLabels`; one `CountryLabelAnnotation` per country, view `CountryLabelView` (UILabel Nunito-ExtraBold 12 white + shadow, `collisionMode = .rectangle`, `isEnabled = false`, `displayPriority = 1000 − rank×100`); pin = `GameMarkerAnnotation(.guess)` red `mappin`, moved by setting `coordinate`; result = green `star.fill` marker + dashed `MKPolyline` (outline colour, 3 pt, [8,6]) + `setVisibleMapRect(line rect inset −50,000, edgePadding top 120 / sides 60 / **bottom 380** for the panel)`; new round → back to world region. Markers `displayPriority = .required`.
+  - `GameView` passes plain values: `GameMapView(countries:pin:result:roundIndex:onTap:)`; all SwiftUI camera code removed.
+  - Things to verify at compile: `MKMapView.CameraZoomRange(minCenterCoordinateDistance:)` is failable (assigned to an IUO property, should be fine); `required init?(coder:) { return nil }` in CountryLabelView; MKPointAnnotation subclasses calling `super.init()`; label collision behaviour; marker titles; tap on a label must still drop a pin.
+  - If it's still slow on device: only add labels with rank ≤ 4, or skip borders below a zoom level.
+
+---
+
+## 6. Roadmap status (details in docs/ROADMAP.md)
+
+| Step | Status |
+|---|---|
+| Class 1 (1.1–1.7) | ✅ done and tested in lab 23 Nov |
+| 1.8 run on iPhone + smallest/largest simulator | ❓ ask |
+| Homework A models + cities.json | ✅ (5 cities; needs 15) |
+| Class 2 (2.1–2.5) | ✅ tested 23 Nov (map v1) |
+| Map polish (borders + names) | ⏳ v3 written, untested |
+| **2.6 15 city photos** + CREDITS | ❌ |
+| Homework B: stars + timer logic, tutorial video (OBS screen recording), sound effects | ❌ |
+| **Class 3**: 3.1 GameSummaryView, 3.2 timed modes, 3.3 pause overlay, 3.4 SoundPlayer, 3.5 onboarding with VideoPlayer + @AppStorage, 3.6 animations (splash globe, clue reveal, pin drop, symbolEffect, score count-up), 3.7 WeatherService (Open-Meteo, loading/error, fallback local time) | ❌ (Class 3 is now due) |
+| Homework C: Module 2 PDF (structure, MVVM layers, file per requirement, screen map, credits) | ❌ |
+| Class 4: 4.1 SwiftData + @AppStorage, 4.2 Passport (stats, LazyVGrid stamps, Picker, NavigationStack → City detail, Hear hello, empty state), 4.3 Settings (Form, sound/units/replay tutorial/reset with confirmationDialog, Acknowledgements), 4.4 polish + rules check + remove #Playground, 4.5 reinstall on iPhone (free Apple ID = 7 days), PDF, zip, Teams | ❌ |
+| Module 3: Swift Testing on GameViewModel / Scoring / City+Clues / stars, ⌘U, screenshots | ❌ |
+
+Cut list (in order, if behind): 1 Daily "same cities for everyone", 2 Share emoji grid, 3 Passport List view, 4 pause blur + timer pulse, 5 live weather (keep local time).
+
+Course requirement coverage: images → 15 city photos (2.6); video → tutorial.mp4 in onboarding (3.5); audio → SoundPlayer (sound effects + hello clips) (3.4); animations (3.6 + map markers); device run (1.8, 4.5).
+
+---
+
+## 7. Parallel work plan for Claude Code (no stepping on each other)
+
+Use **one git worktree + branch per agent** (`git worktree add ../gd-<name> -b <name>` from the commit that contains the map v3), and **strict file ownership**. Merge order: D content → B multimedia → A game flow → C weather (C last because its integration touches GameViewModel). Each agent commits small "Add/Fix/Update" commits and ends with: files changed, teaching explanation with Apple doc URLs, 5 quiz questions, risks to check at compile. There is no compiler on Windows: every API must be checked against developer.apple.com (append `.md` to doc URLs), and code re-read for typos/imports/labels.
+
+| Agent | Owns (may edit/create) | Must NOT touch |
+|---|---|---|
+| **A – game flow** (3.1, 3.2, 3.3, game part of 3.6, Homework B stars/timer) | `ViewModels/GameViewModel.swift`, `Models/Scoring.swift` (+ new Models files), `Views/Game/**` incl. `Map/` | Home, Settings, Passport, App/ContentView, Services, cities.json, Assets, City+Clues.swift |
+| **B – multimedia shell** (3.4 SoundPlayer, 3.5 onboarding, splash part of 3.6) | new files in `Services/` (SoundPlayer only), `Views/Onboarding/`, `Views/Splash/`, new files in `Views/Components/`; edit `GeoDeducrApp.swift`, `Views/ContentView.swift`, `Utils/Logger+App.swift` | Views/Game, Views/Home, ViewModels, Models, cities.json, Assets |
+| **C – live weather** (3.7) | new `Services/WeatherService.swift`, new `Models/CurrentWeather.swift` (+ a pure text-formatting function in a new Models file); integration into GameViewModel/City+Clues only **after A is merged** | everything else |
+| **D – content & media** (2.6, cities to 15, hello audio, sound effects, CREDITS) | `Resources/cities.json`, `Resources/Audio/**`, `Assets.xcassets/<city>.imageset`, `docs/CREDITS.md`, `docs/MEDIA_TODO.md` | all Swift files |
+
+Shared file names agreed between agents: video `tutorial.mp4` (Resources/); sound effects `pin_drop.m4a`, `clue_reveal.m4a`, `round_result.m4a` (Resources/Audio/); greetings `hello_<cityid>.m4a` referenced by `hello_audio` in cities.json (`SoundEffect` enum in SoundPlayer: pinDrop = "pin_drop", clueReveal = "clue_reveal", roundResult = "round_result"); photos = asset name equal to the city `id`. UserDefaults keys: `isSoundOn` (default true), `hasSeenOnboarding`.
+
+### Agent A brief
+Implement 3.1, 3.2, 3.3 and the game-screen part of 3.6 following the Module 1 PDF (`pdftotext -layout docs/GeoDeducr/IOS_288388_GeoDeducr_2026.pdf -`: modes, Pause, Round result, Game summary, transitions, accessibility).
+1. **Game summary**: after round 5 → `GameSummaryView`: stars (rule as a static func in Scoring, thresholds from the PDF: 5,000 / 12,000 / 20,000), total, list of the 5 rounds (city, km, points), "Play again" (same mode) and "Home". ViewModel gets e.g. `isGameOver`, `stars`, `restartGame()`.
+2. **Timed modes** (Daily 60 s, Speed run 30 s, Blitz 15 s): countdown in the panel header; behaviour at time-out and any clue auto-reveal exactly as the PDF says (if a pin exists score it, else 0, unless the PDF says otherwise). Testable timing in the ViewModel (`roundDeadline: Date?` / `tick(now:)`), driven from the View by `TimelineView(.periodic(from:by:))` or a `.task` loop with `Task.sleep(for:)`. Stops while paused and after the result. Last 10 s in `.feedbackDanger`.
+3. **Pause**: pause button (pause.fill) replaces ✕ → `PauseOverlay` (`.ultraThinMaterial`): Resume, Restart, Quit to Home (existing confirmation alert). Pause freezes the timer.
+4. **Animations**: clue insertion transition, score count-up with `.contentTransition(.numericText())`, `MKMarkerAnnotationView.animatesWhenAdded = true`; respect `accessibilityReduceMotion`.
+
+### Agent B brief
+1. **`Services/SoundPlayer.swift`**: class wrapping `AVAudioPlayer` (AVFAudio), `play(_:)` by name from the bundle, keeps the current player alive, logs missing files/errors, respects `isSoundOn`, audio session category chosen and justified from Apple docs (e.g. `.ambient`: mixes with music, respects the silent switch), `enum SoundEffect: String`. Don't wire into game screens; document where A/the student should call it (pin placed, clue unlocked, result shown, "Hear hello").
+2. **Onboarding** (`Views/Onboarding/`): paged `TabView` `.tabViewStyle(.page)`: page 1 `VideoPlayer` with `AVPlayer` from `tutorial.mp4` (placeholder if missing), rule cards from the PDF, "Let's play". Shown once via `@AppStorage("hasSeenOnboarding")`; Settings can replay by resetting the flag.
+3. **Splash** (`Views/Splash/SplashView.swift`): SkyBackground + LogoView + spinning `globe.europe.africa.fill` (no spin with Reduce Motion) + "Loading…", ~1.5 s, then onboarding (first launch) or the tabs. Small launch-state enum in the root view.
+
+### Agent C brief
+`WeatherService` with `URLSession` async/await against **Open-Meteo** (`https://api.open-meteo.com/v1/forecast?latitude=…&longitude=…&current=temperature_2m,weather_code`; no key; verify current API + terms/attribution on open-meteo.com and add to CREDITS), `Codable` response model, HTTP status check, errors thrown and logged, a pure function turning (weather?, local time) into the live clue text, e.g. "It's 14°C and cloudy. Local time is 15:40." (WMO weather codes → words), fallback to local time only. Loading/error states as in W5. Integration after A: fetch at round start (`.task`/async in the ViewModel), replace clue 1 text when it arrives; never block the round.
+
+### Agent D brief
+1. cities.json → **15 cities** across continents (keep the 5; e.g. New York, Cairo, Sydney, Rio de Janeiro, Mumbai, Rome, Istanbul, Cape Town, Mexico City, Seoul); same schema (snake_case, 4-decimal coordinates, IANA time zone, photo = id, hello_audio only if the file exists); ≥2 geography, ≥2 language (greeting + currency), ≥1 food, ≥1 famous_for; clues never name city or country; early clues genuinely ambiguous; **fact-check every fact** (and the existing 5); validate JSON.
+2. One photo per city from Wikimedia Commons (API `action=query&prop=imageinfo&iiprop=url|extmetadata&iiurlwidth=1200`) or Openverse: landmark/skyline, no recognizable people, CC0/PD/CC BY/CC BY-SA; JPEG ~1200 px, quality ~80, **metadata stripped**; asset `Assets.xcassets/<id>.imageset/` (+ Contents.json in Apple's format).
+3. Greetings `hello_<id>.m4a` from Wikimedia Commons pronunciation recordings (Lingua Libre), converted to AAC with ffmpeg; 3 CC0/CC BY sound effects.
+4. `docs/CREDITS.md` rows (TASL + license URL + date + file path); check Nunito (OFL) and Luckiest Guy licenses on Google Fonts. Tutorial video row = own recording.
+5. Anything blocked → `docs/MEDIA_TODO.md` with direct URLs, target names and conversion commands.
+
+---
+
+## 8. Next lab test checklist
+
+1. Pull; open **GeoDeducr.xcodeproj**; iPhone simulator; ⇧⌘K; ⌘B (send screenshots of the first error).
+2. Game: satellite loads; thin white borders; country names, more when zooming, never overlapping; zoom stops at ~5 km; tapping a country name still drops the pin; Confirm → green star + dashed line, camera shows both above the panel; Next round → back to world; Few hints max 3 clues, Blitz 2; ✕ → alert. Console: "Loaded 5 cities", "Loaded 177 country outlines", "Round N: … points".
+3. Performance smooth when panning (Simulator and iPhone).
+4. Step 1.8: Signing & Capabilities → Team (Apple Account), real bundle id, Developer Mode on the iPhone, run. Check iPhone 13 mini and a Pro Max simulator.
+5. Commit + push from Xcode.
+
+---
+
+## 9. Teaching record (quizzes already done)
+
+Part 1 (tabs, @Binding, fullScreenCover(item:), Button vs onTapGesture, ContentUnavailableView, git rm --cached), Part 2 (optionals in Codable, convertFromSnakeCase, model without SwiftUI, computed property, ClueKind order, Clue id), Part 3 (throws + do/catch, private(set), scoring example 3 clues + 412 km = 2,845, Few hints prefix(3), caseless enum namespace, time zone formatting), Part 4 (MapProxy convert, imagery style, MapCameraBounds, @Observable child as plain property, missing asset placeholder, .task start once), map polish (why custom borders, CodingKeys, borders failure only logged, .automatic framing). **Not yet taught:** `UIViewRepresentable` + Coordinator + delegate pattern, MKMultiPolygon/renderers, annotation views, displayPriority/collision; teach and quiz these before the defence.
+
+Lecture slides (W2 devices/UI-UX, W3 multimedia/copyright, W4 Xcode rules/structure/MVVM/Git, W5 Swift basics/core libraries) were uploaded in the claude.ai chat; their rules are summarised in `docs/PROFESSOR_RULES.md`. Ask the student to copy the PDFs into `docs/lectures/` so Claude Code can read them.

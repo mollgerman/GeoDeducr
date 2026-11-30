@@ -64,3 +64,9 @@ Single source of truth between sessions. Read this first in every new session.
 - Quizzes for parts 1–3 done.
 - Still open: 1.8 iPhone run, 2.6 the 15 photos (+ CREDITS.md), cities.json to 15 cities, delete empty GeoDeducr/Model folder.
 
+### 2026-11-23 (lab, class 2 test)
+- Classes 1 + 2 built and tested after opening the .xcodeproj (not the folder). Added Natural Earth borders + country names to the SwiftUI Map: app froze (too many MapPolygons). Zoom minimum changed to 5 km.
+
+### 2026-11-30 (home, Windows, Claude session)
+- Map rewritten with UIKit MKMapView (UIViewRepresentable): one MKMultiPolygon for all borders, country names decluttered by displayPriority, satellite imagery, no city names. Not compiled yet: test first at the next lab.
+- Handoff for Claude Code written: CLAUDE.md (rules) + docs/HANDOFF.md (state, decisions, parallel plan, test checklist).
