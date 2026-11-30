@@ -1,0 +1,28 @@
+import SwiftUI
+import MapKit
+
+/// The player's pin (red) or the real city (green star), shown as a marker balloon.
+final class GameMarkerAnnotation: MKPointAnnotation {
+    enum Kind {
+        case guess
+        case city
+    }
+
+    let kind: Kind
+
+    init(kind: Kind, coordinate: CLLocationCoordinate2D, title: String) {
+        self.kind = kind
+        super.init()
+        self.coordinate = coordinate
+        self.title = title
+    }
+
+    /// Our design-system colours, converted from SwiftUI's Color to UIKit's UIColor.
+    var tint: UIColor {
+        kind == .guess ? UIColor(Color.feedbackDanger) : UIColor(Color.feedbackSuccess)
+    }
+
+    var symbolName: String {
+        kind == .guess ? "mappin" : "star.fill"
+    }
+}
