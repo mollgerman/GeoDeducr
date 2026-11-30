@@ -16,14 +16,17 @@ struct HomeView: View {
 
     var body: some View {
         ScrollView {    // scrolls on small iPhones (SE, mini), no bounce when everything fits
-            VStack(spacing: 20) {
-                LogoView()
-                tagline
+            VStack(spacing: 16) {
+                VStack(spacing: 4) {   // the tagline sits right under the logo
+                    LogoView()
+                    tagline
+                }
                 ModeBoard(selectedMode: $selectedMode)   // $ = pass a Binding, not a copy
                 ScorePanel(score: totalScore)
             }
             .padding(.horizontal, 20)
-            .padding(.vertical, 24)
+            .padding(.top, 8)
+            .padding(.bottom, 16)
         }
         .scrollBounceBehavior(.basedOnSize)
         .background { SkyBackground() }

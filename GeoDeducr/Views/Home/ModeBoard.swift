@@ -13,7 +13,7 @@ struct ModeBoard: View {
     @Binding var selectedMode: GameMode?
 
     var body: some View {
-        VStack(spacing: 12) {
+        VStack(spacing: 10) {
             Text("Choose a mode")
                 .font(.gdTitle2)
                 .foregroundStyle(Color.textOnBoard)
@@ -38,8 +38,8 @@ struct ModeBoard: View {
             }
         }
         .padding(.horizontal, 16)
-        .padding(.top, 16)
-        .padding(.bottom, 24)
+        .padding(.top, 10)
+        .padding(.bottom, 20)
         .chunkyBackground(fill: .surfaceBoard, lip: .outline, cornerRadius: 28, lipHeight: 8)
         .overlay { nails }
     }
