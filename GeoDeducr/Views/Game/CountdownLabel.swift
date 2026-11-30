@@ -15,6 +15,7 @@ struct CountdownLabel: View {
             // so the colour is never the only signal (HIG: don't rely on colour alone).
             Image(systemName: "stopwatch.fill")
                 .foregroundStyle(isLow ? Color.feedbackDanger : Color.accent)
+                .symbolEffect(.pulse, isActive: isLow)   // the clock pulses in the last seconds
         }
         .monospacedDigit()   // digits of equal width, so the label doesn't jump every second
         .accessibilityLabel("\(secondsLeft) seconds left")

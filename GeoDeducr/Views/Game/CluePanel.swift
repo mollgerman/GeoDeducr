@@ -64,31 +64,28 @@ struct CluePanel: View {
         )
     }
 
-    /// Round number, then (while guessing) the countdown of timed modes and the points still possible.
+    /// "ROUND 2 OF 5" and, in timed modes, when the next clue arrives by itself, with a progress bar.
+    /// (The countdown and the points are in the pills at the top of the map, see GameView.)
     private var header: some View {
-        HStack(spacing: 12) {
-            Text("Round \(viewModel.roundNumber) of \(viewModel.cities.count)")
-                .foregroundStyle(Color.textSecondary)
-            Spacer()
-            if viewModel.lastResult == nil {
-                if let secondsLeft = viewModel.secondsLeft {
-                    CountdownLabel(secondsLeft: secondsLeft, isLow: viewModel.isTimeLow)
+        VStack(spacing: 6) {
+            HStack {
+                Text("Round \(viewModel.roundNumber) of \(viewModel.cities.count)".uppercased())
+                Spacer()
+                if let seconds = viewModel.secondsUntilNextClue {
+                    Text("Next clue in \(seconds) s")
+                        .monospacedDigit()   // digits of equal width, so the text doesn't jump every second
                 }
-                Label {
-                    Text(viewModel.currentMaxPoints.formatted())
-                        // the digits roll down when a clue costs 1,000
-                        .contentTransition(reduceMotion ? .identity : .numericText(countsDown: true))
-                } icon: {
-                    // Dark gold: the light gold of the palette is too pale on the cream card
-                    // (contrast 1.4:1; this one is 3.4:1). The number next to it stays dark brown.
-                    Image(systemName: "star.fill")
-                        .foregroundStyle(Color.modeDailyLip)
-                }
-                .accessibilityLabel("Up to \(viewModel.currentMaxPoints) points")
+            }
+            .font(.gdCaption)
+            .foregroundStyle(Color.textSecondary)
+
+            if let progress = viewModel.nextClueProgress {
+                ProgressView(value: progress)   // the system's bar, filled from 0 to 1
+                    .tint(Color.accent)
+                    .animation(.linear(duration: 0.25), value: progress)   // moves smoothly between ticks
+                    .accessibilityHidden(true)   // the text above already says the seconds
             }
         }
-        .font(.gdHeadline)
-        .foregroundStyle(Color.textPrimary)
     }
 
     /// Open: all the clues so far and the button to unlock the next one. Minimized: the newest clue only.
@@ -106,18 +103,20 @@ struct CluePanel: View {
             }
 
             ForEach(viewModel.visibleClues) { clue in
-                ClueCard(clue: clue)
+                ClueCard(clue: clue, showsWeatherCredit: needsWeatherCredit(clue))
                     .transition(clueTransition)
             }
 
             if viewModel.canUnlockClue {
-                UnlockClueButton(secondsUntilAutoReveal: viewModel.secondsUntilNextClue) {
+                UnlockClueButton {
                     viewModel.unlockNextClue()
                 }
             }
         } else if let newestClue = viewModel.visibleClues.last {
-            ClueCard(clue: newestClue)
+            ClueCard(clue: newestClue, showsWeatherCredit: needsWeatherCredit(newestClue))
                 .transition(clueTransition)
+            // One dot per clue of this round; the long green one is the newest clue shown.
+            PageDots(count: viewModel.clues.count, current: viewModel.cluesShown - 1, itemName: "Clue")
         }
 
         if viewModel.pin == nil {
@@ -125,6 +124,11 @@ struct CluePanel: View {
                 .font(.gdFootnote)
                 .foregroundStyle(Color.textSecondary)
         }
+    }
+
+    /// Only the live clue can show downloaded weather, and only then its source is credited on the card.
+    private func needsWeatherCredit(_ clue: Clue) -> Bool {
+        clue.kind == .live && viewModel.hasWeather
     }
 
     /// How a clue card comes and goes: it rises from the bottom and fades out.

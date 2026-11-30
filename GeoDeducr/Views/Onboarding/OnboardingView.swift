@@ -17,6 +17,10 @@ struct OnboardingView: View {
             skipButton
             pages
             PageDots(count: pageCount, current: page)
+                // a cream pill behind the dots keeps them readable on the sky and on the green lawn
+                .padding(.horizontal, 12)
+                .padding(.vertical, 8)
+                .chunkyBackground(fill: .surfaceCard, lip: .outline, cornerRadius: 12, lineWidth: 2, lipHeight: 2)
             ChunkyButton(title: isLastPage ? "Let's play!" : "Next") {
                 if isLastPage {
                     onFinish()

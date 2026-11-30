@@ -141,14 +141,10 @@ struct GameSummaryView: View {
 
     private var buttons: some View {
         VStack(spacing: 14) {
-            Button(action: onPlayAgain) {
-                GameButtonLabel(title: "Play again")
-            }
-            Button(action: onHome) {
-                GameButtonLabel(title: "Home", fill: .surfaceCard, lip: .surfaceLip, textColor: .textPrimary)
-            }
+            ChunkyButton(title: "Play again", action: onPlayAgain)
+            ChunkyButton(title: "Home", fill: .surfaceCard, lip: .surfaceLip, textColor: .textPrimary,
+                         action: onHome)
         }
-        .buttonStyle(.plain)
     }
 }
 

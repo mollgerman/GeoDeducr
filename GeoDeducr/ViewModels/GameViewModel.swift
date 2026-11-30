@@ -24,6 +24,7 @@ final class GameViewModel {
     private(set) var lastResult: RoundResult?     // set when the round is scored
     private(set) var results: [RoundResult] = []  // one per finished round
     private(set) var timeLeft: TimeInterval?      // seconds left in this round; nil in untimed modes
+    private(set) var hasWeather = false           // true = the live clue shows downloaded weather (needs a credit)
     private(set) var isPaused = false             // true = the pause card is on screen
     private(set) var isGameOver = false           // true = show the Game summary
     private(set) var errorMessage: String?
@@ -85,6 +86,16 @@ final class GameViewModel {
         let elapsed = roundDuration - timeLeft
         let arrival = Double(cluesShown) * secondsPerClue   // clue 2 after 1 interval, clue 3 after 2 …
         return max(Int((arrival - elapsed).rounded(.up)), 0)
+    }
+
+    /// Timed modes: how much of the wait for the next clue is over, from 0 to 1 (for the progress bar).
+    /// nil when no clue is coming.
+    var nextClueProgress: Double? {
+        guard canUnlockClue, let timeLeft, let roundDuration, let secondsPerClue else { return nil }
+        let elapsed = roundDuration - timeLeft
+        let arrival = Double(cluesShown) * secondsPerClue      // when the next clue arrives
+        let waited = secondsPerClue - (arrival - elapsed)      // seconds of this wait already gone
+        return min(max(waited / secondsPerClue, 0), 1)         // kept between 0 and 1
     }
 
     // MARK: - Actions (called by the View)
@@ -227,6 +238,7 @@ final class GameViewModel {
     private func startWeatherDownload() {
         weatherTask?.cancel()   // the previous round's download is not needed any more
         weatherTask = nil
+        hasWeather = false
 
         // Blitz picks 2 random clues, so a round may have no live clue: then there is nothing to download.
         guard let city = currentCity, clues.contains(where: { $0.kind == .live }) else { return }
@@ -247,6 +259,7 @@ final class GameViewModel {
                   let index = clues.firstIndex(where: { $0.kind == .live }) else { return }
             let text = CurrentWeather.liveClueText(weather: weather, localTime: city.localTime(at: .now))
             clues[index] = Clue(kind: .live, text: text)
+            hasWeather = true
         } catch {
             // WeatherService has already logged the error. The local-time clue stays as it is.
         }

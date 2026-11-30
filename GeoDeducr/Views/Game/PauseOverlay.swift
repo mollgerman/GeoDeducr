@@ -34,16 +34,12 @@ struct PauseOverlay: View {
                 .font(.gdSubheadline)
                 .foregroundStyle(Color.textSecondary)
 
-            Button {
+            ChunkyButton(title: "Resume") {
                 viewModel.resume()
-            } label: {
-                GameButtonLabel(title: "Resume")
             }
-            Button {
+            ChunkyButton(title: "Restart game", fill: .surfaceCard, lip: .surfaceLip,
+                         textColor: .textPrimary) {
                 viewModel.restartGame()
-            } label: {
-                GameButtonLabel(title: "Restart game", fill: .surfaceCard, lip: .surfaceLip,
-                                textColor: .textPrimary)
             }
             Button(role: .destructive, action: onQuit) {
                 Text("Quit to Home")

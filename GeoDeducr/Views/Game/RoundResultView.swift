@@ -42,16 +42,13 @@ struct RoundResultView: View {
                 row("Game total", totalScore.formatted(), isTotal: true)
             }
 
-            Button {
+            ChunkyButton(title: isLastRound ? "See results" : "Next round") {
                 if isLastRound {
                     onFinish()   // on to the Game summary
                 } else {
                     onNext()
                 }
-            } label: {
-                GameButtonLabel(title: isLastRound ? "See results" : "Next round")
             }
-            .buttonStyle(.plain)
         }
         .foregroundStyle(Color.textPrimary)
         .onAppear {

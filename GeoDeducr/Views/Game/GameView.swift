@@ -48,7 +48,7 @@ struct GameView: View {
     /// The full-screen map with the clue drawer over its bottom, the pause button,
     /// and the pause card while paused.
     private var gameScreen: some View {
-        ZStack(alignment: .topLeading) {
+        ZStack(alignment: .top) {
             GameMapView(
                 countries: viewModel.countries,
                 pin: viewModel.pin,
@@ -59,7 +59,7 @@ struct GameView: View {
             // The map fills the whole screen: behind the status bar and behind the drawer below.
             .ignoresSafeArea()
 
-            pauseButton   // stays inside the safe area, under the status bar
+            topBar   // stays inside the safe area, under the status bar
         }
         // safeAreaInset puts the drawer at the bottom, over the map, and adds its height to the
         // safe area, so the map knows which part of it is covered.
@@ -81,12 +81,9 @@ struct GameView: View {
     private var bottomControls: some View {
         VStack(spacing: 10) {
             if viewModel.canConfirmGuess {
-                Button {
+                ChunkyButton(title: "Confirm guess") {
                     viewModel.confirmGuess()
-                } label: {
-                    GameButtonLabel(title: "Confirm guess")
                 }
-                .buttonStyle(.plain)
                 .padding(.horizontal, 60)
                 .transition(.opacity)
             }
@@ -109,6 +106,26 @@ struct GameView: View {
         }
     }
 
+    /// Over the top of the map (Figma): the pause button on the left; while guessing,
+    /// the countdown of timed modes and the points still possible on the right.
+    private var topBar: some View {
+        HStack(spacing: 8) {
+            pauseButton
+            Spacer()
+            if viewModel.lastResult == nil {
+                if let secondsLeft = viewModel.secondsLeft {
+                    CountdownLabel(secondsLeft: secondsLeft, isLow: viewModel.isTimeLow)
+                        .hudPill()
+                }
+                MaxPointsLabel(points: viewModel.currentMaxPoints)
+                    .hudPill()
+            }
+        }
+        .padding(.horizontal, 16)
+        .padding(.top, 8)
+        .animation(.default, value: viewModel.currentMaxPoints)   // lets the points' digits roll
+    }
+
     private var pauseButton: some View {
         Button {
             viewModel.pause()
@@ -121,8 +138,6 @@ struct GameView: View {
         }
         .buttonStyle(.plain)
         .accessibilityLabel("Pause")
-        .padding(.leading, 16)
-        .padding(.top, 8)
     }
 
     /// W5 "Loading, error and empty states": say what happened and offer an action.

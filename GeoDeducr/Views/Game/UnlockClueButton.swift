@@ -1,24 +1,14 @@
 import SwiftUI
 
-/// The brown "Unlock next clue" button in the clue panel.
-/// In timed modes it also says when the clue will show up by itself.
+/// The brown "Unlock next clue" button in the open drawer (Figma: the locked clue card).
 struct UnlockClueButton: View {
-    /// Seconds until the clue arrives by itself; nil in untimed modes.
-    let secondsUntilAutoReveal: Int?
     let action: () -> Void
 
     var body: some View {
         Button(action: action) {
             HStack {
                 Image(systemName: "lock.open.fill")
-                VStack(alignment: .leading, spacing: 2) {
-                    Text("Unlock next clue")
-                    if let seconds = secondsUntilAutoReveal {
-                        Text("Arrives by itself in \(seconds) s")
-                            .font(.gdFootnote)
-                            .monospacedDigit()
-                    }
-                }
+                Text("Unlock next clue")
                 Spacer()
                 Text("−1,000")
             }
@@ -33,9 +23,6 @@ struct UnlockClueButton: View {
 }
 
 #Preview {
-    VStack(spacing: 16) {
-        UnlockClueButton(secondsUntilAutoReveal: nil, action: { })
-        UnlockClueButton(secondsUntilAutoReveal: 8, action: { })
-    }
-    .padding()
+    UnlockClueButton(action: { })
+        .padding()
 }
