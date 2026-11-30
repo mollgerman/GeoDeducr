@@ -12,7 +12,7 @@ final class SoundPlayer {
     /// The sound switch that Settings saves with @AppStorage("isSoundOn").
     /// object(forKey:) returns nil while the switch was never changed, so the default is "on".
     private var isSoundOn: Bool {
-        UserDefaults.standard.object(forKey: "isSoundOn") as? Bool ?? true
+        UserDefaults.standard.object(forKey: StorageKey.isSoundOn) as? Bool ?? true
     }
 
     init() {

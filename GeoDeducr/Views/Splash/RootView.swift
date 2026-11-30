@@ -5,7 +5,7 @@ import SwiftUI
 struct RootView: View {
     /// Saved in UserDefaults, so it survives closing the app. false until the tutorial is finished or skipped.
     /// Settings can replay the tutorial by setting this value back to false.
-    @AppStorage("hasSeenOnboarding") private var hasSeenOnboarding = false
+    @AppStorage(StorageKey.hasSeenOnboarding) private var hasSeenOnboarding = false
 
     /// true once the splash has been on screen long enough.
     @State private var isSplashDone = false
@@ -36,6 +36,7 @@ struct RootView: View {
             }
         }
         .animation(.easeInOut(duration: 0.4), value: launchState)   // animates the change of screen
+        .preferredColorScheme(.light)   // Module 1 design: the app runs in light mode (the palette has no dark colours)
         .task {
             // sleep(for:) only throws when the task is cancelled; either way the splash is over
             try? await Task.sleep(for: splashDuration)
