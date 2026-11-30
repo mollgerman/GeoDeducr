@@ -15,6 +15,9 @@ struct LogoView: View {
         .shadow(color: .outline, radius: 0, x: 0, y: -3)
         // the "lip" under the logo, from the Figma effect style (y: 5)
         .shadow(color: .outline, radius: 0, x: 0, y: 5)
+        // VoiceOver reads the two coloured halves as one name
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel("GeoDeducr")
     }
 }
 

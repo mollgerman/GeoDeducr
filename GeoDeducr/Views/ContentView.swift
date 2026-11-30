@@ -16,7 +16,6 @@ struct ContentView: View {
                 SettingsView()
             }
         }
-        .tint(Color.accent)   // the selected tab (and later every system control) in the accent green
     }
 }
 

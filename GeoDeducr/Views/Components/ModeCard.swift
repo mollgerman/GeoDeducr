@@ -19,6 +19,7 @@ struct ModeCard: View {
             Image(systemName: icon)
                 .font(.title2)
                 .frame(width: 40)
+                .accessibilityHidden(true)   // decoration: the title names the mode
 
             VStack(alignment: .leading, spacing: 2) {
                 Text(title)

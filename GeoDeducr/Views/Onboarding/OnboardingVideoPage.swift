@@ -7,6 +7,7 @@ import SwiftUI
 /// If tutorial.mp4 is not in the app bundle, a placeholder is shown instead.
 struct OnboardingVideoPage: View {
     /// true while this page is the one on screen. The video pauses when the player swipes to the rules.
+    /// It never starts by itself: the player taps play (HIG: let people control audio and video).
     let isCurrentPage: Bool
 
     /// Created in .task, as Apple's VideoPlayer documentation does, and kept by @State.
@@ -29,9 +30,7 @@ struct OnboardingVideoPage: View {
         .padding(.horizontal, 24)
         .task { loadVideo() }
         .onChange(of: isCurrentPage) {
-            if isCurrentPage {
-                player?.play()
-            } else {
+            if !isCurrentPage {
                 player?.pause()
             }
         }
@@ -56,7 +55,7 @@ struct OnboardingVideoPage: View {
         .chunkyBackground(fill: .surfaceCard, lip: .outline)
     }
 
-    /// Finds tutorial.mp4 in the app bundle and starts it. A missing file is logged, never a crash.
+    /// Finds tutorial.mp4 in the app bundle and gets it ready to play. A missing file is logged, never a crash.
     private func loadVideo() {
         guard player == nil else { return }   // already loaded: the page only came back on screen
 
@@ -66,11 +65,7 @@ struct OnboardingVideoPage: View {
             return
         }
 
-        let newPlayer = AVPlayer(url: url)
-        player = newPlayer
-        if isCurrentPage {
-            newPlayer.play()
-        }
+        player = AVPlayer(url: url)
     }
 }
 

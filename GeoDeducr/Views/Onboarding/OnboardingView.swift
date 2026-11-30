@@ -74,7 +74,7 @@ struct OnboardingView: View {
                     step: 3,
                     systemImage: "star.fill",
                     title: "Closer = more points",
-                    text: "A round is worth up to 5,000 points. A pin within 25 km scores them all, and every extra clue you unlock lowers the maximum by 1,000."
+                    text: "A round is worth up to \(Scoring.maxPointsPerRound.formatted()) points. A pin within \(Int(Scoring.fullPointsRadiusKm)) km scores them all, and every extra clue lowers the maximum by \(Scoring.pointsPerExtraClue.formatted())."
                 )
             }
         }

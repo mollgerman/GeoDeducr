@@ -37,6 +37,7 @@ struct RootView: View {
             }
         }
         .animation(.easeInOut(duration: 0.4), value: launchState)   // animates the change of screen
+        .tint(Color.accent)             // every system control (tab bar, links, toggles) in the accent green
         .preferredColorScheme(.light)   // Module 1 design: the app runs in light mode (the palette has no dark colours)
         .task {
             // sleep(for:) only throws when the task is cancelled; either way the splash is over

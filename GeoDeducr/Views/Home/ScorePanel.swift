@@ -15,7 +15,8 @@ struct ScorePanel: View {
         HStack(spacing: 12) {
             Image(systemName: "trophy.fill")
                 .font(.title)
-                .foregroundStyle(Color.modeDailyFill)
+                .foregroundStyle(Color.modeDailyLip)   // dark gold: the light gold is too pale on cream
+                .accessibilityHidden(true)             // decoration: "TOTAL SCORE" says what this is
 
             VStack(alignment: .leading, spacing: 0) {
                 Text("TOTAL SCORE")
