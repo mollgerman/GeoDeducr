@@ -68,15 +68,23 @@ struct CluePanel: View {
     private var header: some View {
         HStack(spacing: 12) {
             Text("Round \(viewModel.roundNumber) of \(viewModel.cities.count)")
+                .foregroundStyle(Color.textSecondary)
             Spacer()
             if viewModel.lastResult == nil {
                 if let secondsLeft = viewModel.secondsLeft {
                     CountdownLabel(secondsLeft: secondsLeft, isLow: viewModel.isTimeLow)
                 }
-                Label(viewModel.currentMaxPoints.formatted(), systemImage: "star.fill")
-                    // the digits roll down when a clue costs 1,000
-                    .contentTransition(reduceMotion ? .identity : .numericText(countsDown: true))
-                    .accessibilityLabel("Up to \(viewModel.currentMaxPoints) points")
+                Label {
+                    Text(viewModel.currentMaxPoints.formatted())
+                        // the digits roll down when a clue costs 1,000
+                        .contentTransition(reduceMotion ? .identity : .numericText(countsDown: true))
+                } icon: {
+                    // Dark gold: the light gold of the palette is too pale on the cream card
+                    // (contrast 1.4:1; this one is 3.4:1). The number next to it stays dark brown.
+                    Image(systemName: "star.fill")
+                        .foregroundStyle(Color.modeDailyLip)
+                }
+                .accessibilityLabel("Up to \(viewModel.currentMaxPoints) points")
             }
         }
         .font(.gdHeadline)
@@ -119,13 +127,13 @@ struct CluePanel: View {
         }
     }
 
-    /// How a clue card comes and goes: it slides in from the right and fades out.
+    /// How a clue card comes and goes: it rises from the bottom and fades out.
     /// With Reduce Motion it only fades, without moving.
     private var clueTransition: AnyTransition {
         if reduceMotion {
             return .opacity
         }
-        return .asymmetric(insertion: .move(edge: .trailing).combined(with: .opacity), removal: .opacity)
+        return .asymmetric(insertion: .move(edge: .bottom).combined(with: .opacity), removal: .opacity)
     }
 }
 

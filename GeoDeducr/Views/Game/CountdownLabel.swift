@@ -7,11 +7,18 @@ struct CountdownLabel: View {
     let isLow: Bool
 
     var body: some View {
-        Label(timeText, systemImage: "stopwatch.fill")
-            .monospacedDigit()   // digits of equal width, so the label doesn't jump every second
-            .foregroundStyle(isLow ? Color.feedbackDanger : Color.textPrimary)
-            .accessibilityLabel("\(secondsLeft) seconds left")
-            .accessibilityAddTraits(.updatesFrequently)   // tells VoiceOver that this value keeps changing
+        Label {
+            Text(timeText)
+                .foregroundStyle(isLow ? Color.feedbackDanger : Color.textPrimary)
+        } icon: {
+            // A green clock while there is time, red in the last seconds. The digits say the same,
+            // so the colour is never the only signal (HIG: don't rely on colour alone).
+            Image(systemName: "stopwatch.fill")
+                .foregroundStyle(isLow ? Color.feedbackDanger : Color.accent)
+        }
+        .monospacedDigit()   // digits of equal width, so the label doesn't jump every second
+        .accessibilityLabel("\(secondsLeft) seconds left")
+        .accessibilityAddTraits(.updatesFrequently)   // tells VoiceOver that this value keeps changing
     }
 
     /// 24 → "0:24", 60 → "1:00"

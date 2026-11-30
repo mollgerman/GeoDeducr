@@ -129,7 +129,7 @@ extension GameMapView {
             if let borders = overlay as? MKMultiPolygon {
                 let renderer = MKMultiPolygonRenderer(multiPolygon: borders)
                 renderer.fillColor = .clear
-                renderer.strokeColor = UIColor.white.withAlphaComponent(0.8)
+                renderer.strokeColor = UIColor(Color.surfaceCard).withAlphaComponent(0.8)   // the cards' cream
                 renderer.lineWidth = 1
                 return renderer
             }

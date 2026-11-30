@@ -30,9 +30,12 @@ struct RoundResultView: View {
             }
 
             row("Max points for the clues used", result.maxPoints.formatted())
-            row(result.hasGuess ? "Distance penalty" : "No pin on the map", "−\(result.penalty.formatted())")
+            // Design palette: Danger red for penalties, green for what was earned.
+            row(result.hasGuess ? "Distance penalty" : "No pin on the map", "−\(result.penalty.formatted())",
+                valueColor: .feedbackDanger)
             Divider()
-            row("Round score", shownScore.formatted(), isTotal: true)
+            row("Round score", shownScore.formatted(), isTotal: true,
+                valueColor: result.score > 0 ? .feedbackSuccess : .textPrimary)
                 // without Reduce Motion the digits roll; with it the number just changes
                 .contentTransition(reduceMotion ? .identity : .numericText())
             if isLastRound {
@@ -80,11 +83,13 @@ struct RoundResultView: View {
         .accessibilityLabel("Photo of \(result.city.name)")
     }
 
-    private func row(_ title: String, _ value: String, isTotal: Bool = false) -> some View {
+    private func row(_ title: String, _ value: String, isTotal: Bool = false,
+                     valueColor: Color = .textPrimary) -> some View {
         HStack {
             Text(title)
             Spacer()
             Text(value)
+                .foregroundStyle(valueColor)
         }
         .font(isTotal ? .gdHeadline : .gdCallout)
     }

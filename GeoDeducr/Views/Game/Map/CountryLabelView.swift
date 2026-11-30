@@ -1,6 +1,8 @@
 import MapKit
+import SwiftUI
 
-/// How a country name looks: white text with a dark shadow, readable on satellite photos.
+/// How a country name looks: the app's cream text with a dark-brown glow (the colours of the cards),
+/// in capitals as in the Figma map. Light text with a dark edge stays readable on satellite photos.
 /// displayPriority tells MapKit which names to hide first when two would overlap.
 final class CountryLabelView: MKAnnotationView {
     static let reuseIdentifier = "CountryLabel"
@@ -13,9 +15,10 @@ final class CountryLabelView: MKAnnotationView {
         canShowCallout = false
         isEnabled = false            // not selectable: a tap goes through to the map and drops the pin
 
-        label.font = UIFont(name: "Nunito-ExtraBold", size: 12) ?? .boldSystemFont(ofSize: 12)
-        label.textColor = .white
-        label.layer.shadowColor = UIColor.black.cgColor
+        // The design system's font and colours, converted from SwiftUI's Color to UIKit's UIColor.
+        label.font = UIFont(name: "Nunito-ExtraBold", size: 11) ?? .boldSystemFont(ofSize: 11)
+        label.textColor = UIColor(Color.surfaceCard)
+        label.layer.shadowColor = UIColor(Color.outline).cgColor
         label.layer.shadowOpacity = 0.9
         label.layer.shadowRadius = 2
         label.layer.shadowOffset = .zero
@@ -35,7 +38,7 @@ final class CountryLabelView: MKAnnotationView {
 
     private func configure() {
         guard let country = annotation as? CountryLabelAnnotation else { return }
-        label.text = country.title
+        label.text = country.title?.uppercased()
         label.sizeToFit()
         frame.size = label.bounds.size
         label.frame = bounds
