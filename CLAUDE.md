@@ -20,7 +20,7 @@ Read this file first, then `docs/HANDOFF.md` (current state + next tasks), `docs
 2. **Check everything against Apple's official documentation** (developer.apple.com; tip: append `.md` to a documentation URL to get markdown) **and the lecture slides** (`docs/PROFESSOR_RULES.md`). Cite the source of each key API. Where Apple and the lecturer differ, follow the lecturer, and say which rules are the lecturer's conventions vs. Apple requirements.
 3. **Ask before design decisions** (scoring, what the map shows, cutting features). Short answers. Don't generate whole features unasked.
 4. Keep `docs/LEARNING_LOG.md` (session notes) and the Progress table in `docs/ROADMAP.md` up to date at the end of every session.
-5. Commit messages in the lecturer's style: "Add … / Fix … / Update …", small commits.
+5. Commit messages in the lecturer's style: "Add … / Fix … / Update …", small commits. **No `Co-Authored-By` line or any other attribution trailer** (asked by the student on 30 Nov 2026).
 
 ## Code rules (lecturer W4/W5 + project decisions)
 - **MVVM**: View → ViewModel → Model. Views only read ViewModel state and call its methods. ViewModel = `@MainActor @Observable final class`, state `private(set)`. Loading/network in `Services/` (`throws`, `do/catch`, never `try!`, never force-unwrap `!`).
