@@ -7,10 +7,10 @@
     "longitude": 2.3522,
     "time_zone": "Europe/Paris",
     "photo": "paris",
-    "fun_fact": "The Eiffel Tower grows about 15 cm taller in summer, because its iron expands in the heat.",
+    "fun_fact": "On hot sunny days the top of the Eiffel Tower leans up to 18 cm away from the sun, because the iron on the sunny side expands.",
     "facts": {
       "geography": [
-        "About 2.1 million people live in the city itself.",
+        "About 2 million people live in the city itself.",
         "A river splits the city into a north bank and a south bank."
       ],
       "language": [
@@ -62,7 +62,7 @@
     "fun_fact": "The city was called Edo until 1868.",
     "facts": {
       "geography": [
-        "Its metropolitan area is the most populous in the world, with about 37 million people.",
+        "Its metropolitan area is one of the most populous in the world, with well over 30 million people.",
         "It sits on a large bay on the Pacific coast."
       ],
       "language": [
@@ -126,6 +126,290 @@
       ],
       "famous_for": [
         "Tango was born in its port neighbourhoods."
+      ]
+    }
+  },
+  {
+    "id": "new-york",
+    "name": "New York",
+    "country": "United States",
+    "latitude": 40.7128,
+    "longitude": -74.0060,
+    "time_zone": "America/New_York",
+    "photo": "new-york",
+    "fun_fact": "The Statue of Liberty arrived from France in 350 pieces, packed in 214 crates.",
+    "facts": {
+      "geography": [
+        "About 8.5 million people live in the city itself.",
+        "Most of the city is built on islands, beside one of the world's largest natural harbours.",
+        "It is the biggest city in its country, but not the capital."
+      ],
+      "language": [
+        "People greet you with \"Hello\" or \"Hey\", but around 800 languages are spoken here.",
+        "You pay in dollars."
+      ],
+      "food": [
+        "Bagels, cheesecake and big, thin pizza sold by the slice.",
+        "Pastrami sandwiches from old delicatessens."
+      ],
+      "famous_for": [
+        "A giant copper statue holding a torch, a gift from France, stands in its harbour.",
+        "Yellow taxis, Broadway theatres and a huge park surrounded by skyscrapers."
+      ]
+    }
+  },
+  {
+    "id": "cairo",
+    "name": "Cairo",
+    "country": "Egypt",
+    "latitude": 30.0444,
+    "longitude": 31.2357,
+    "time_zone": "Africa/Cairo",
+    "photo": "cairo",
+    "fun_fact": "Its Arabic name, al-Qahirah, means \"the Conqueror\", and its nickname is \"the city of a thousand minarets\".",
+    "facts": {
+      "geography": [
+        "It lies on a great river, just before the river fans out into a delta.",
+        "More than 20 million people live in its metropolitan area, the largest on its continent.",
+        "It has a hot desert climate, and rain is rare."
+      ],
+      "language": [
+        "People greet you with \"As-salamu alaykum\".",
+        "You pay in pounds."
+      ],
+      "food": [
+        "Koshari: rice, pasta and lentils topped with tomato sauce and fried onions.",
+        "Ful medames, stewed fava beans, for breakfast."
+      ],
+      "famous_for": [
+        "Three giant pyramids and a Sphinx stand on the edge of the city."
+      ]
+    }
+  },
+  {
+    "id": "sydney",
+    "name": "Sydney",
+    "country": "Australia",
+    "latitude": -33.8688,
+    "longitude": 151.2093,
+    "time_zone": "Australia/Sydney",
+    "photo": "sydney",
+    "fun_fact": "Its opera house was meant to open in 1963 and cost 7 million dollars. It opened in 1973 and cost 102 million.",
+    "facts": {
+      "geography": [
+        "It is the biggest city in its country, but not the capital.",
+        "More than 5 million people live around a large natural harbour on the Pacific coast.",
+        "It is in the Southern Hemisphere, so Christmas comes in summer."
+      ],
+      "language": [
+        "People greet you with \"G'day\".",
+        "You pay in dollars."
+      ],
+      "food": [
+        "Meat pies, and Vegemite on toast for breakfast."
+      ],
+      "famous_for": [
+        "An opera house with a roof like white sails, next to a huge steel arch bridge.",
+        "Surfers ride the waves at Bondi Beach."
+      ]
+    }
+  },
+  {
+    "id": "rio-de-janeiro",
+    "name": "Rio de Janeiro",
+    "country": "Brazil",
+    "latitude": -22.9068,
+    "longitude": -43.1729,
+    "time_zone": "America/Sao_Paulo",
+    "photo": "rio-de-janeiro",
+    "fun_fact": "Its name means \"River of January\": Portuguese explorers first reached its bay on 1 January 1502.",
+    "facts": {
+      "geography": [
+        "It is squeezed between the Atlantic Ocean, a big bay and steep green mountains.",
+        "About 6 million people live in the city.",
+        "It was its country's capital until 1960."
+      ],
+      "language": [
+        "People greet you with \"Olá\" or just \"Oi\".",
+        "You pay in reais."
+      ],
+      "food": [
+        "Feijoada, a stew of black beans and pork, served with rice.",
+        "A caipirinha: a cocktail of cachaça, sugar and lime."
+      ],
+      "famous_for": [
+        "A 30-metre statue of Christ with open arms stands on a mountain above the city.",
+        "The world's biggest carnival, with samba school parades."
+      ]
+    }
+  },
+  {
+    "id": "mumbai",
+    "name": "Mumbai",
+    "country": "India",
+    "latitude": 19.0760,
+    "longitude": 72.8777,
+    "time_zone": "Asia/Kolkata",
+    "photo": "mumbai",
+    "fun_fact": "About 5,000 dabbawalas carry close to 200,000 lunch boxes from homes to office workers every day, mostly by train and bicycle.",
+    "facts": {
+      "geography": [
+        "It was built on seven islands that were joined together with reclaimed land.",
+        "About 12.5 million people live in the city, and more than 20 million in its metropolitan area.",
+        "Monsoon rains soak the city from June to September."
+      ],
+      "language": [
+        "People greet you with \"Namaste\" or \"Namaskar\".",
+        "You pay in rupees."
+      ],
+      "food": [
+        "Vada pav: a spicy fried potato dumpling in a soft bread roll, sold on the street."
+      ],
+      "famous_for": [
+        "The home of Bollywood, one of the biggest film industries in the world.",
+        "A huge stone arch on the waterfront, completed in 1924."
+      ]
+    }
+  },
+  {
+    "id": "rome",
+    "name": "Rome",
+    "country": "Italy",
+    "latitude": 41.9028,
+    "longitude": 12.4964,
+    "time_zone": "Europe/Rome",
+    "photo": "rome",
+    "fun_fact": "Tourists throw about 3,000 euros in coins into the Trevi Fountain every day, and the money goes to charity.",
+    "facts": {
+      "geography": [
+        "It was founded on seven hills beside a river.",
+        "About 2.7 million people live here."
+      ],
+      "language": [
+        "People greet you with \"Buongiorno\" or \"Ciao\".",
+        "You pay in euros."
+      ],
+      "food": [
+        "Spaghetti alla carbonara and cacio e pepe.",
+        "Supplì: fried rice balls with tomato sauce and melted mozzarella."
+      ],
+      "famous_for": [
+        "A huge ancient amphitheatre where gladiators once fought.",
+        "The smallest country in the world lies inside the city."
+      ]
+    }
+  },
+  {
+    "id": "istanbul",
+    "name": "Istanbul",
+    "country": "Turkey",
+    "latitude": 41.0082,
+    "longitude": 28.9784,
+    "time_zone": "Europe/Istanbul",
+    "photo": "istanbul",
+    "fun_fact": "It was called Byzantium and then Constantinople. Its present name became official only in 1930.",
+    "facts": {
+      "geography": [
+        "A narrow sea strait cuts the city in two.",
+        "More than 15 million people live here. It is the biggest city in its country, but not the capital."
+      ],
+      "language": [
+        "People greet you with \"Merhaba\".",
+        "You pay in lira."
+      ],
+      "food": [
+        "Simit, a bread ring covered in sesame seeds, with a glass of tea.",
+        "Balık ekmek: a grilled fish sandwich sold on the street."
+      ],
+      "famous_for": [
+        "It lies on two continents: Europe and Asia.",
+        "A giant domed building that has been a church, a mosque and a museum in its 1,500 years.",
+        "A covered bazaar with more than 4,000 shops."
+      ]
+    }
+  },
+  {
+    "id": "cape-town",
+    "name": "Cape Town",
+    "country": "South Africa",
+    "latitude": -33.9249,
+    "longitude": 18.4241,
+    "time_zone": "Africa/Johannesburg",
+    "photo": "cape-town",
+    "fun_fact": "Its country has three capital cities. This one is home to the parliament.",
+    "facts": {
+      "geography": [
+        "It sits near the south-western tip of its continent, on the Atlantic coast.",
+        "About 4.8 million people live here.",
+        "Summers are hot and dry and winters are rainy, and winter lasts from June to September."
+      ],
+      "language": [
+        "People greet you with \"Hello\", \"Goeie dag\" or \"Molo\": three languages are widely spoken here.",
+        "You pay in rand."
+      ],
+      "food": [
+        "Bobotie: spiced minced meat baked with an egg topping.",
+        "The Gatsby: a huge sandwich stuffed with chips, made for sharing."
+      ],
+      "famous_for": [
+        "A flat-topped mountain rises right behind the city centre.",
+        "The island prison where Nelson Mandela was held for 18 years lies in its bay."
+      ]
+    }
+  },
+  {
+    "id": "mexico-city",
+    "name": "Mexico City",
+    "country": "Mexico",
+    "latitude": 19.4326,
+    "longitude": -99.1332,
+    "time_zone": "America/Mexico_City",
+    "photo": "mexico-city",
+    "fun_fact": "Built on a drained lake bed, parts of the city sink by almost 50 cm a year.",
+    "facts": {
+      "geography": [
+        "It lies in a mountain valley about 2,240 m above sea level.",
+        "About 22 million people live in its metropolitan area.",
+        "It was built on the bed of a drained lake."
+      ],
+      "language": [
+        "People greet you with \"Hola\" or \"¿Qué onda?\".",
+        "You pay in pesos."
+      ],
+      "food": [
+        "Tacos al pastor: pork sliced from a vertical spit, served with pineapple."
+      ],
+      "famous_for": [
+        "It stands on the ruins of Tenochtitlan, the island capital of the Aztecs.",
+        "The Blue House, home of the painter Frida Kahlo, is now a museum here."
+      ]
+    }
+  },
+  {
+    "id": "seoul",
+    "name": "Seoul",
+    "country": "South Korea",
+    "latitude": 37.5665,
+    "longitude": 126.9780,
+    "time_zone": "Asia/Seoul",
+    "photo": "seoul",
+    "fun_fact": "Its name comes from an old local word that simply meant \"capital city\".",
+    "facts": {
+      "geography": [
+        "A wide river cuts the city into a northern and a southern half, and mountains surround it.",
+        "About 9.6 million people live in the city, and half of the whole country lives in its metropolitan area."
+      ],
+      "language": [
+        "People greet you with \"Annyeonghaseyo\".",
+        "You pay in won."
+      ],
+      "food": [
+        "Kimchi, bibimbap and meat that you grill at your own table.",
+        "Tteokbokki: chewy rice cakes in a spicy sauce."
+      ],
+      "famous_for": [
+        "Five grand royal palaces of the Joseon dynasty.",
+        "It is the home of K-pop, and of the Gangnam district from the 2012 hit song."
       ]
     }
   }
