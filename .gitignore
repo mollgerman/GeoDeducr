@@ -8,3 +8,7 @@ DerivedData/
 
 # Claude Code: temporary worktrees of review agents
 .claude/worktrees/
+
+# Working folders: raw downloads and city batches before they are merged
+docs/media_raw/
+docs/cities_work/
