@@ -7,6 +7,7 @@
     "longitude": 2.3522,
     "time_zone": "Europe/Paris",
     "photo": "paris",
+    "hello_audio": "hello_paris",
     "fun_fact": "On hot sunny days the top of the Eiffel Tower leans up to 18 cm away from the sun, because the iron on the sunny side expands.",
     "facts": {
       "geography": [
@@ -33,6 +34,7 @@
     "longitude": 17.0385,
     "time_zone": "Europe/Warsaw",
     "photo": "wroclaw",
+    "hello_audio": "hello_wroclaw",
     "fun_fact": "The bronze dwarfs started as a symbol of the Orange Alternative, an anti-communist protest movement of the 1980s.",
     "facts": {
       "geography": [
@@ -59,6 +61,7 @@
     "longitude": 139.6503,
     "time_zone": "Asia/Tokyo",
     "photo": "tokyo",
+    "hello_audio": "hello_tokyo",
     "fun_fact": "The city was called Edo until 1868.",
     "facts": {
       "geography": [
@@ -85,6 +88,7 @@
     "longitude": -9.1393,
     "time_zone": "Europe/Lisbon",
     "photo": "lisbon",
+    "hello_audio": "hello_lisbon",
     "fun_fact": "A huge earthquake in 1755 destroyed most of the city.",
     "facts": {
       "geography": [
@@ -111,6 +115,7 @@
     "longitude": -58.3816,
     "time_zone": "America/Argentina/Buenos_Aires",
     "photo": "buenos-aires",
+    "hello_audio": "hello_buenos-aires",
     "fun_fact": "Avenida 9 de Julio is one of the widest avenues in the world.",
     "facts": {
       "geography": [
@@ -134,9 +139,10 @@
     "name": "New York",
     "country": "United States",
     "latitude": 40.7128,
-    "longitude": -74.0060,
+    "longitude": -74.006,
     "time_zone": "America/New_York",
     "photo": "new-york",
+    "hello_audio": "hello_new-york",
     "fun_fact": "The Statue of Liberty arrived from France in 350 pieces, packed in 214 crates.",
     "facts": {
       "geography": [
@@ -166,6 +172,7 @@
     "longitude": 31.2357,
     "time_zone": "Africa/Cairo",
     "photo": "cairo",
+    "hello_audio": "hello_cairo",
     "fun_fact": "Its Arabic name, al-Qahirah, means \"the Conqueror\", and its nickname is \"the city of a thousand minarets\".",
     "facts": {
       "geography": [
@@ -194,6 +201,7 @@
     "longitude": 151.2093,
     "time_zone": "Australia/Sydney",
     "photo": "sydney",
+    "hello_audio": "hello_sydney",
     "fun_fact": "Its opera house was meant to open in 1963 and cost 7 million dollars. It opened in 1973 and cost 102 million.",
     "facts": {
       "geography": [
@@ -222,6 +230,7 @@
     "longitude": -43.1729,
     "time_zone": "America/Sao_Paulo",
     "photo": "rio-de-janeiro",
+    "hello_audio": "hello_rio-de-janeiro",
     "fun_fact": "Its name means \"River of January\": Portuguese explorers first reached its bay on 1 January 1502.",
     "facts": {
       "geography": [
@@ -247,10 +256,11 @@
     "id": "mumbai",
     "name": "Mumbai",
     "country": "India",
-    "latitude": 19.0760,
+    "latitude": 19.076,
     "longitude": 72.8777,
     "time_zone": "Asia/Kolkata",
     "photo": "mumbai",
+    "hello_audio": "hello_mumbai",
     "fun_fact": "About 5,000 dabbawalas carry close to 200,000 lunch boxes from homes to office workers every day, mostly by train and bicycle.",
     "facts": {
       "geography": [
@@ -279,6 +289,7 @@
     "longitude": 12.4964,
     "time_zone": "Europe/Rome",
     "photo": "rome",
+    "hello_audio": "hello_rome",
     "fun_fact": "Tourists throw about 3,000 euros in coins into the Trevi Fountain every day, and the money goes to charity.",
     "facts": {
       "geography": [
@@ -307,6 +318,7 @@
     "longitude": 28.9784,
     "time_zone": "Europe/Istanbul",
     "photo": "istanbul",
+    "hello_audio": "hello_istanbul",
     "fun_fact": "It was called Byzantium and then Constantinople. Its present name became official only in 1930.",
     "facts": {
       "geography": [
@@ -336,6 +348,7 @@
     "longitude": 18.4241,
     "time_zone": "Africa/Johannesburg",
     "photo": "cape-town",
+    "hello_audio": "hello_cape-town",
     "fun_fact": "Its country has three capital cities. This one is home to the parliament.",
     "facts": {
       "geography": [
@@ -365,6 +378,7 @@
     "longitude": -99.1332,
     "time_zone": "America/Mexico_City",
     "photo": "mexico-city",
+    "hello_audio": "hello_mexico-city",
     "fun_fact": "Built on a drained lake bed, parts of the city sink by almost 50 cm a year.",
     "facts": {
       "geography": [
@@ -390,9 +404,10 @@
     "name": "Seoul",
     "country": "South Korea",
     "latitude": 37.5665,
-    "longitude": 126.9780,
+    "longitude": 126.978,
     "time_zone": "Asia/Seoul",
     "photo": "seoul",
+    "hello_audio": "hello_seoul",
     "fun_fact": "Its name comes from an old local word that simply meant \"capital city\".",
     "facts": {
       "geography": [
