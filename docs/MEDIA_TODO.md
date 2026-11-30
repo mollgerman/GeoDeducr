@@ -1,6 +1,18 @@
-# Media to-do (Agent D, researched 2026-11-30)
+# Media to-do (researched and partly downloaded 2026-11-30)
 
-**Nothing in this file has been downloaded.** These are researched candidates only: the student approves each one, downloads it, converts it, strips its metadata, and only then adds a row to `docs/CREDITS.md` (Title, Author, Source, License + download date).
+## Status on 2026-11-30
+
+The student approved downloads **from Wikimedia Commons only**. Done so far:
+
+- [x] **15 city photos** are in `GeoDeducr/Assets.xcassets/<id>.imageset/` (JPEG, metadata removed, credited in `docs/CREDITS.md`). Details: section 1.
+- [x] **15 raw "hello" recordings** are in `docs/media_raw/audio/` (outside the app bundle), credited in `docs/CREDITS.md` as "to convert to m4a". Details: section 2.
+- [ ] **Convert the recordings to `.m4a` on the Mac:** `bash docs/media_raw/convert_audio_on_mac.sh` (not possible on the Windows PC: no converter installed). Then listen to each one and add `"hello_audio"` to `cities.json`.
+- [ ] **3 sound effects** (section 3): not downloaded. Freesound needs the student's own account.
+- [ ] **Tutorial video** (section 4): the student's own screen recording.
+- [ ] **Credits in the app** (Settings → Acknowledgements): the 15 photo credits and the recording credits from `docs/CREDITS.md` must be shown there too (CC BY / CC BY-SA require it).
+- [ ] Look at the 15 photos once in Xcode (people check, crop in the square): notes in section 5.
+
+Sections 1–4 keep the research (candidates and alternatives). Section 6 is a note about growing from 15 to about 100 cities.
 
 Licence filter used (PROFESSOR_RULES §4 + task brief): **CC0 / public domain / CC BY / CC BY-SA only**; no NC, no ND. Every licence and author below was read from the Wikimedia Commons API (`action=query&prop=imageinfo&iiprop=url|extmetadata`) and cross-checked against the licence template in the file page's wikitext. Freesound licences were read from each sound's own page.
 
@@ -13,6 +25,30 @@ Open items are collected in section 5.
 The app shows the photo with `.scaledToFill()` in a small square (`RoundResultView`, 88×88 pt), so the **centre** of the picture is what the player sees. See section 5, item 3 for the wide pictures.
 
 "People check" = what was seen in a 500 px preview of each file on 2026-11-30. Look at the full-size picture once more before committing it (rule: no recognizable people).
+
+**Downloaded 2026-11-30 (all 15):**
+
+| id | Pixels | Size | Licence | Metadata removed |
+|---|---|---|---|---|
+| `paris` | 960×1777 | 331 KB | CC BY-SA 3.0 | yes (file had none) |
+| `wroclaw` | 1280×1146 | 406 KB | CC BY 3.0 | yes |
+| `tokyo` | 1280×682 | 268 KB | CC BY-SA 3.0 | yes (file had none) |
+| `lisbon` | 1280×1222 | 429 KB | CC BY-SA 3.0 | yes (file had none) |
+| `buenos-aires` | 1280×960 | 285 KB | CC BY-SA 4.0 | yes |
+| `new-york` | 1280×962 | 372 KB | CC BY-SA 4.0 | yes (file had none) |
+| `cairo` | 1280×851 | 275 KB | CC BY-SA 2.0 | yes |
+| `sydney` | 1280×707 | 200 KB | CC BY-SA 3.0 | yes (file had none) |
+| `rio-de-janeiro` | 1280×722 | 299 KB | CC BY-SA 3.0 | yes (file had none) |
+| `mumbai` | 1280×853 | 219 KB | CC BY-SA 4.0 | yes (file had none) |
+| `rome` | 1280×897 | 327 KB | CC BY-SA 4.0 | yes |
+| `istanbul` | 1280×854 | 325 KB | CC BY-SA 3.0 | yes (file had none) |
+| `cape-town` | 1280×837 | 196 KB | CC BY 2.0 | yes |
+| `mexico-city` | 1280×671 | 378 KB | CC0 | yes (file had none) |
+| `seoul` | 1280×720 | 236 KB | CC BY-SA 4.0 | yes |
+
+Total: about 4.4 MB. "File had none" = the JPEG that Wikimedia renders already had no EXIF/XMP/IPTC/comment block; the others had a small EXIF block (62–140 bytes, no GPS) that was removed. The colour profile (ICC) was kept so the colours stay right. `paris` uses the 960 px rendering because the 1280 px one is 1280×2369 px and 615 KB (target: under about 600 KB).
+
+Where the files came from: the same paths as the "Direct image, 1280 px wide" links below, but on the host `upload.wikimedia.org` (the Commons API reports the thumbnails on `thumb.wikimedia.org`; the same path on `upload.wikimedia.org` returned the file, and only that host was used).
 
 ### `paris` → `Assets.xcassets/paris.imageset/paris.jpg`
 - **Title:** Tour Eiffel Wikimedia Commons.jpg
@@ -105,14 +141,16 @@ The app shows the photo with `.scaledToFill()` in a small square (`RoundResultVi
 - **People check:** no people visible
 
 ### `mumbai` → `Assets.xcassets/mumbai.imageset/mumbai.jpg`
-- **Title:** Panoramic view of Taj Palace Hotel and Taj Tower with the iconic Gateway of India in the background.jpg
-- **Shows:** Taj Mahal Palace hotel and the Gateway of India, seen from the sea
-- **File page:** https://commons.wikimedia.org/wiki/File:Panoramic_view_of_Taj_Palace_Hotel_and_Taj_Tower_with_the_iconic_Gateway_of_India_in_the_background.jpg
-- **Direct image, 1280 px wide (use this one):** https://thumb.wikimedia.org/wikipedia/commons/thumb/d/df/Panoramic_view_of_Taj_Palace_Hotel_and_Taj_Tower_with_the_iconic_Gateway_of_India_in_the_background.jpg/1280px-Panoramic_view_of_Taj_Palace_Hotel_and_Taj_Tower_with_the_iconic_Gateway_of_India_in_the_background.jpg
-- **Direct image, original (5515×3102 px, 11.5 MB):** https://upload.wikimedia.org/wikipedia/commons/d/df/Panoramic_view_of_Taj_Palace_Hotel_and_Taj_Tower_with_the_iconic_Gateway_of_India_in_the_background.jpg
-- **Author:** iMahesh
-- **Licence:** CC BY-SA 4.0 · https://creativecommons.org/licenses/by-sa/4.0
-- **People check:** no people visible (boats only)
+- **Title:** Gateway of India in the evening, Mumbai, India.jpg (**changed on 2026-11-30**, see below)
+- **Shows:** the Gateway of India, lit up at dusk, seen from the front; the arch is in the centre of the picture, so no crop is needed
+- **File page:** https://commons.wikimedia.org/wiki/File:Gateway_of_India_in_the_evening,_Mumbai,_India.jpg
+- **Direct image, 1280 px wide (used):** https://upload.wikimedia.org/wikipedia/commons/thumb/d/d3/Gateway_of_India_in_the_evening%2C_Mumbai%2C_India.jpg/1280px-Gateway_of_India_in_the_evening%2C_Mumbai%2C_India.jpg
+- **Direct image, original (4608×3072 px, 6.0 MB):** https://upload.wikimedia.org/wikipedia/commons/d/d3/Gateway_of_India_in_the_evening%2C_Mumbai%2C_India.jpg
+- **Author:** SriSriChinmaya
+- **Licence:** CC BY-SA 4.0 · https://creativecommons.org/licenses/by-sa/4.0 (Commons API: "CC BY-SA 4.0"; file page text: `{{self|cc-by-sa-4.0}}`, own work)
+- **People check (1280 px file):** only the dark tops of heads of a crowd along the bottom edge, no faces
+- **Replaced:** "Panoramic view of Taj Palace Hotel and Taj Tower with the iconic Gateway of India in the background.jpg" (iMahesh, CC BY-SA 4.0). In that wide picture the arch is on the right and the hotel is in the centre, so the square crop in the app would show the hotel.
+- **Other pictures looked at and not used:** `Gateway of India Mumbai view.jpg` (crowd of people in front), `Gateway Of India2018.jpg` (a person in the foreground), `GatewayofIndia1.jpg` (colours changed by a filter), `Gateway of India-mumbai01.jpg` (stage lighting rigs in the picture, top of the arch only), `GatewayOfBharat.jpg` and `Gateway Of India 1111.jpg` (close-ups of one corner), `Gateway of India Port Mumbai 2.jpg` (arch at the left edge).
 
 ### `rome` → `Assets.xcassets/rome.imageset/rome.jpg`
 - **Title:** Colosseo 2020.jpg
@@ -164,7 +202,43 @@ The app shows the photo with `.scaledToFill()` in a small square (`RoundResultVi
 - **Licence:** CC BY-SA 4.0 · https://creativecommons.org/licenses/by-sa/4.0
 - **People check:** no people
 
-### After approval: download, resize, strip metadata
+### How the 15 photos were added (done 2026-11-30)
+
+No image tool is installed on the Windows PC, so nothing was resized or re-saved locally:
+
+1. **Download** of the JPEG that Wikimedia renders at 1280 px width (960 px for `paris`), one file after the other, with a pause between them.
+2. **Metadata:** a small Python script (standard library only) copied each JPEG and left out the EXIF/XMP block (APP1), the IPTC block (APP13) and comments (COM). Everything else was copied byte for byte, so the picture itself was not recompressed. Checked afterwards for every file: starts with `FF D8`, ends with `FF D9`, same pixel size, and the texts `Exif`, `http://ns.adobe.com/xap` and `Photoshop 3.0` do not appear.
+3. **Asset catalog:** one folder `<id>.imageset` per city with the JPEG and this `Contents.json` (the form Xcode writes when you drag one picture into a new image set: the picture sits in the 1x slot, 2x and 3x stay empty):
+
+```json
+{
+  "images" : [
+    {
+      "filename" : "paris.jpg",
+      "idiom" : "universal",
+      "scale" : "1x"
+    },
+    {
+      "idiom" : "universal",
+      "scale" : "2x"
+    },
+    {
+      "idiom" : "universal",
+      "scale" : "3x"
+    }
+  ],
+  "info" : {
+    "author" : "xcode",
+    "version" : 1
+  }
+}
+```
+
+Why not the shorter form with a single entry and no `"scale"`: Apple's Asset Catalog Format Reference (Image Set Type) says an entry without `scale` is for any display scale and should point to a `.pdf` file. Our files are JPEGs, so they use the 1x slot.
+
+The project uses Xcode's synchronized folders, so the new image sets should appear in Xcode by themselves. Not yet checked in Xcode (no Mac here).
+
+The commands below are the earlier plan for doing the same by hand with ffmpeg/exiftool. They are kept for the next photos:
 
 ```sh
 # 1. download (Wikimedia asks for a User-Agent that names the client)
@@ -179,23 +253,6 @@ exiftool -all= -overwrite_original paris.jpg
 exiftool paris.jpg        # check: only file-system fields are left
 ```
 
-`Assets.xcassets/paris.imageset/Contents.json` (Apple's asset catalog format, single-scale image):
-
-```json
-{
-  "images" : [
-    {
-      "filename" : "paris.jpg",
-      "idiom" : "universal"
-    }
-  ],
-  "info" : {
-    "author" : "xcode",
-    "version" : 1
-  }
-}
-```
-
 The asset name must equal the city `id` (`photo` in `cities.json`), hyphens included: `buenos-aires`, `new-york`, `rio-de-janeiro`, `cape-town`, `mexico-city`.
 
 CC BY and CC BY-SA need, in `docs/CREDITS.md` and on the in-app Acknowledgements screen: title, author, link to the file page, licence name + licence link, and a note that the picture was resized.
@@ -204,7 +261,33 @@ CC BY and CC BY-SA need, in `docs/CREDITS.md` and on the in-app Acknowledgements
 
 ## 2. "Hello" recordings → `GeoDeducr/Resources/Audio/hello_<id>.m4a`
 
-All from Wikimedia Commons (files starting with `LL-` come from the Lingua Libre project). Add `"hello_audio": "hello_<id>"` to a city in `cities.json` **only when its file is in the repo** (the Swift model has `helloAudio: String?`, so cities without the key still decode). Confirm with the SoundPlayer code whether the value is written with or without `.m4a`.
+All from Wikimedia Commons (files starting with `LL-` come from the Lingua Libre project). Add `"hello_audio": "hello_<id>"` to a city in `cities.json` **only when its file is in the repo** (the Swift model has `helloAudio: String?`, so cities without the key still decode). `SoundPlayer.play(fileNamed:)` accepts the value with or without `.m4a`.
+
+**Downloaded 2026-11-30 into `docs/media_raw/audio/` (raw, still to convert):**
+
+| City | Raw file | Word | Chosen recording | Licence | Note |
+|---|---|---|---|---|---|
+| paris | `hello_paris.wav` | bonjour | VIGNERON (first choice) | CC BY 4.0 | |
+| wroclaw | `hello_wroclaw.mp3` | dzień dobry | Borys Kozielski (first choice) | CC BY 4.0 | MP3 version made by Wikimedia (original is `.oga`; no `.wav` recording of this phrase found) |
+| tokyo | `hello_tokyo.wav` | こんにちは | Fukujinzuke (first choice) | CC BY 4.0 | |
+| lisbon | `hello_lisbon.wav` | olá | Santamarcanda (first choice) | CC BY-SA 4.0 | |
+| buenos-aires | `hello_buenos-aires.wav` | hola | CaroEspinoza (first choice) | CC0 | speaker's country not stated |
+| mexico-city | `hello_mexico-city.wav` | hola | CaroEspinoza (same recording) | CC0 | copy of the Buenos Aires file |
+| new-york | `hello_new-york.wav` | hello | Grendelkhan (the `.wav` alternative) | CC0 | accent not stated on the file page. The first choice `En-us-hello.ogg` (US accent, public domain) is Ogg; if it is preferred, take Wikimedia's MP3 version of it |
+| cairo | `hello_cairo.mp3` | السلام عليكم | TwoThirty, `Ar-السلام عليكم.oga` (first choice) | CC BY-SA 3.0 | MP3 version made by Wikimedia; not stated to be Egyptian Arabic |
+| sydney | `hello_sydney.mp3` | g'day | Commander Keane (first choice) | CC BY-SA 4.0 | MP3 version made by Wikimedia |
+| rio-de-janeiro | `hello_rio-de-janeiro.wav` | olá | Juliano P. Junho (first choice) | CC BY-SA 4.0 | Brazilian accent not confirmed: listen first |
+| mumbai | `hello_mumbai.wav` | नमस्ते | QueerEcofeminist (first choice, Hindi) | CC BY-SA 4.0 | |
+| rome | `hello_rome.wav` | ciao | XANA000 | CC0 | "ciao" because no "buongiorno" recording was found |
+| istanbul | `hello_istanbul.wav` | merhaba | ToprakM (first choice) | CC BY 4.0 | |
+| cape-town | `hello_cape-town.wav` | hallo | Oesjaar (Afrikaans) | CC BY-SA 4.0 | "hallo" because no "goeie dag" recording was found |
+| seoul | `hello_seoul.mp3` | 안녕하세요 | Gaillon27 (first choice) | CC BY-SA 4.0 | MP3 version made by Wikimedia: the download of the original `.wav` was refused (HTTP 429, too many requests), also on a second try some minutes later |
+
+All 15 cities have a file; no language was skipped. The `.wav` files are 16-bit mono, 44.1 or 48 kHz, 0.8–1.3 s long, and contain no metadata blocks. The `.mp3` files are 64 kbit/s, 44.1 kHz and contain only an encoder tag ("Lavf…").
+
+"MP3 version made by Wikimedia": Commons keeps its own MP3 copy of every audio file at `https://upload.wikimedia.org/wikipedia/commons/transcoded/<x>/<xy>/<File>/<File>.mp3`. It was used where the original is Ogg Vorbis, which the Mac converter (`afconvert`) cannot read. Going MP3 → AAC compresses the sound twice; for a one-second spoken word this should not be audible, but listen to the result.
+
+Nobody has listened to these recordings yet (no audio check is possible from the script side). **Listen to each one on the Mac before using it.**
 
 - **paris** – French, "bonjour"
   - File page: https://commons.wikimedia.org/wiki/File:LL-Q150_(fra)-VIGNERON-bonjour.wav
@@ -303,7 +386,15 @@ All from Wikimedia Commons (files starting with `LL-` come from the Lingua Libre
   - Direct file: https://upload.wikimedia.org/wikipedia/commons/f/fb/%EC%95%88%EB%85%95%ED%95%98%EC%84%B8%EC%9A%94.ogg
   - Speaker / author: HappyMidnight · Licence: CC BY-SA 4.0 · https://creativecommons.org/licenses/by-sa/4.0
 
-Convert to AAC and strip metadata (PROFESSOR_RULES §4: final audio = AAC `.m4a`):
+**Convert on the Mac** (PROFESSOR_RULES §4: final audio = AAC `.m4a`):
+
+```sh
+bash docs/media_raw/convert_audio_on_mac.sh
+```
+
+The script runs `afconvert -f m4af -d aac -c 1 -b 64000 <in> <out>` (AAC in an `.m4a` file, mono, 64 kbit/s) for every file and writes `GeoDeducr/Resources/Audio/hello_<id>.m4a`. `afconvert` is part of macOS. The flags were checked against a copy of the afconvert option list (https://ss64.com/mac/afconvert.html), **not against a real Mac**: compare with `afconvert -h` on the lab Mac. That list names no option for removing tags; the raw files have none worth removing (see above), and `afinfo <file>.m4a` shows what ended up in the result.
+
+Earlier plan with ffmpeg (works on any computer that has ffmpeg):
 
 ```sh
 curl -L -A "GeoDeducr-student-project/1.0" -o hello_paris_src.wav "<direct file URL>"
@@ -316,6 +407,10 @@ exiftool -all= -overwrite_original hello_paris.m4a
 ## 3. Sound effects (3, all CC0) → `GeoDeducr/Resources/Audio/`
 
 Source: Freesound (on the lecturer's list, "check each sound"). Each page below was opened on 2026-11-30 and shows **Creative Commons 0** (https://creativecommons.org/publicdomain/zero/1.0/). Downloading from Freesound needs a free account.
+
+**Status: not downloaded.** The download approval of 2026-11-30 covers Wikimedia Commons only, and Freesound needs the student's own account (the student creates it and downloads the files).
+
+**Epidemic Sound:** the student wants to check Epidemic Sound for the sound effects. Before using it, check (1) that its licence allows bundling the audio files inside an app (questions to answer from its terms: does it cover apps or only videos and streams, and what happens to the app when the subscription ends), and (2) that it is acceptable under the lecturer's W3 rules: Epidemic Sound is not on the lecturer's list of sources (PROFESSOR_RULES §4), so ask the lecturer first. Its licence terms were not read for this note.
 
 | Target file | Sound | Author | Page | Length / format | Licence |
 |---|---|---|---|---|---|
@@ -339,7 +434,7 @@ The names match the `SoundEffect` enum agreed in `docs/HANDOFF.md` §7 (`pin_dro
 
 ## 4. Tutorial video → `GeoDeducr/Resources/tutorial.mp4`
 
-Own screen recording (OBS or the Simulator), so no licence research is needed. Conversion command from PROFESSOR_RULES §4, plus `-map_metadata -1` to drop metadata:
+**Status: open.** Own screen recording (OBS or the Simulator), so no licence research is needed. Conversion command from PROFESSOR_RULES §4, plus `-map_metadata -1` to drop metadata:
 
 ```sh
 ffmpeg -i in.mov -map_metadata -1 -c:v libx265 -crf 28 -tag:v hvc1 -c:a aac tutorial.mp4
@@ -349,19 +444,65 @@ ffmpeg -i in.mov -map_metadata -1 -c:v libx265 -crf 28 -tag:v hvc1 -c:a aac tuto
 
 ## 5. Open items and things to decide
 
-1. **Approve the downloads.** Nothing is on disk yet.
-2. **`paris` licence wording.** The Commons API reports "Public domain" for this file because the page carries a public-domain tag for the tower itself. The photograph is licensed by its author as **CC BY-SA 3.0** (`{{self|cc-by-sa-3.0}}` in the page text). Credit it as CC BY-SA 3.0.
-3. **Wide pictures in a square crop.** `tokyo`, `sydney`, `rio-de-janeiro`, `mumbai` and `mexico-city` are wide (about 16:9 or wider). The landmark is near the centre in four of them; in `mumbai` the Gateway of India is on the right and the hotel is in the centre, so crop that one by hand before adding it (and say "cropped" in the credit).
-4. **`mumbai` alternatives rejected.** The single shots of the Gateway of India by A.Savin (`File:Mumbai 03-2016 30 Gateway of India.jpg`) are under the Free Art License, which is not on the allowed list. `File:Gateway Of India.jpg` (Joe Ravi, CC BY-SA 3.0) is allowed but has a crowd in front of the arch.
+1. **Downloads:** done on 2026-11-30 for Wikimedia Commons (15 photos, 15 raw recordings). Still open: converting the recordings on the Mac, the sound effects, the video.
+2. **`paris` licence wording (done in CREDITS.md).** The Commons API reports "Public domain" for this file because the page carries a public-domain tag for the tower itself. The photograph is licensed by its author as **CC BY-SA 3.0** (`{{self|cc-by-sa-3.0}}` in the page text). It is credited as CC BY-SA 3.0.
+3. **Pictures in a square crop: look at them in Xcode.** `tokyo`, `sydney`, `rio-de-janeiro` and `mexico-city` are wide (about 16:9 or wider) with the landmark near the centre. `mumbai` was replaced by a picture with the arch in the centre. **`paris` is tall (960×1777):** the centre square shows the middle of the tower without its top and its base. If that looks wrong in `RoundResultView`, the view can align the picture to the top, or a less tall Eiffel Tower photo can be chosen.
+4. **`mumbai` alternatives rejected.** The single shots of the Gateway of India by A.Savin (`File:Mumbai 03-2016 30 Gateway of India.jpg`) are under the Free Art License, which is not on the allowed list. `File:Gateway Of India.jpg` (Joe Ravi, CC BY-SA 3.0) is allowed but has a crowd in front of the arch. The picture now used is described in section 1.
 5. **`buenos-aires` alternative rejected.** `File:Parte superior del Obelisco de Buenos Aires.jpg` (CC BY-SA 4.0) shows an advertising screen with a person's face, so the bridge photo was chosen.
-6. **`sydney` credit line.** The uploader Diliff is David Iliff; the licensing note on the file page says how he wants to be credited. Copy that wording.
-7. **`rome`:** the original is 69.6 MB (12051×8442 px). Use the 1280 px link.
+6. **`sydney` credit line (done in CREDITS.md).** The uploader Diliff is David Iliff. His licensing note (https://commons.wikimedia.org/wiki/User:Diliff/Licensing) suggests this credit: "Photo by DAVID ILIFF. License: https://creativecommons.org/licenses/by-sa/3.0/". The note also asks for the credit to be placed near the picture if possible, so use exactly this wording on the Acknowledgements screen.
+7. **`rome` (done):** the original is 69.6 MB (12051×8442 px). The 1280 px rendering (327 KB) was used.
 8. **Greetings not found on Commons** (searched 2026-11-30): Italian "buongiorno" (only "ciao"), Afrikaans "goeie dag" (only "hallo", "goeie môre", "goeie middag"), Xhosa "molo". Options: use the recordings listed, record them yourself (own recording is the lecturer's preferred source), or leave `hello_audio` out for that city.
 9. **Accents not confirmed:** the Spanish "hola" files (for Argentina and Mexico), the Portuguese "olá" files for Rio and the Arabic greeting for Cairo do not state the speaker's country. Listen before using.
 10. **Font licence files.** Both font licences ask that the licence text travels with the font: put `OFL.txt` (Nunito) and `LICENSE.txt` (Luckiest Guy, Apache 2.0) from https://github.com/google/fonts (`ofl/nunito/`, `apache/luckiestguy/`) next to the `.ttf` files or show the texts on the Acknowledgements screen. The "Downloaded" date of the fonts in `docs/CREDITS.md` is still empty.
 
-### CREDITS.md row template (fill in after each download)
+11. **People in the photos (seen in the 1280 px files on 2026-11-30).** `wroclaw` (a few passers-by at the bottom, one child), `lisbon` (about nine people on the footbridge), `rome` (three people sitting in the foreground), `paris` (visitors far away under the tower) and `mumbai` (tops of heads at the bottom edge) contain people. They are 30–60 px tall in the file, so a face is only a few pixels: not recognizable. The other pictures were checked at 500 px only. The student should look once more in Xcode (rule: no recognizable people).
+12. **Wikimedia limits automatic downloads.** With a client name that has no contact address, some requests were refused with HTTP 429 ("too many requests"): original files and thumbnails in sizes that are not prepared in advance. The standard thumbnail widths (500, 960, 1280 px) and the MP3 versions worked. For more downloads: one file at a time with pauses, or download by hand in the browser.
+13. **`hello_audio` is not in `cities.json` yet.** Add it per city only after the `.m4a` file exists and was listened to (the app shows the "Hear hello" button only when the key is there).
+
+### CREDITS.md row template (for the next photos)
 
 ```
-| `Assets.xcassets/paris.imageset/paris.jpg` | Tour Eiffel Wikimedia Commons | Benh LIEU SONG | https://commons.wikimedia.org/wiki/File:Tour_Eiffel_Wikimedia_Commons.jpg | CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0/), resized | 2026-MM-DD |
+| `Assets.xcassets/paris.imageset/paris.jpg` | Tour Eiffel Wikimedia Commons | Benh LIEU SONG | https://commons.wikimedia.org/wiki/File:Tour_Eiffel_Wikimedia_Commons.jpg | CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0/); resized by Wikimedia to 1280 px, metadata removed | 2026-MM-DD |
 ```
+
+---
+
+## 6. Research note: from 15 to about 100 cities (facts only, nothing downloaded)
+
+The Module 1 design promised "about 100 cities" with a photo each. The app has 15. This note is about the **photos** only; every new city also needs its entry in `cities.json` (coordinates, time zone, checked facts), which is a separate and larger job.
+
+### Is Wikimedia Commons realistic for about 100 city photos?
+
+Yes, with the same manual check per photo. What today's work showed:
+
+- **15 of 15 cities** got a usable landmark photo from Commons under an allowed licence (1× CC0, 2× CC BY, 12× CC BY-SA). One first choice had to be replaced (`mumbai`), and two candidates were rejected earlier for people or advertising (section 5, items 4 and 5).
+- **Not every Commons file is on the lecturer's list.** Commons accepts only free licences (its own policy, `Commons:Licensing`; not re-read today), so NC and ND files should not be there. But it also holds files under the **Free Art License** or **GFDL only**, which are not CC0 / CC BY / CC BY-SA (example found today: A.Savin's Gateway of India photos). The licence must be read for every file.
+- **The API licence field can be wrong for our purpose.** For `paris` it says "Public domain" (the tower), while the photo is CC BY-SA 3.0. So: read the API field **and** the licence box on the file page.
+- **What a reuser must do** (Commons page "Reusing content outside Wikimedia", read 2026-11-30): follow the licence of each file; where it requires credit, credit the creator (not the uploader), name or link the licence, and for share-alike licences keep changed versions under the same licence. The page also warns that other rights can apply besides copyright, for example for pictures of people, and that Wikimedia gives no guarantee about the copyright status of a file.
+- **CC BY-SA in an app** (deed https://creativecommons.org/licenses/by-sa/4.0/deed.en, read 2026-11-30): give credit, link the licence, say if the picture was changed; the same-licence rule applies when the material is remixed, transformed or built upon. The deed does not say whether a resized photo shown inside an app counts as that. CC0 and CC BY photos do not have the same-licence condition. In every case the credit has to be in CREDITS.md and on the Acknowledgements screen.
+- **Download limits:** see section 5, item 12. 100 standard-size thumbnails, one at a time, are fine; fast bulk downloading is not.
+- **App size:** the 15 photos are about 4.4 MB (about 300 KB each at 1280 px). 100 photos would be about 30 MB at 1280 px. The photo is shown in an 88×88 pt square (264 px on a 3x iPhone), so 960 px or even 500 px renderings would be enough there and would cut this to roughly a half or less (estimate from `paris`: 615 KB at 1280 px, 339 KB at 960 px).
+
+### Other sources on the lecturer's list (PROFESSOR_RULES §4)
+
+Licence pages read on 2026-11-30. The conditions are given in our own words; open the link for the exact text. None of these three stock sites uses Creative Commons: each has its own licence. The lecturer's rules still apply to all of them: a CREDITS.md row (title, author, link, licence, date) even where the licence asks for no credit, and no recognizable people.
+
+| Source | Licence page | What it allows | Key conditions |
+|---|---|---|---|
+| **Unsplash** | https://unsplash.com/license | Free download and use, commercial and non-commercial; copying, changing and distributing allowed; credit not required (appreciated) | Photos may not be sold without significant changes. The photos may not be collected to build a similar or competing service. The page does not mention apps by name, and says nothing about people or trademarks in the photo |
+| **Pexels** | https://www.pexels.com/license/ | Free use; changing allowed; credit not required; "app" is named as an allowed use | No selling of unchanged copies. Identifiable people may not be shown in a bad light or offensively. No suggestion that people or brands in the photo endorse the product. No redistribution on other stock-photo or wallpaper platforms |
+| **Pixabay** | https://pixabay.com/service/license-summary/ (summary; only the full Content License is binding and it was not read) | Use without credit; changing and adapting allowed | Content may not be sold or distributed "standalone", that is, with no creative effort added. No immoral or illegal use, especially with recognizable people. Content with recognizable trademarks or brands may not be used commercially. The summary does not mention apps |
+| **NASA** | https://www.nasa.gov/nasa-brand-center/images-and-media/ | NASA's own material is generally not under copyright in the United States | Name NASA as the source. No suggestion that NASA endorses the app. The NASA logos are not free to use. Material from other owners on NASA sites keeps their copyright. Useful only for city pictures from space (for example night views from the ISS), not for landmark photos |
+| **Openverse** | https://openverse.org (its own pages refused automatic reading on 2026-11-30, HTTP 403) | A **search engine** for openly licensed media (project description on https://github.com/WordPress/openverse). Wikipedia describes it as searching Creative Commons and public-domain content from more than 45 sources, including Wikimedia Commons and Flickr | Not a licence of its own: each result has the licence of its source, which can include NC or ND. Check the licence on the source page of every picture. **Not verified today:** which filters it offers (licence type, commercial use, changes allowed) |
+
+Points that matter for this app:
+
+- Pexels and Pixabay forbid selling or distributing unchanged copies. The pages read do not say whether an unchanged photo shown inside an app counts as that, in particular if the app were sold. Open question before any App Store release.
+- Unsplash, Pexels and Pixabay photos have no fixed "author + licence version" record like a Commons file page. Save the photo page link and the download date in CREDITS.md, because their licences can change.
+- Whether a free student app is "commercial" is not defined on the NASA page.
+
+### Rough effort for 85 more photos (estimate, not measured)
+
+- By hand, as done today for one replacement (`mumbai`): search, look at 5–10 candidates for a centred landmark and people, read the licence twice (API + file page), download, strip metadata, image set, CREDITS row: about **10–15 minutes per city → 14–21 hours**.
+- With scripts like the ones used today (licence fields from the Commons API, download of the standard thumbnail, metadata removal, `Contents.json`, CREDITS row; they were temporary helper scripts and are not in the repo), the manual part is choosing the picture and the people check: about **5 minutes per city → about 7 hours**, plus the wait between downloads.
+- Not included: the `cities.json` content for 85 cities, the "hello" recordings (two of the first 15 cities had no recording of the exact greeting on Commons: Rome and Cape Town), and showing 100 credits on the Acknowledgements screen.

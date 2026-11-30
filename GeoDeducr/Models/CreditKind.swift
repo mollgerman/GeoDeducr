@@ -15,4 +15,14 @@ enum CreditKind: CaseIterable, Identifiable {
         case .video:  return "Video"
         }
     }
+
+    /// The small text under a section: what we changed in the files. The Creative Commons
+    /// licences ask to say when a work was changed. nil = nothing to say.
+    var note: String? {
+        switch self {
+        case .photos: return "All photos were resized and their metadata was removed."
+        case .audio:  return "All recordings were converted to AAC (.m4a), mono."
+        case .data, .fonts, .video: return nil
+        }
+    }
 }

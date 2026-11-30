@@ -15,6 +15,10 @@ struct AcknowledgementsView: View {
                         }
                     } header: {
                         Text(kind.title)
+                    } footer: {
+                        if let note = kind.note {
+                            Text(note)
+                        }
                     }
                 }
             }
