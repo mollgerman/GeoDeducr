@@ -6,31 +6,33 @@ import SwiftData
 
 /// Runs one game: 5 rounds, the clues of each round, the pin, the countdown and the scores.
 /// MVVM (lectures W4/W5): GameView shows this state and calls these methods;
-/// it never touches City, Scoring or CityService directly.
+/// it never calls Scoring or a service itself. (Views do show model values, e.g. a RoundResult's city.)
 @MainActor
 @Observable
 final class GameViewModel {
-    static let roundsPerGame = 5
+    private static let roundsPerGame = 5
     /// The countdown turns red when this many seconds are left (design: "low timer").
-    static let lowTimeSeconds = 10
+    private static let lowTimeSeconds = 10
 
     let mode: GameMode
 
     // State the View reads. private(set): only this class may change it.
     private(set) var cities: [City] = []          // the cities of this game, one per round
-    private(set) var roundIndex = 0               // 0 = first round
     private(set) var roundsStarted = 0            // +1 for every new round, also after "Restart"
     private(set) var clues: [Clue] = []           // all clues prepared for this round
     private(set) var cluesShown = 1               // how many of them the player can see
     private(set) var pin: CLLocationCoordinate2D? // nil until the player taps the map
     private(set) var lastResult: RoundResult?     // set when the round is scored
     private(set) var results: [RoundResult] = []  // one per finished round
-    private(set) var timeLeft: TimeInterval?      // seconds left in this round; nil in untimed modes
     private(set) var hasWeather = false           // true = the live clue shows downloaded weather (needs a credit)
     private(set) var isPaused = false             // true = the pause card is on screen
     private(set) var isGameOver = false           // true = show the Game summary
     private(set) var errorMessage: String?
     private(set) var countries: [Country] = []    // borders and names drawn on the map
+
+    // State only this class needs.
+    private var roundIndex = 0            // 0 = first round
+    private var timeLeft: TimeInterval?   // seconds left in this round; nil in untimed modes
 
     /// When tick(now:) last ran with the countdown running; nil while it is stopped.
     private var lastTick: Date?
@@ -38,23 +40,27 @@ final class GameViewModel {
     /// The weather download of the current round, kept so it can be cancelled when the round changes.
     private var weatherTask: Task<Void, Never>?
 
-    private let service: CityService
+    private let cityService: CityService
     private let countryService: CountryService
     private let weatherService: WeatherService
-    private let soundPlayer = SoundPlayer()
+    private let soundPlayer: SoundPlayer
 
-    init(mode: GameMode, service: CityService = CityService(),
+    /// The services have defaults, so the app writes only GameViewModel(mode:).
+    /// A unit test can pass its own instead (Module 3).
+    init(mode: GameMode, cityService: CityService = CityService(),
          countryService: CountryService = CountryService(),
-         weatherService: WeatherService = WeatherService()) {
+         weatherService: WeatherService = WeatherService(),
+         soundPlayer: SoundPlayer = SoundPlayer()) {
         self.mode = mode
-        self.service = service
+        self.cityService = cityService
+        self.soundPlayer = soundPlayer
         self.countryService = countryService
         self.weatherService = weatherService
     }
 
     // MARK: - Values derived from the state (the View only reads these)
 
-    var currentCity: City? {
+    private var currentCity: City? {
         cities.indices.contains(roundIndex) ? cities[roundIndex] : nil
     }
     var roundNumber: Int { roundIndex + 1 }
@@ -106,7 +112,13 @@ final class GameViewModel {
     func startGame() {
         loadCountriesIfNeeded()
         do {
-            let allCities = try service.loadCities()
+            let allCities = try cityService.loadCities()
+            guard !allCities.isEmpty else {
+                // Empty state: a cities.json without cities can't start a game.
+                errorMessage = "There are no cities to play with."
+                Logger.game.error("cities.json contains no cities")
+                return
+            }
             cities = Array(allCities.shuffled().prefix(Self.roundsPerGame))
             results = []
             roundIndex = 0
@@ -190,7 +202,8 @@ final class GameViewModel {
         // On the first tick of a round, or after a pause, there is no previous tick: only remember now.
         var newTimeLeft = timeBefore
         if let lastTick {
-            newTimeLeft -= now.timeIntervalSince(lastTick)
+            // max(…, 0): if the iPhone's clock is set back mid-round, time must not be added.
+            newTimeLeft -= max(now.timeIntervalSince(lastTick), 0)
         }
         lastTick = now
         timeLeft = max(newTimeLeft, 0)

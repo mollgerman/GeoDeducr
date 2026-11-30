@@ -26,7 +26,8 @@ struct RoundResult: Identifiable {
             let guessLocation = CLLocation(latitude: guess.latitude, longitude: guess.longitude)
             let km = guessLocation.distance(from: cityLocation) / 1_000   // metres → km
             distanceKm = km
-            penalty = Scoring.distancePenalty(km: km)
+            // Never more than the maximum, so "maximum − penalty = score" also adds up for a far guess.
+            penalty = min(Scoring.distancePenalty(km: km), maxPoints)
         } else {
             // Design, "Scoring": "no pin scores 0". The whole maximum is the penalty, so score = 0.
             distanceKm = nil

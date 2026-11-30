@@ -33,8 +33,8 @@ struct RoundResultView: View {
 
             row("Max points for the clues used", result.maxPoints.formatted())
             // Design palette: Danger red for penalties, green for what was earned.
-            row(result.hasGuess ? "Distance penalty" : "No pin on the map", "−\(result.penalty.formatted())",
-                valueColor: .feedbackDanger)
+            row(result.hasGuess ? "Distance penalty" : "No pin on the map", penaltyText,
+                valueColor: result.penalty > 0 ? .feedbackDanger : .textPrimary)
             Divider()
             row("Round score", shownScore.formatted(), isTotal: true,
                 valueColor: result.score > 0 ? .feedbackSuccess : .textPrimary)
@@ -59,6 +59,11 @@ struct RoundResultView: View {
                 shownScore = result.score
             }
         }
+    }
+
+    /// "−155", or a plain "0" when the pin was close enough to lose nothing.
+    private var penaltyText: String {
+        result.penalty > 0 ? "−\(result.penalty.formatted())" : "0"
     }
 
     /// "412 km away", or what happened when a timed round ended without a pin.

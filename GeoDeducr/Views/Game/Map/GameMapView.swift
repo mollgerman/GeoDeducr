@@ -19,7 +19,7 @@ struct GameMapView: UIViewRepresentable {
     /// The closest the camera may get to the ground, in metres (zoom in to find the city).
     private static let minimumCameraDistance: CLLocationDistance = 5_000
 
-    /// What every round starts with: the whole world.
+    /// What every round starts with: zoomed far out, with Europe and Africa in the middle.
     static let worldRegion = MKCoordinateRegion(
         center: CLLocationCoordinate2D(latitude: 30, longitude: 10),
         span: MKCoordinateSpan(latitudeDelta: 100, longitudeDelta: 140)
@@ -38,11 +38,14 @@ struct GameMapView: UIViewRepresentable {
             minCenterCoordinateDistance: Self.minimumCameraDistance
         )
         mapView.showsCompass = false
+        mapView.isRotateEnabled = false   // north stays up: there is no compass to turn the map back
+        mapView.isPitchEnabled = false    // always seen from straight above
         mapView.delegate = context.coordinator
         mapView.setRegion(Self.worldRegion, animated: false)
 
         let tap = UITapGestureRecognizer(target: context.coordinator,
                                          action: #selector(Coordinator.handleTap(_:)))
+        tap.delegate = context.coordinator   // lets the tap wait for a possible double tap (see Coordinator)
         mapView.addGestureRecognizer(tap)
         return mapView
     }
@@ -52,4 +55,16 @@ struct GameMapView: UIViewRepresentable {
         context.coordinator.onTap = onTap
         context.coordinator.update(mapView, from: self)
     }
+
+    /// Called when the map leaves the screen. Apple's MKMapViewDelegate documentation asks to set
+    /// the delegate to nil before the map view is released.
+    static func dismantleUIView(_ mapView: MKMapView, coordinator: Coordinator) {
+        mapView.delegate = nil
+    }
+}
+
+#Preview {
+    // Only the satellite map: borders, names and markers come from GameViewModel (see GameView's preview).
+    GameMapView(countries: [], pin: nil, result: nil, roundsStarted: 1, onTap: { _ in })
+        .ignoresSafeArea()
 }

@@ -23,7 +23,15 @@ struct CountryService {
         }
     }
 
+    /// The borders loaded earlier in this run of the app. The file is big (about 840 KB) and never
+    /// changes, so it is read and decoded once, not at the start of every game.
+    private static var loadedCountries: [Country]?
+
     func loadCountries() throws -> [Country] {
+        if let loadedCountries = Self.loadedCountries {
+            return loadedCountries
+        }
+
         guard let url = Bundle.main.url(forResource: "countries", withExtension: "geojson") else {
             Logger.map.error("countries.geojson is missing from the app bundle")
             throw LoadError.fileNotFound
@@ -34,6 +42,7 @@ struct CountryService {
         let features = objects.compactMap { $0 as? MKGeoJSONFeature }
         let countries = features.compactMap { makeCountry(from: $0) }
 
+        Self.loadedCountries = countries
         Logger.map.info("Loaded \(countries.count) country outlines")
         return countries
     }
@@ -65,7 +74,7 @@ struct CountryService {
 }
 
 private extension MKPolygon {
-    /// MapKit stores a polygon's points as map points; MapPolygon needs coordinates.
+    /// MapKit stores a polygon's points as map points; Country keeps them as coordinates.
     var coordinateList: [CLLocationCoordinate2D] {
         let mapPoints = points()
         return (0..<pointCount).map { mapPoints[$0].coordinate }

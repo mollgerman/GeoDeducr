@@ -5,9 +5,9 @@ enum Scoring {
     static let pointsPerExtraClue = 1_000
     static let fullPointsRadiusKm = 25.0
     /// Points lost per km beyond 25 km. 0.4 gives 412 km → −155, close to the design's example (−150).
-    static let penaltyPerKm = 0.4
+    private static let penaltyPerKm = 0.4
     /// Game totals that earn 1, 2 and 3 stars (Module 1 design, "Scoring").
-    static let starThresholds = [5_000, 12_000, 20_000]
+    private static let starThresholds = [5_000, 12_000, 20_000]
     /// A guess this close to the city earns its Passport stamp.
     /// Provisional value: the Module 1 design does not give a number.
     static let stampRadiusKm = 100.0

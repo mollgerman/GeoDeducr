@@ -16,7 +16,11 @@ final class CountryLabelView: MKAnnotationView {
         isEnabled = false            // not selectable: a tap goes through to the map and drops the pin
 
         // The design system's font and colours, converted from SwiftUI's Color to UIKit's UIColor.
-        label.font = UIFont(name: "Nunito-ExtraBold", size: 11) ?? .boldSystemFont(ofSize: 11)
+        // UIFontMetrics makes the 11 pt font follow the player's text size (Dynamic Type), like
+        // Font.custom(_:size:relativeTo:) does in SwiftUI.
+        let baseFont = UIFont(name: "Nunito-ExtraBold", size: 11) ?? .boldSystemFont(ofSize: 11)
+        label.font = UIFontMetrics(forTextStyle: .caption2).scaledFont(for: baseFont)
+        label.adjustsFontForContentSizeCategory = true
         label.textColor = UIColor(Color.surfaceCard)
         label.layer.shadowColor = UIColor(Color.outline).cgColor
         label.layer.shadowOpacity = 0.9

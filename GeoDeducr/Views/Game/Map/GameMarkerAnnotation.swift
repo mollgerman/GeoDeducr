@@ -8,7 +8,7 @@ final class GameMarkerAnnotation: MKPointAnnotation {
         case city
     }
 
-    let kind: Kind
+    private let kind: Kind
 
     init(kind: Kind, coordinate: CLLocationCoordinate2D, title: String) {
         self.kind = kind

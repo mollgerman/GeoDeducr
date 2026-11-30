@@ -4,7 +4,7 @@ import MapKit
 extension GameMapView {
     /// Receives the map's events (taps, "how do I draw this?") through UIKit's delegate pattern,
     /// and remembers what is already on the map so each update only changes what is different.
-    final class Coordinator: NSObject, MKMapViewDelegate {
+    final class Coordinator: NSObject, MKMapViewDelegate, UIGestureRecognizerDelegate {
         var onTap: (CLLocationCoordinate2D) -> Void
 
         private var hasCountries = false
@@ -32,6 +32,14 @@ extension GameMapView {
             guard let mapView = gesture.view as? MKMapView else { return }
             let point = gesture.location(in: mapView)
             onTap(mapView.convert(point, toCoordinateFrom: mapView))
+        }
+
+        /// UIGestureRecognizerDelegate: a double tap zooms the map. Our single tap waits until the
+        /// map's double-tap recognizer has failed, so zooming in does not also move the pin.
+        func gestureRecognizer(_ gestureRecognizer: UIGestureRecognizer,
+                               shouldRequireFailureOf otherGestureRecognizer: UIGestureRecognizer) -> Bool {
+            guard let otherTap = otherGestureRecognizer as? UITapGestureRecognizer else { return false }
+            return otherTap.numberOfTapsRequired == 2
         }
 
         // MARK: - Keeping the map in sync with the game
@@ -102,7 +110,9 @@ extension GameMapView {
             let visibleRect: MKMapRect
             if let guess = result.guess {
                 let coordinates = [guess, result.city.coordinate]
-                let line = MKPolyline(coordinates: coordinates, count: coordinates.count)
+                // Geodesic = the shortest path on the globe, the same path the distance is measured along
+                // (a plain MKPolyline would be straight on the flat map: wrong across the Pacific).
+                let line = MKGeodesicPolyline(coordinates: coordinates, count: coordinates.count)
                 mapView.addOverlay(line, level: .aboveLabels)
                 answerLine = line
                 visibleRect = line.boundingMapRect.insetBy(dx: -50_000, dy: -50_000)
@@ -135,7 +145,7 @@ extension GameMapView {
             }
             if let line = overlay as? MKPolyline {
                 let renderer = MKPolylineRenderer(polyline: line)
-                renderer.strokeColor = UIColor(Color.outline)
+                renderer.strokeColor = UIColor(Color.surfaceCard)   // cream, like the borders: visible on dark imagery
                 renderer.lineWidth = 3
                 renderer.lineDashPattern = [8, 6]
                 return renderer

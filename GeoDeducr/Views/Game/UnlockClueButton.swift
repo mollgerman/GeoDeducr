@@ -8,9 +8,10 @@ struct UnlockClueButton: View {
         Button(action: action) {
             HStack {
                 Image(systemName: "lock.open.fill")
+                    .accessibilityHidden(true)   // decoration: the text says what the button does
                 Text("Unlock next clue")
                 Spacer()
-                Text("−1,000")
+                Text("−\(Scoring.pointsPerExtraClue.formatted())")   // in the player's region format
             }
             .font(.gdHeadline)
             .foregroundStyle(Color.textOnBoard)
@@ -18,7 +19,7 @@ struct UnlockClueButton: View {
             .chunkyBackground(fill: .surfaceBoard, lip: .outline, cornerRadius: 16, lipHeight: 4)
         }
         .buttonStyle(.plain)
-        .accessibilityHint("Lowers the maximum points of this round by 1,000")
+        .accessibilityHint("Lowers the maximum points of this round by \(Scoring.pointsPerExtraClue)")
     }
 }
 

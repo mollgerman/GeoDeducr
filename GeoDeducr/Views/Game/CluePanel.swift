@@ -6,9 +6,13 @@ struct CluePanel: View {
     /// GameViewModel is @Observable, so a plain property is enough: this view redraws when what it reads changes.
     let viewModel: GameViewModel
 
-    /// Open = every clue and the unlock button. Minimized = only the newest clue.
-    /// Only this panel cares, so the state lives here.
-    @State private var isExpanded = true
+    /// Open = every clue so far. Minimized = only the newest clue, so the map stays in view
+    /// (the design's "map-first" default). Only this panel cares, so the state lives here.
+    @State private var isExpanded = false
+
+    /// The tallest the open list of clues may get, in points. With more clues (or a large text size)
+    /// the list scrolls inside this height instead of pushing the drawer off the screen.
+    private let maxClueListHeight: CGFloat = 300
     /// The user's "Reduce Motion" accessibility setting.
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
@@ -88,7 +92,8 @@ struct CluePanel: View {
         }
     }
 
-    /// Open: all the clues so far and the button to unlock the next one. Minimized: the newest clue only.
+    /// Open: all the clues so far. Minimized: the newest clue only.
+    /// The button to unlock the next clue is there in both forms.
     @ViewBuilder
     private var clues: some View {
         if isExpanded {
@@ -102,21 +107,25 @@ struct CluePanel: View {
                     .foregroundStyle(Color.textSecondary)
             }
 
-            ForEach(viewModel.visibleClues) { clue in
-                ClueCard(clue: clue, showsWeatherCredit: needsWeatherCredit(clue))
-                    .transition(clueTransition)
+            // ViewThatFits shows the first of its views that fits: the plain list when it is short
+            // enough, the scrolling list when it is taller than maxClueListHeight.
+            ViewThatFits(in: .vertical) {
+                clueList
+                ScrollView { clueList }
             }
-
-            if viewModel.canUnlockClue {
-                UnlockClueButton {
-                    viewModel.unlockNextClue()
-                }
-            }
+            .frame(maxHeight: maxClueListHeight)
         } else if let newestClue = viewModel.visibleClues.last {
             ClueCard(clue: newestClue, showsWeatherCredit: needsWeatherCredit(newestClue))
+                .id(newestClue.id)   // a new clue is a new view, so it comes in with the transition
                 .transition(clueTransition)
             // One dot per clue of this round; the long green one is the newest clue shown.
             PageDots(count: viewModel.clues.count, current: viewModel.cluesShown - 1, itemName: "Clue")
+        }
+
+        if viewModel.canUnlockClue {
+            UnlockClueButton {
+                viewModel.unlockNextClue()
+            }
         }
 
         if viewModel.pin == nil {
@@ -124,6 +133,17 @@ struct CluePanel: View {
                 .font(.gdFootnote)
                 .foregroundStyle(Color.textSecondary)
         }
+    }
+
+    /// Every clue shown so far, oldest first.
+    private var clueList: some View {
+        VStack(spacing: 12) {
+            ForEach(viewModel.visibleClues) { clue in
+                ClueCard(clue: clue, showsWeatherCredit: needsWeatherCredit(clue))
+                    .transition(clueTransition)
+            }
+        }
+        .padding(.bottom, 4)   // room for the last card's lip inside the scroll area
     }
 
     /// Only the live clue can show downloaded weather, and only then its source is credited on the card.

@@ -16,7 +16,9 @@ struct GameView: View {
     @Environment(\.modelContext) private var modelContext
 
     var body: some View {
-        Group {
+        // A ZStack (not a Group): it stays on screen while its content changes, so the cross-fade
+        // below and the .task (once) belong to it and not to each screen inside.
+        ZStack {
             if let message = viewModel.errorMessage {
                 errorView(message)
             } else if viewModel.isGameOver {
@@ -29,6 +31,9 @@ struct GameView: View {
                     onHome: { dismiss() }
                 )
                 .transition(.opacity)
+            } else if viewModel.cities.isEmpty {
+                // Loading state: the short moment before startGame() has chosen the cities.
+                ProgressView("Loading…")
             } else {
                 gameScreen
                     .transition(.opacity)

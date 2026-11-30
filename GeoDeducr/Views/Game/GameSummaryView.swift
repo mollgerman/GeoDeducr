@@ -62,7 +62,7 @@ struct GameSummaryView: View {
         HStack(spacing: 12) {
             Image(systemName: "trophy.fill")
                 .font(.title)
-                .foregroundStyle(Color.modeDailyFill)
+                .foregroundStyle(Color.modeDailyLip)   // dark gold: the light gold is too pale on cream
                 .accessibilityHidden(true)   // decoration: "Total score" already says what this is
             VStack(alignment: .leading, spacing: 2) {
                 Text("TOTAL SCORE")
@@ -88,7 +88,8 @@ struct GameSummaryView: View {
         HStack(spacing: 4) {
             ForEach(1...3, id: \.self) { number in
                 Image(systemName: number <= stars ? "star.fill" : "star")
-                    .foregroundStyle(number <= stars ? Color.modeDailyFill : Color.textSecondary)
+                    // dark gold for earned stars: the light gold is too pale on the cream card (1.4:1)
+                    .foregroundStyle(number <= stars ? Color.modeDailyLip : Color.textSecondary)
             }
         }
         .font(.title2)
