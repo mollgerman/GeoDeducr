@@ -2,26 +2,35 @@ import CoreLocation
 import Observation
 import OSLog
 
-/// Runs one game: 5 rounds, the clues of each round, the pin and the scores.
+/// Runs one game: 5 rounds, the clues of each round, the pin, the countdown and the scores.
 /// MVVM (lectures W4/W5): GameView shows this state and calls these methods;
 /// it never touches City, Scoring or CityService directly.
 @MainActor
 @Observable
 final class GameViewModel {
     static let roundsPerGame = 5
+    /// The countdown turns red when this many seconds are left (design: "low timer").
+    static let lowTimeSeconds = 10
 
     let mode: GameMode
 
     // State the View reads. private(set): only this class may change it.
     private(set) var cities: [City] = []          // the cities of this game, one per round
     private(set) var roundIndex = 0               // 0 = first round
+    private(set) var roundsStarted = 0            // +1 for every new round, also after "Restart"
     private(set) var clues: [Clue] = []           // all clues prepared for this round
     private(set) var cluesShown = 1               // how many of them the player can see
     private(set) var pin: CLLocationCoordinate2D? // nil until the player taps the map
-    private(set) var lastResult: RoundResult?     // set after "Confirm guess"
+    private(set) var lastResult: RoundResult?     // set when the round is scored
     private(set) var results: [RoundResult] = []  // one per finished round
+    private(set) var timeLeft: TimeInterval?      // seconds left in this round; nil in untimed modes
+    private(set) var isPaused = false             // true = the pause card is on screen
+    private(set) var isGameOver = false           // true = show the Game summary
     private(set) var errorMessage: String?
     private(set) var countries: [Country] = []    // borders and names drawn on the map
+
+    /// When tick(now:) last ran with the countdown running; nil while it is stopped.
+    private var lastTick: Date?
 
     private let service: CityService
     private let countryService: CountryService
@@ -45,6 +54,31 @@ final class GameViewModel {
     var canConfirmGuess: Bool { pin != nil && lastResult == nil }
     var isLastRound: Bool { roundIndex == cities.count - 1 }
     var totalScore: Int { results.reduce(0) { $0 + $1.score } }
+    /// 0 to 3 stars for the game total (shown on the Game summary).
+    var stars: Int { Scoring.stars(total: totalScore) }
+
+    /// Daily, Speed run and Blitz have a countdown; Classic and Few hints do not.
+    var isTimed: Bool { mode.secondsPerRound != nil }
+
+    /// Whole seconds left, rounded up: 0.3 s left still shows "0:01". nil in untimed modes.
+    var secondsLeft: Int? {
+        guard let timeLeft else { return nil }
+        return Int(timeLeft.rounded(.up))
+    }
+
+    /// True in the last 10 seconds of a timed round.
+    var isTimeLow: Bool {
+        guard let secondsLeft else { return false }
+        return secondsLeft <= Self.lowTimeSeconds
+    }
+
+    /// Timed modes: whole seconds until the next clue shows up by itself. nil when none is coming.
+    var secondsUntilNextClue: Int? {
+        guard canUnlockClue, let timeLeft, let roundDuration, let secondsPerClue else { return nil }
+        let elapsed = roundDuration - timeLeft
+        let arrival = Double(cluesShown) * secondsPerClue   // clue 2 after 1 interval, clue 3 after 2 …
+        return max(Int((arrival - elapsed).rounded(.up)), 0)
+    }
 
     // MARK: - Actions (called by the View)
 
@@ -57,11 +91,18 @@ final class GameViewModel {
             results = []
             roundIndex = 0
             errorMessage = nil
+            isPaused = false
+            isGameOver = false
             startRound()
         } catch {
             errorMessage = "The cities could not be loaded."
             Logger.game.error("Starting a game failed: \(error.localizedDescription)")
         }
+    }
+
+    /// "Play again" and "Restart": a new game in the same mode, with new random cities.
+    func restartGame() {
+        startGame()
     }
 
     /// Shows one more clue; the round's maximum drops by 1,000 (see Scoring).
@@ -70,29 +111,86 @@ final class GameViewModel {
         cluesShown += 1
     }
 
-    /// The player tapped the map. The pin can move until the guess is confirmed.
+    /// The player tapped the map. The pin can move until the round is scored, but not while paused.
     func placePin(at coordinate: CLLocationCoordinate2D) {
-        guard lastResult == nil else { return }
+        guard lastResult == nil, !isPaused else { return }
         pin = coordinate
     }
 
-    /// Scores the pin against the real city.
+    /// "Confirm guess": scores the pin against the real city.
     func confirmGuess() {
-        guard canConfirmGuess, let pin, let city = currentCity else { return }
-        let result = RoundResult(city: city, guess: pin, cluesShown: cluesShown)
-        lastResult = result
-        results.append(result)
-        Logger.game.info("Round \(self.roundNumber): \(result.score) points")
+        guard canConfirmGuess else { return }
+        finishRound()
     }
 
-    /// Moves on after the Round result. The summary after the last round comes in step 3.1.
+    /// "Next round" after the Round result (rounds 1 to 4).
     func nextRound() {
         guard !isLastRound else { return }
         roundIndex += 1
         startRound()
     }
 
+    /// "See results" after the last round's result: shows the Game summary.
+    func finishGame() {
+        guard isLastRound, lastResult != nil else { return }
+        isGameOver = true
+        Logger.game.info("Game over: \(self.totalScore) points, \(self.stars) stars")
+    }
+
+    /// Opens the pause card. The countdown stops because tick(now:) ignores a paused game.
+    func pause() {
+        guard !isGameOver else { return }
+        isPaused = true
+    }
+
+    func resume() {
+        isPaused = false
+    }
+
+    /// Moves the countdown of a timed round forward to `now`.
+    /// GameView calls it a few times per second with the current time. A unit test can call it
+    /// with made-up dates instead (first `tick(now: start)`, then `tick(now: start + 6)`),
+    /// so the timer rules can be tested without waiting.
+    func tick(now: Date) {
+        guard isTimerRunning, let timeBefore = timeLeft else {
+            lastTick = nil   // stopped (paused, result shown, untimed): this time must not be counted
+            return
+        }
+
+        // Take away the real time that passed since the previous tick.
+        // On the first tick of a round, or after a pause, there is no previous tick: only remember now.
+        var newTimeLeft = timeBefore
+        if let lastTick {
+            newTimeLeft -= now.timeIntervalSince(lastTick)
+        }
+        lastTick = now
+        timeLeft = max(newTimeLeft, 0)
+
+        revealDueClues()
+        if newTimeLeft <= 0 {
+            // Design, "Scoring": the pin on the map when time runs out counts as the guess; no pin scores 0.
+            finishRound()
+        }
+    }
+
     // MARK: - Private
+
+    /// The round's length in seconds; nil in untimed modes.
+    private var roundDuration: TimeInterval? {
+        guard let seconds = mode.secondsPerRound else { return nil }
+        return TimeInterval(seconds)
+    }
+
+    /// Timed modes show the clues at even intervals: Daily 60 s / 5 clues = one every 12 s.
+    private var secondsPerClue: TimeInterval? {
+        guard let roundDuration else { return nil }
+        return roundDuration / Double(mode.clueCount)
+    }
+
+    /// The countdown runs only while a timed round is being played.
+    private var isTimerRunning: Bool {
+        timeLeft != nil && !isPaused && lastResult == nil && currentCity != nil
+    }
 
     /// The borders only decorate the map: if they fail to load, the game still works without them.
     private func loadCountriesIfNeeded() {
@@ -110,5 +208,29 @@ final class GameViewModel {
         cluesShown = 1
         pin = nil
         lastResult = nil
+        timeLeft = roundDuration   // the full time again; nil in untimed modes
+        lastTick = nil             // the countdown starts with the next tick
+        roundsStarted += 1
+    }
+
+    /// Timed modes: shows every clue whose time has come. Each one lowers the maximum by 1,000,
+    /// exactly like a manual unlock, because the maximum is calculated from cluesShown.
+    private func revealDueClues() {
+        guard let timeLeft, let roundDuration, let secondsPerClue else { return }
+        let elapsed = roundDuration - timeLeft
+        let cluesDue = min(Int(elapsed / secondsPerClue) + 1, clues.count)
+        if cluesDue > cluesShown {
+            cluesShown = cluesDue
+        }
+    }
+
+    /// Scores the round with the pin as it is now and shows the result.
+    /// Without a pin (only possible when the time runs out) the round scores 0.
+    private func finishRound() {
+        guard lastResult == nil, let city = currentCity else { return }
+        let result = RoundResult(city: city, guess: pin, cluesShown: cluesShown)
+        lastResult = result
+        results.append(result)
+        Logger.game.info("Round \(self.roundNumber): \(result.score) points")
     }
 }

@@ -12,7 +12,14 @@ extension GameMapView {
         private var cityMarker: GameMarkerAnnotation?
         private var answerLine: MKPolyline?
         private var shownResultID: UUID?
-        private var shownRoundIndex: Int?
+        private var shownRoundsStarted: Int?
+
+        /// With no guess to frame, the camera shows this much around the city, in map points
+        /// (MapKit's flat-map unit): 3,000,000 points are about 450 km at the equator.
+        private static let noGuessMargin = 3_000_000.0
+
+        /// Reduce Motion (Settings → Accessibility → Motion) turns the map's own animations off.
+        private var animatesMap: Bool { !UIAccessibility.isReduceMotionEnabled }
 
         init(onTap: @escaping (CLLocationCoordinate2D) -> Void) {
             self.onTap = onTap
@@ -34,11 +41,11 @@ extension GameMapView {
             showGuess(map.pin, on: mapView)
             showResult(map.result, on: mapView)
 
-            if map.roundIndex != shownRoundIndex {
-                if shownRoundIndex != nil {   // a new round (not the first time the map appears)
-                    mapView.setRegion(GameMapView.worldRegion, animated: true)
+            if map.roundsStarted != shownRoundsStarted {
+                if shownRoundsStarted != nil {   // a new round (not the first time the map appears)
+                    mapView.setRegion(GameMapView.worldRegion, animated: animatesMap)
                 }
-                shownRoundIndex = map.roundIndex
+                shownRoundsStarted = map.roundsStarted
             }
         }
 
@@ -73,7 +80,8 @@ extension GameMapView {
             }
         }
 
-        /// After "Confirm guess": the real city, a dashed line to the pin, and a camera showing both.
+        /// After the round is scored: the real city, a dashed line to the pin, and a camera showing both.
+        /// If the time ran out with no pin there is no line: the camera shows the city and the land around it.
         private func showResult(_ result: RoundResult?, on mapView: MKMapView) {
             guard result?.id != shownResultID else { return }   // nothing new
             shownResultID = result?.id
@@ -87,18 +95,30 @@ extension GameMapView {
             guard let result else { return }
             let marker = GameMarkerAnnotation(kind: .city, coordinate: result.city.coordinate,
                                               title: result.city.name)
-            let coordinates = [result.guess, result.city.coordinate]
-            let line = MKPolyline(coordinates: coordinates, count: coordinates.count)
             mapView.addAnnotation(marker)
-            mapView.addOverlay(line, level: .aboveLabels)
             cityMarker = marker
-            answerLine = line
 
-            // Show the pin and the city together. The big bottom padding keeps them above the clue panel.
+            // The part of the map the camera must show.
+            let visibleRect: MKMapRect
+            if let guess = result.guess {
+                let coordinates = [guess, result.city.coordinate]
+                let line = MKPolyline(coordinates: coordinates, count: coordinates.count)
+                mapView.addOverlay(line, level: .aboveLabels)
+                answerLine = line
+                visibleRect = line.boundingMapRect.insetBy(dx: -50_000, dy: -50_000)
+            } else {
+                // No pin: a square with the city in the middle.
+                let cityPoint = MKMapPoint(result.city.coordinate)
+                let margin = Self.noGuessMargin
+                visibleRect = MKMapRect(x: cityPoint.x - margin, y: cityPoint.y - margin,
+                                        width: margin * 2, height: margin * 2)
+            }
+
+            // The big bottom padding keeps the pin and the city above the clue panel.
             mapView.setVisibleMapRect(
-                line.boundingMapRect.insetBy(dx: -50_000, dy: -50_000),
+                visibleRect,
                 edgePadding: UIEdgeInsets(top: 120, left: 60, bottom: 380, right: 60),
-                animated: true
+                animated: animatesMap
             )
         }
 
@@ -139,6 +159,7 @@ extension GameMapView {
                 view.markerTintColor = marker.tint
                 view.glyphImage = UIImage(systemName: marker.symbolName)
                 view.displayPriority = .required   // never hidden behind a country name
+                view.animatesWhenAdded = animatesMap   // a new marker pops onto the map
                 return view
 
             default:

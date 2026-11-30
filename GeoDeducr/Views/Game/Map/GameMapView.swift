@@ -11,7 +11,8 @@ struct GameMapView: UIViewRepresentable {
     let countries: [Country]
     let pin: CLLocationCoordinate2D?
     let result: RoundResult?
-    let roundIndex: Int
+    /// Changes every time a round starts (also after "Restart"): the map then zooms back out to the world.
+    let roundsStarted: Int
     /// Called with the map coordinate the player tapped.
     let onTap: (CLLocationCoordinate2D) -> Void
 

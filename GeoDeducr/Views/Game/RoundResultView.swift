@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// The result of one round, shown in the panel after "Confirm guess":
+/// The result of one round, shown in the panel after the round is scored:
 /// city photo, distance and the points breakdown (Module 1 design, screen 5).
 struct RoundResultView: View {
     let result: RoundResult
@@ -8,6 +8,11 @@ struct RoundResultView: View {
     let totalScore: Int
     let onNext: () -> Void
     let onFinish: () -> Void
+
+    /// The round score on screen: 0 at first, the real score once the card has appeared,
+    /// so the digits roll up to it.
+    @State private var shownScore = 0
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
@@ -19,36 +24,45 @@ struct RoundResultView: View {
                     Text(result.city.country)
                         .font(.gdSubheadline)
                         .foregroundStyle(Color.textSecondary)
-                    Text("\(Int(result.distanceKm.rounded()).formatted()) km away")
+                    Text(distanceText)
                         .font(.gdCallout)
                 }
             }
 
             row("Max points for the clues used", result.maxPoints.formatted())
-            row("Distance penalty", "−\(result.penalty.formatted())")
+            row(result.hasGuess ? "Distance penalty" : "No pin on the map", "−\(result.penalty.formatted())")
             Divider()
-            row("Round score", result.score.formatted(), isTotal: true)
+            row("Round score", shownScore.formatted(), isTotal: true)
+                // without Reduce Motion the digits roll; with it the number just changes
+                .contentTransition(reduceMotion ? .identity : .numericText())
             if isLastRound {
                 row("Game total", totalScore.formatted(), isTotal: true)
             }
 
             Button {
                 if isLastRound {
-                    onFinish()   // the Game summary screen comes in step 3.1
+                    onFinish()   // on to the Game summary
                 } else {
                     onNext()
                 }
             } label: {
-                Text(isLastRound ? "Back to Home" : "Next round")
-                    .font(.gdHeadline)
-                    .foregroundStyle(.white)
-                    .frame(maxWidth: .infinity)
-                    .padding(.vertical, 14)
-                    .chunkyBackground(fill: .accent, lip: .outline, cornerRadius: 18, lipHeight: 4)
+                GameButtonLabel(title: isLastRound ? "See results" : "Next round")
             }
             .buttonStyle(.plain)
         }
         .foregroundStyle(Color.textPrimary)
+        .onAppear {
+            // contentTransition only works inside an animation, so the change is wrapped in one.
+            withAnimation(.easeOut(duration: 0.6)) {
+                shownScore = result.score
+            }
+        }
+    }
+
+    /// "412 km away", or what happened when a timed round ended without a pin.
+    private var distanceText: String {
+        guard let km = result.distanceKm else { return "Time ran out: no pin" }
+        return "\(Int(km.rounded()).formatted()) km away"
     }
 
     /// The photo from Assets on top of a placeholder; the placeholder shows until the photo is added.
@@ -74,4 +88,10 @@ struct RoundResultView: View {
         }
         .font(isTotal ? .gdHeadline : .gdCallout)
     }
+}
+
+#Preview {
+    RoundResultView(result: RoundResult.previewSamples[0], isLastRound: false, totalScore: 2_838,
+                    onNext: { }, onFinish: { })
+        .padding()
 }

@@ -1,14 +1,14 @@
 import SwiftUI
 
-/// The cream panel under the map: the clues while guessing, the round result after "Confirm guess".
+/// The cream panel under the map: the clues while guessing, the round result after the round is scored.
 struct CluePanel: View {
     /// GameViewModel is @Observable, so a plain property is enough: this view redraws when what it reads changes.
     let viewModel: GameViewModel
-    /// Called by "Back to Home" after the last round.
-    let onFinish: () -> Void
 
     /// Only this panel cares whether all clues are listed, so the state lives here.
     @State private var showsAllClues = false
+    /// The user's "Reduce Motion" accessibility setting.
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     var body: some View {
         VStack(spacing: 12) {
@@ -19,7 +19,7 @@ struct CluePanel: View {
                     isLastRound: viewModel.isLastRound,
                     totalScore: viewModel.totalScore,
                     onNext: { viewModel.nextRound() },
-                    onFinish: onFinish
+                    onFinish: { viewModel.finishGame() }
                 )
             } else {
                 clues
@@ -28,19 +28,25 @@ struct CluePanel: View {
         }
         .padding(16)
         .chunkyBackground(fill: .surfaceCard, lip: .surfaceLip, cornerRadius: 24)
-        .animation(.spring, value: viewModel.cluesShown)
+        .animation(.spring, value: viewModel.cluesShown)   // also runs when a clue arrives by itself
         .animation(.spring, value: showsAllClues)
-        .onChange(of: viewModel.roundIndex) {
+        .onChange(of: viewModel.roundsStarted) {
             showsAllClues = false
         }
     }
 
+    /// Round number, then (while guessing) the countdown of timed modes and the points still possible.
     private var header: some View {
-        HStack {
+        HStack(spacing: 12) {
             Text("Round \(viewModel.roundNumber) of \(viewModel.cities.count)")
             Spacer()
             if viewModel.lastResult == nil {
+                if let secondsLeft = viewModel.secondsLeft {
+                    CountdownLabel(secondsLeft: secondsLeft, isLow: viewModel.isTimeLow)
+                }
                 Label(viewModel.currentMaxPoints.formatted(), systemImage: "star.fill")
+                    // the digits roll down when a clue costs 1,000
+                    .contentTransition(reduceMotion ? .identity : .numericText(countsDown: true))
                     .accessibilityLabel("Up to \(viewModel.currentMaxPoints) points")
             }
         }
@@ -55,6 +61,7 @@ struct CluePanel: View {
 
         ForEach(shownClues) { clue in
             ClueCard(clue: clue)
+                .transition(clueTransition)
         }
 
         if viewModel.visibleClues.count > 1 {
@@ -66,38 +73,35 @@ struct CluePanel: View {
         }
 
         if viewModel.canUnlockClue {
-            Button {
+            UnlockClueButton(secondsUntilAutoReveal: viewModel.secondsUntilNextClue) {
                 viewModel.unlockNextClue()
-            } label: {
-                HStack {
-                    Image(systemName: "lock.open.fill")
-                    Text("Unlock next clue")
-                    Spacer()
-                    Text("−1,000")
-                }
-                .font(.gdHeadline)
-                .foregroundStyle(Color.textOnBoard)
-                .padding(12)
-                .chunkyBackground(fill: .surfaceBoard, lip: .outline, cornerRadius: 16, lipHeight: 4)
             }
-            .buttonStyle(.plain)
-            .accessibilityHint("Lowers the maximum points of this round by 1,000")
         }
+    }
+
+    /// How a clue card comes and goes: it slides in from the right and fades out.
+    /// With Reduce Motion it only fades, without moving.
+    private var clueTransition: AnyTransition {
+        if reduceMotion {
+            return .opacity
+        }
+        return .asymmetric(insertion: .move(edge: .trailing).combined(with: .opacity), removal: .opacity)
     }
 
     private var guessButton: some View {
         Button {
             viewModel.confirmGuess()
         } label: {
-            Text(viewModel.pin == nil ? "Tap the map to drop a pin" : "Confirm guess")
-                .font(.gdHeadline)
-                .foregroundStyle(.white)
-                .frame(maxWidth: .infinity)
-                .padding(.vertical, 14)
-                .chunkyBackground(fill: viewModel.canConfirmGuess ? .accent : .textSecondary,
-                                  lip: .outline, cornerRadius: 18, lipHeight: 4)
+            GameButtonLabel(title: viewModel.pin == nil ? "Tap the map to drop a pin" : "Confirm guess",
+                            fill: viewModel.canConfirmGuess ? .accent : .textSecondary)
         }
         .buttonStyle(.plain)
         .disabled(!viewModel.canConfirmGuess)
     }
+}
+
+#Preview {
+    // Shows the empty panel only: the clues appear after GameViewModel.startGame() (see GameView's preview).
+    CluePanel(viewModel: GameViewModel(mode: .speedRun))
+        .padding()
 }

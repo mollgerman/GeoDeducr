@@ -4,23 +4,33 @@ import CoreLocation
 struct RoundResult: Identifiable {
     let id = UUID()
     let city: City
-    let guess: CLLocationCoordinate2D
-    let distanceKm: Double
+    /// nil = a timed round ran out before the player dropped a pin.
+    let guess: CLLocationCoordinate2D?
+    /// nil when there is no guess to measure from.
+    let distanceKm: Double?
     let maxPoints: Int
     let penalty: Int
+
+    var hasGuess: Bool { guess != nil }
 
     /// Never below 0, even for a guess on the other side of the world.
     var score: Int { max(maxPoints - penalty, 0) }
 
-    init(city: City, guess: CLLocationCoordinate2D, cluesShown: Int) {
+    init(city: City, guess: CLLocationCoordinate2D?, cluesShown: Int) {
         self.city = city
         self.guess = guess
-
-        let cityLocation = CLLocation(latitude: city.latitude, longitude: city.longitude)
-        let guessLocation = CLLocation(latitude: guess.latitude, longitude: guess.longitude)
-        distanceKm = guessLocation.distance(from: cityLocation) / 1_000   // metres → km
-
         maxPoints = Scoring.maxPoints(cluesShown: cluesShown)
-        penalty = Scoring.distancePenalty(km: distanceKm)
+
+        if let guess {
+            let cityLocation = CLLocation(latitude: city.latitude, longitude: city.longitude)
+            let guessLocation = CLLocation(latitude: guess.latitude, longitude: guess.longitude)
+            let km = guessLocation.distance(from: cityLocation) / 1_000   // metres → km
+            distanceKm = km
+            penalty = Scoring.distancePenalty(km: km)
+        } else {
+            // Design, "Scoring": "no pin scores 0". The whole maximum is the penalty, so score = 0.
+            distanceKm = nil
+            penalty = maxPoints
+        }
     }
 }
