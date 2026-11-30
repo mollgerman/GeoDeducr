@@ -8,6 +8,9 @@ enum Scoring {
     static let penaltyPerKm = 0.4
     /// Game totals that earn 1, 2 and 3 stars (Module 1 design, "Scoring").
     static let starThresholds = [5_000, 12_000, 20_000]
+    /// A guess this close to the city earns its Passport stamp.
+    /// Provisional value: the Module 1 design does not give a number.
+    static let stampRadiusKm = 100.0
 
     /// 1 clue → 5,000 · 2 clues → 4,000 · … · 5 clues → 1,000
     static func maxPoints(cluesShown: Int) -> Int {
@@ -24,5 +27,12 @@ enum Scoring {
     /// 4,999 → 0 · 5,000 → 1 · 12,000 → 2 · 20,000 → 3
     static func stars(total: Int) -> Int {
         starThresholds.filter { total >= $0 }.count
+    }
+
+    /// True when a round's guess earns the city's Passport stamp: 100 km → true · 100.1 km → false.
+    /// nil = the round ended without a pin, so there is no stamp.
+    static func earnsStamp(distanceKm: Double?) -> Bool {
+        guard let distanceKm else { return false }
+        return distanceKm <= stampRadiusKm
     }
 }

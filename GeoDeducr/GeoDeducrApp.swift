@@ -1,3 +1,4 @@
+import SwiftData
 import SwiftUI
 
 /// Entry point of the app: App → Scene (WindowGroup) → View (RootView).
@@ -8,5 +9,9 @@ struct GeoDeducrApp: App {
         WindowGroup {
             RootView()
         }
+        // SwiftData: creates the app's database for CityStamp objects (the Passport stamps) and puts
+        // its model context into the environment of every view. @Query and
+        // @Environment(\.modelContext) find it there.
+        .modelContainer(for: CityStamp.self)
     }
 }

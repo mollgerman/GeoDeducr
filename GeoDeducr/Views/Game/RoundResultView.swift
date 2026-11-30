@@ -13,6 +13,8 @@ struct RoundResultView: View {
     /// so the digits roll up to it.
     @State private var shownScore = 0
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    /// The distance unit chosen in Settings (false = kilometres).
+    @AppStorage(StorageKey.usesMiles) private var usesMiles = false
 
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
@@ -62,7 +64,7 @@ struct RoundResultView: View {
     /// "412 km away", or what happened when a timed round ended without a pin.
     private var distanceText: String {
         guard let km = result.distanceKm else { return "Time ran out: no pin" }
-        return "\(Int(km.rounded()).formatted()) km away"
+        return "\(UnitFormatting.distanceText(km: km, usesMiles: usesMiles)) away"
     }
 
     /// The photo from Assets on top of a placeholder; the placeholder shows until the photo is added.

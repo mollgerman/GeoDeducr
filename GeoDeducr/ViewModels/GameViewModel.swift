@@ -1,6 +1,8 @@
 import CoreLocation
+import Foundation
 import Observation
 import OSLog
+import SwiftData
 
 /// Runs one game: 5 rounds, the clues of each round, the pin, the countdown and the scores.
 /// MVVM (lectures W4/W5): GameView shows this state and calls these methods;
@@ -157,6 +159,13 @@ final class GameViewModel {
         Logger.game.info("Game over: \(self.totalScore) points, \(self.stars) stars")
     }
 
+    /// Saves the finished game: Passport stamps (SwiftData) and the score totals (UserDefaults).
+    /// GameView calls it once, when the Game summary appears, with the app's model context.
+    func saveProgress(in modelContext: ModelContext) {
+        guard isGameOver else { return }
+        ProgressService(modelContext: modelContext).saveGame(results)
+    }
+
     /// Opens the pause card. The countdown stops because tick(now:) ignores a paused game.
     func pause() {
         guard !isGameOver else { return }
@@ -257,7 +266,10 @@ final class GameViewModel {
             // A late answer must not change the clue of another round.
             guard !Task.isCancelled, round == roundsStarted,
                   let index = clues.firstIndex(where: { $0.kind == .live }) else { return }
-            let text = CurrentWeather.liveClueText(weather: weather, localTime: city.localTime(at: .now))
+            // The temperature unit chosen in Settings; bool(forKey:) is false (°C) until it is changed.
+            let usesFahrenheit = UserDefaults.standard.bool(forKey: StorageKey.usesFahrenheit)
+            let text = CurrentWeather.liveClueText(weather: weather, localTime: city.localTime(at: .now),
+                                                   usesFahrenheit: usesFahrenheit)
             clues[index] = Clue(kind: .live, text: text)
             hasWeather = true
         } catch {

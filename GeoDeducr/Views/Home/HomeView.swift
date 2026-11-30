@@ -5,11 +5,13 @@
 //  Created by stud on 17/11/2026.
 //
 
+import SwiftData
 import SwiftUI
 
 struct HomeView: View {
-    /// Sample value. The real saved score comes in step 4.1.
-    private let totalScore = 999_999
+    /// The sum of all finished games. ProgressService saves it in UserDefaults after every game;
+    /// @AppStorage reads it from there and redraws this view when it changes. 0 until a game is saved.
+    @AppStorage(StorageKey.totalScore) private var totalScore = 0
 
     /// nil = no game running. Setting a mode opens the game full screen.
     @State private var selectedMode: GameMode?
@@ -48,4 +50,6 @@ struct HomeView: View {
 
 #Preview {
     HomeView()
+        // A game played in the preview saves its stamps here: a database in memory, not the real one.
+        .modelContainer(for: CityStamp.self, inMemory: true)
 }

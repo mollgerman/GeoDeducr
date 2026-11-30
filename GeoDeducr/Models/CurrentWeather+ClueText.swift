@@ -3,27 +3,25 @@
 extension CurrentWeather {
     /// The live clue, e.g. "It's 14°C and cloudy. Local time is 15:40."
     /// Without weather (still loading, or the download failed) it is only "Local time is 15:40."
-    /// - Parameter localTime: the city's clock time, already formatted, e.g. "15:40".
-    static func liveClueText(weather: CurrentWeather?, localTime: String) -> String {
+    /// - Parameters:
+    ///   - localTime: the city's clock time, already formatted, e.g. "15:40".
+    ///   - usesFahrenheit: the temperature unit chosen in Settings (false = °C).
+    static func liveClueText(weather: CurrentWeather?, localTime: String,
+                             usesFahrenheit: Bool = false) -> String {
         let timeSentence = "Local time is \(localTime)."
 
         // No weather, or a temperature that is not a normal number: show the time only.
-        guard let weather, let degrees = weather.roundedTemperature else {
+        guard let weather,
+              let temperature = UnitFormatting.temperatureText(celsius: weather.temperatureCelsius,
+                                                               usesFahrenheit: usesFahrenheit) else {
             return timeSentence
         }
 
         if let condition = weather.conditionWord {
-            return "It's \(degrees)°C and \(condition). \(timeSentence)"
+            return "It's \(temperature) and \(condition). \(timeSentence)"
         } else {
-            return "It's \(degrees)°C. \(timeSentence)"   // a weather code we don't know
+            return "It's \(temperature). \(timeSentence)"   // a weather code we don't know
         }
-    }
-
-    /// The temperature as a whole number: 13.6 → 14, -0.4 → 0.
-    /// rounded() is "schoolbook" rounding; Int(exactly:) gives nil instead of crashing
-    /// when the value cannot be an Int (far too big, or not a number).
-    private var roundedTemperature: Int? {
-        Int(exactly: temperatureCelsius.rounded())
     }
 
     /// A short word for the WMO weather code, from the table "WMO Weather interpretation codes (WW)"

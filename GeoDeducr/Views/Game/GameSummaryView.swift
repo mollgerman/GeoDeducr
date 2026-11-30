@@ -15,6 +15,8 @@ struct GameSummaryView: View {
     /// so the digits roll up to it.
     @State private var shownTotal = 0
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    /// The distance unit chosen in Settings (false = kilometres).
+    @AppStorage(StorageKey.usesMiles) private var usesMiles = false
 
     var body: some View {
         ScrollView {    // scrolls on small iPhones or with large text, no bounce when everything fits
@@ -136,7 +138,7 @@ struct GameSummaryView: View {
     /// "412 km", or "no pin" when a timed round ended without a guess.
     private func distanceText(for result: RoundResult) -> String {
         guard let km = result.distanceKm else { return "no pin" }
-        return "\(Int(km.rounded()).formatted()) km"
+        return UnitFormatting.distanceText(km: km, usesMiles: usesMiles)
     }
 
     private var buttons: some View {

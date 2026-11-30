@@ -1,3 +1,4 @@
+import SwiftData
 import SwiftUI
 
 /// The game screen: the satellite map (GameMapView) to drop a pin on, a panel with the clues or
@@ -11,6 +12,8 @@ struct GameView: View {
     @Environment(\.dismiss) private var dismiss
     /// Active while the app is in front and in use; inactive or background when the player leaves it.
     @Environment(\.scenePhase) private var scenePhase
+    /// The SwiftData context of the app's model container; the finished game is saved through it.
+    @Environment(\.modelContext) private var modelContext
 
     var body: some View {
         Group {
@@ -41,6 +44,12 @@ struct GameView: View {
             // The player left the app (Home screen, another app, Control Centre): pause, so the countdown stops.
             if scenePhase != .active {
                 viewModel.pause()
+            }
+        }
+        .onChange(of: viewModel.isGameOver) {
+            // isGameOver turns true once per game, when the summary appears: save the game then.
+            if viewModel.isGameOver {
+                viewModel.saveProgress(in: modelContext)
             }
         }
     }
@@ -155,4 +164,5 @@ struct GameView: View {
 
 #Preview {
     GameView(viewModel: GameViewModel(mode: .speedRun))
+        .modelContainer(for: CityStamp.self, inMemory: true)   // a throw-away database for the preview
 }
