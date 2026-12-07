@@ -33,10 +33,12 @@ jobs:
           echo "=== TESTS"; grep -E "✔|✘|Test Case.*(passed|failed)|NOT TAPPABLE|DAILYTEXT|TEST (SUCCEEDED|FAILED)|Expectation failed" build.log | head -80 || true
           tail -5 build.log
           xcrun xcresulttool export attachments --path result.xcresult --output-path shots || true
+          cp -r /tmp/snaps snaps || true
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: shots-${{ matrix.device }}
           path: |
             shots
+            snaps
             build.log

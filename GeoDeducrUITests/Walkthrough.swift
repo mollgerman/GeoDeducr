@@ -32,7 +32,7 @@ final class Walkthrough: XCTestCase {
         sleep(2); shot("home")
         tap("Passport"); sleep(1); shot("passport_empty")
         tap("Settings"); sleep(1); shot("settings")
-        tap("Acknowledgements"); sleep(1); shot("acknowledgements")
+        app.swipeUp(); sleep(1); tap("Acknowledgements"); sleep(1); shot("acknowledgements")
         tap("Home"); sleep(1)
 
         // Classic: one round, every drawer state, pause
@@ -53,15 +53,16 @@ final class Walkthrough: XCTestCase {
         for round in 1...5 {
             tapMap(0.5, 0.35)
             XCTAssertTrue(tap("Confirm guess")); sleep(3)
-            if round == 5 { shot("daily_last_result") }
+            shot("daily_result\(round)")
             XCTAssertTrue(tap(round == 5 ? "See results" : "Next round")); sleep(2)
         }
         shot("summary")
         XCTAssertFalse(app.buttons["Play again"].exists)
         let home = app.buttons.matching(identifier: "Home").allElementsBoundByIndex.last { $0.isHittable }
         home?.tap(); sleep(2); shot("home_daily_played")
-        let played = app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Today:'")).firstMatch
-        XCTAssertTrue(played.exists); XCTAssertFalse(played.isEnabled)
+        let today = NSPredicate(format: "label BEGINSWITH 'Today:'")
+        XCTAssertTrue(app.descendants(matching: .any).matching(today).firstMatch.exists)
+        XCTAssertFalse(app.buttons.matching(today).firstMatch.exists)
         tap("Passport"); sleep(1); shot("passport_after")
     }
 }
