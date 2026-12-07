@@ -1,9 +1,10 @@
 import SwiftUI
 
-/// The "Stamps" view of the Passport: a card with one stamp for every city of the game.
+/// One card of the Passport's "Stamps" view: a stamp for every city of one continent.
 /// A found city is a link to its City detail; a city that is still to find is a "?" that does nothing.
 struct StampGrid: View {
-    let entries: [PassportEntry]   // every city, found or not
+    let title: String              // the continent, e.g. "Europe"
+    let entries: [PassportEntry]   // every city of that continent, found or not
 
     /// .adaptive: as many columns as fit, each at least 68 pt wide (the stamp is 64): 4 on an iPhone.
     private let columns = [GridItem(.adaptive(minimum: 68), spacing: 8)]
@@ -36,7 +37,7 @@ struct StampGrid: View {
     /// Card title on the left, "found / all" on the right.
     private var header: some View {
         HStack {
-            Text("Cities")
+            Text(title)
                 .font(.gdTitle3)
                 .foregroundStyle(Color.textPrimary)
                 .accessibilityAddTraits(.isHeader)
@@ -68,7 +69,7 @@ struct StampGrid: View {
     // NavigationStack, so the links of the found cities work in the preview too
     NavigationStack {
         ScrollView {
-            StampGrid(entries: PassportEntry.previewSamples)
+            StampGrid(title: "Europe", entries: PassportEntry.previewSamples)
                 .padding()
         }
         .navigationDestination(for: PassportEntry.self) { entry in

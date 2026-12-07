@@ -5,6 +5,7 @@ struct City: Codable, Identifiable, Hashable {
     let id: String            // short unique key, e.g. "paris"
     let name: String
     let country: String
+    let continent: String     // e.g. "Europe"; the Passport groups its stamps by continent
     let latitude: Double
     let longitude: Double
     let timeZone: String      // e.g. "Europe/Paris", for the local-time clue

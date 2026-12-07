@@ -3,6 +3,7 @@
     "id": "paris",
     "name": "Paris",
     "country": "France",
+    "continent": "Europe",
     "latitude": 48.8566,
     "longitude": 2.3522,
     "time_zone": "Europe/Paris",
@@ -30,6 +31,7 @@
     "id": "wroclaw",
     "name": "Wrocław",
     "country": "Poland",
+    "continent": "Europe",
     "latitude": 51.1079,
     "longitude": 17.0385,
     "time_zone": "Europe/Warsaw",
@@ -57,6 +59,7 @@
     "id": "tokyo",
     "name": "Tokyo",
     "country": "Japan",
+    "continent": "Asia",
     "latitude": 35.6762,
     "longitude": 139.6503,
     "time_zone": "Asia/Tokyo",
@@ -84,6 +87,7 @@
     "id": "lisbon",
     "name": "Lisbon",
     "country": "Portugal",
+    "continent": "Europe",
     "latitude": 38.7223,
     "longitude": -9.1393,
     "time_zone": "Europe/Lisbon",
@@ -111,6 +115,7 @@
     "id": "buenos-aires",
     "name": "Buenos Aires",
     "country": "Argentina",
+    "continent": "South America",
     "latitude": -34.6037,
     "longitude": -58.3816,
     "time_zone": "America/Argentina/Buenos_Aires",
@@ -138,6 +143,7 @@
     "id": "new-york",
     "name": "New York",
     "country": "United States",
+    "continent": "North America",
     "latitude": 40.7128,
     "longitude": -74.006,
     "time_zone": "America/New_York",
@@ -168,6 +174,7 @@
     "id": "cairo",
     "name": "Cairo",
     "country": "Egypt",
+    "continent": "Africa",
     "latitude": 30.0444,
     "longitude": 31.2357,
     "time_zone": "Africa/Cairo",
@@ -197,6 +204,7 @@
     "id": "sydney",
     "name": "Sydney",
     "country": "Australia",
+    "continent": "Oceania",
     "latitude": -33.8688,
     "longitude": 151.2093,
     "time_zone": "Australia/Sydney",
@@ -226,6 +234,7 @@
     "id": "rio-de-janeiro",
     "name": "Rio de Janeiro",
     "country": "Brazil",
+    "continent": "South America",
     "latitude": -22.9068,
     "longitude": -43.1729,
     "time_zone": "America/Sao_Paulo",
@@ -256,6 +265,7 @@
     "id": "mumbai",
     "name": "Mumbai",
     "country": "India",
+    "continent": "Asia",
     "latitude": 19.076,
     "longitude": 72.8777,
     "time_zone": "Asia/Kolkata",
@@ -285,6 +295,7 @@
     "id": "rome",
     "name": "Rome",
     "country": "Italy",
+    "continent": "Europe",
     "latitude": 41.9028,
     "longitude": 12.4964,
     "time_zone": "Europe/Rome",
@@ -314,6 +325,7 @@
     "id": "istanbul",
     "name": "Istanbul",
     "country": "Turkey",
+    "continent": "Europe",
     "latitude": 41.0082,
     "longitude": 28.9784,
     "time_zone": "Europe/Istanbul",
@@ -344,6 +356,7 @@
     "id": "cape-town",
     "name": "Cape Town",
     "country": "South Africa",
+    "continent": "Africa",
     "latitude": -33.9249,
     "longitude": 18.4241,
     "time_zone": "Africa/Johannesburg",
@@ -374,6 +387,7 @@
     "id": "mexico-city",
     "name": "Mexico City",
     "country": "Mexico",
+    "continent": "North America",
     "latitude": 19.4326,
     "longitude": -99.1332,
     "time_zone": "America/Mexico_City",
@@ -403,6 +417,7 @@
     "id": "seoul",
     "name": "Seoul",
     "country": "South Korea",
+    "continent": "Asia",
     "latitude": 37.5665,
     "longitude": 126.978,
     "time_zone": "Asia/Seoul",
@@ -425,6 +440,333 @@
       "famous_for": [
         "Five grand royal palaces of the Joseon dynasty.",
         "It is the home of K-pop, and of the Gangnam district from the 2012 hit song."
+      ]
+    }
+  },
+  {
+    "id": "manila",
+    "name": "Manila",
+    "country": "Philippines",
+    "continent": "Asia",
+    "latitude": 14.5995,
+    "longitude": 120.9842,
+    "time_zone": "Asia/Manila",
+    "photo": "manila",
+    "fun_fact": "Its Chinatown, Binondo, was founded in 1594 and is said to be the oldest Chinatown in the world.",
+    "facts": {
+      "geography": [
+        "It lies on the eastern shore of a large bay, and a river flows through the middle of the city.",
+        "Fewer than 2 million people live in the city itself, but about 14 million live in its metropolitan area.",
+        "It is one of the most densely populated cities in the world."
+      ],
+      "language": [
+        "People greet you with \"Kumusta\" and welcome you with \"Mabuhay\".",
+        "You pay in pesos."
+      ],
+      "food": [
+        "Adobo: chicken or pork simmered in vinegar, soy sauce and garlic.",
+        "Halo-halo: crushed ice with milk, sweet beans, fruit and purple yam jam."
+      ],
+      "famous_for": [
+        "A walled old town, begun by the Spanish in 1571, stands in the middle of the modern city.",
+        "Jeepneys: brightly painted minibuses that began as army jeeps left behind after the Second World War."
+      ]
+    }
+  },
+  {
+    "id": "delhi",
+    "name": "Delhi",
+    "country": "India",
+    "continent": "Asia",
+    "latitude": 28.6139,
+    "longitude": 77.209,
+    "time_zone": "Asia/Kolkata",
+    "photo": "delhi",
+    "fun_fact": "An iron pillar here has stood in the open air for about 1,600 years without rusting away.",
+    "facts": {
+      "geography": [
+        "It lies far inland, on a river that flows down from the Himalayas.",
+        "More than 28 million people live in its metropolitan area, one of the largest in the world.",
+        "Late May is the hottest time, with highs around 42 °C, and thick fog is common in January."
+      ],
+      "language": [
+        "People greet you with \"Namaste\".",
+        "You pay in rupees."
+      ],
+      "food": [
+        "Chole bhature: spicy chickpea curry with puffy deep-fried bread.",
+        "Butter chicken, made famous by a restaurant in the old town in the 1950s."
+      ],
+      "famous_for": [
+        "A huge fort with red sandstone walls, built for the Mughal emperor Shah Jahan in the 17th century.",
+        "A sandstone minaret more than 72 metres tall, begun in 1199."
+      ]
+    }
+  },
+  {
+    "id": "kolkata",
+    "name": "Kolkata",
+    "country": "India",
+    "continent": "Asia",
+    "latitude": 22.5726,
+    "longitude": 88.3639,
+    "time_zone": "Asia/Kolkata",
+    "photo": "kolkata",
+    "fun_fact": "Its most famous bridge, opened in 1943, has no nuts and bolts: the whole steel structure is held together by rivets.",
+    "facts": {
+      "geography": [
+        "It lies on the east bank of a river, in one of the largest river deltas in the world.",
+        "About 4.5 million people live in the city, and more than 14 million in its metropolitan area.",
+        "It was its country's capital until 1911."
+      ],
+      "language": [
+        "People greet you with \"Nomoshkar\".",
+        "You pay in rupees."
+      ],
+      "food": [
+        "Rosogolla: soft balls of fresh cheese cooked in sugar syrup.",
+        "Kathi rolls: kebab wrapped in a paratha flatbread, a street food that started here."
+      ],
+      "famous_for": [
+        "A huge white marble memorial to Queen Victoria, now a museum.",
+        "Its autumn festival for the goddess Durga is on UNESCO's list of intangible cultural heritage."
+      ]
+    }
+  },
+  {
+    "id": "kathmandu",
+    "name": "Kathmandu",
+    "country": "Nepal",
+    "continent": "Asia",
+    "latitude": 27.7172,
+    "longitude": 85.324,
+    "time_zone": "Asia/Kathmandu",
+    "photo": "kathmandu",
+    "fun_fact": "Clocks here run 5 hours and 45 minutes ahead of UTC. Only three time zones in the world have a 45-minute offset.",
+    "facts": {
+      "geography": [
+        "It lies in a valley about 1,400 m above sea level.",
+        "About 850,000 people live in the city.",
+        "Some of the highest mountains in the world rise to the north of it."
+      ],
+      "language": [
+        "People greet you with \"Namaste\", palms pressed together.",
+        "You pay in rupees."
+      ],
+      "food": [
+        "Momo: steamed dumplings served with a spicy tomato dip.",
+        "Dal bhat: lentil soup with rice, the everyday meal."
+      ],
+      "famous_for": [
+        "Great white stupas with the Buddha's eyes painted on all four sides. The one on a hilltop is nicknamed the Monkey Temple.",
+        "It is the gateway to the Himalayas: most Everest expeditions set out from here."
+      ]
+    }
+  },
+  {
+    "id": "colombo",
+    "name": "Colombo",
+    "country": "Sri Lanka",
+    "continent": "Asia",
+    "latitude": 6.9271,
+    "longitude": 79.8612,
+    "time_zone": "Asia/Colombo",
+    "photo": "colombo",
+    "fun_fact": "A red-and-white striped mosque from 1909 stands in its old market district. Sailors are said to have used it as a landmark for the port.",
+    "facts": {
+      "geography": [
+        "It is a port on the west coast of a tropical island.",
+        "It lies about 7 degrees north of the Equator and is hot all year round.",
+        "It is the biggest city in its country, but the parliament sits in a smaller city right next door."
+      ],
+      "language": [
+        "People greet you with \"Ayubowan\" or \"Vanakkam\".",
+        "You pay in rupees."
+      ],
+      "food": [
+        "Kottu roti: chopped flatbread fried on a hot griddle with vegetables, egg and spices.",
+        "Hoppers: pancakes of fermented rice batter and coconut milk, often with an egg cooked in the middle."
+      ],
+      "famous_for": [
+        "A 350-metre tower shaped like a lotus flower, the tallest self-supporting structure in South Asia.",
+        "Galle Face Green, a seaside lawn half a kilometre long where people fly kites and buy street food in the evening."
+      ]
+    }
+  },
+  {
+    "id": "dubai",
+    "name": "Dubai",
+    "country": "United Arab Emirates",
+    "continent": "Asia",
+    "latitude": 25.2048,
+    "longitude": 55.2708,
+    "time_zone": "Asia/Dubai",
+    "photo": "dubai",
+    "fun_fact": "You can ski here in the desert heat: one shopping mall has an indoor slope 400 metres long, and penguins live there too.",
+    "facts": {
+      "geography": [
+        "It grew up around a natural saltwater creek on a desert coast.",
+        "Summer days reach about 40 °C, and rain is rare.",
+        "It is the biggest city in its country, but the capital is another city further along the coast."
+      ],
+      "language": [
+        "People greet you with \"Marhaba\" or \"As-salamu alaykum\".",
+        "You pay in dirhams."
+      ],
+      "food": [
+        "Luqaimat: small deep-fried dough balls drizzled with syrup or honey, served with coffee."
+      ],
+      "famous_for": [
+        "The tallest building in the world, almost 830 metres high.",
+        "Artificial islands shaped like a palm tree, built out into the sea."
+      ]
+    }
+  },
+  {
+    "id": "doha",
+    "name": "Doha",
+    "country": "Qatar",
+    "continent": "Asia",
+    "latitude": 25.2854,
+    "longitude": 51.531,
+    "time_zone": "Asia/Qatar",
+    "photo": "doha",
+    "fun_fact": "Its old market, Souq Waqif, has a row of falcon shops and a hospital that treats only falcons.",
+    "facts": {
+      "geography": [
+        "It sits on the east coast of a desert peninsula, around a crescent-shaped bay.",
+        "A seaside promenade about 7 km long follows the curve of the bay.",
+        "From May to September it is usually hotter than 38 °C, and it hardly ever rains."
+      ],
+      "language": [
+        "People greet you with \"As-salamu alaykum\", and you answer \"Wa alaykum as-salam\".",
+        "You pay in riyals."
+      ],
+      "food": [
+        "Machboos: rice cooked with meat, onions, tomatoes and spices.",
+        "Karak: strong tea simmered with milk, sugar and cardamom."
+      ],
+      "famous_for": [
+        "It hosted the football World Cup in 2022.",
+        "A museum of Islamic art designed by I. M. Pei stands on its own small island in the bay."
+      ]
+    }
+  },
+  {
+    "id": "amman",
+    "name": "Amman",
+    "country": "Jordan",
+    "continent": "Asia",
+    "latitude": 31.9539,
+    "longitude": 35.9106,
+    "time_zone": "Asia/Amman",
+    "photo": "amman",
+    "fun_fact": "In ancient Greek and Roman times the city was called Philadelphia.",
+    "facts": {
+      "geography": [
+        "It was first built on seven hills and now spreads over at least nineteen.",
+        "It lies between 700 and 1,100 m above sea level, and snow falls once or twice most winters.",
+        "More than 4 million people live here."
+      ],
+      "language": [
+        "People greet you with \"Marhaba\" and welcome you with \"Ahlan wa sahlan\".",
+        "You pay in dinars."
+      ],
+      "food": [
+        "Mansaf: lamb cooked in a sauce of dried fermented yoghurt, served on rice."
+      ],
+      "famous_for": [
+        "A Roman theatre with 6,000 seats, cut into a hillside in the city centre.",
+        "The ruins of a Roman temple of Hercules stand on its hilltop citadel."
+      ]
+    }
+  },
+  {
+    "id": "tehran",
+    "name": "Tehran",
+    "country": "Iran",
+    "continent": "Asia",
+    "latitude": 35.6892,
+    "longitude": 51.389,
+    "time_zone": "Asia/Tehran",
+    "photo": "tehran",
+    "fun_fact": "Valiasr Street, lined with thousands of plane trees, runs for about 18 km and is called the longest street in the Middle East.",
+    "facts": {
+      "geography": [
+        "It lies at the foot of a high mountain range, and its northern districts are hundreds of metres higher than its southern ones.",
+        "About 9 million people live in the city.",
+        "A peak almost 4,000 m high rises right behind it, and dry desert country begins to the south."
+      ],
+      "language": [
+        "People greet you with \"Salam\".",
+        "You pay in rials."
+      ],
+      "food": [
+        "Chelow kabab: grilled kebab served with steamed white rice.",
+        "Tahdig: the golden, crispy crust of rice from the bottom of the pot."
+      ],
+      "famous_for": [
+        "A white marble tower in the shape of an upside-down Y, built in 1971.",
+        "A 435-metre telecommunications tower, one of the tallest in the world."
+      ]
+    }
+  },
+  {
+    "id": "tashkent",
+    "name": "Tashkent",
+    "country": "Uzbekistan",
+    "continent": "Asia",
+    "latitude": 41.2995,
+    "longitude": 69.2401,
+    "time_zone": "Asia/Tashkent",
+    "photo": "tashkent",
+    "fun_fact": "Its name means \"Stone City\", yet an earthquake in 1966 destroyed much of its old town.",
+    "facts": {
+      "geography": [
+        "It lies on a well-watered plain beside a river, far from any ocean.",
+        "About 3 million people live here.",
+        "Summers are long, hot and dry, and winters are cold and often snowy."
+      ],
+      "language": [
+        "People greet you with \"Assalomu alaykum\" or simply \"Salom\".",
+        "You pay in sum."
+      ],
+      "food": [
+        "Plov: rice simmered with lamb, carrots and onions in a big cauldron over an open fire."
+      ],
+      "famous_for": [
+        "The first metro in Central Asia, opened in 1977, with stations decorated in marble, granite and ceramics.",
+        "A bazaar under a huge blue dome in the old town."
+      ]
+    }
+  },
+  {
+    "id": "almaty",
+    "name": "Almaty",
+    "country": "Kazakhstan",
+    "continent": "Asia",
+    "latitude": 43.238,
+    "longitude": 76.9455,
+    "time_zone": "Asia/Almaty",
+    "photo": "almaty",
+    "fun_fact": "Its brightly painted cathedral is 56 metres tall and built of wood. It survived a strong earthquake in 1911 with little damage.",
+    "facts": {
+      "geography": [
+        "It lies at the foot of snow-capped mountains, 700 to 900 m above sea level.",
+        "More than 2 million people live here.",
+        "It is the biggest city in its country, and it was the capital until 1997."
+      ],
+      "language": [
+        "People greet you with \"Salem\" or, more formally, \"Salemetsiz be\".",
+        "You pay in tenge."
+      ],
+      "food": [
+        "Beshbarmak: boiled horse meat or mutton on thin sheets of pasta, served with broth.",
+        "Baursak, balls of fried dough, and kumis, fermented mare's milk."
+      ],
+      "famous_for": [
+        "Apples: the wild ancestor of the apple is thought to come from the mountains around the city.",
+        "A huge ice-skating rink high in the mountains above the city, almost 1,700 m above sea level."
       ]
     }
   }

@@ -80,9 +80,15 @@ struct PassportView: View {
             switch displayMode {
             case .stamps:
                 ScrollView {
-                    StampGrid(entries: entries)
-                        .padding(.horizontal, 20)
-                        .padding(.bottom, 16)   // room for the card's lip
+                    // One card of stamps per continent, as in the design.
+                    VStack(spacing: 20) {
+                        ForEach(viewModel.continents, id: \.self) { continent in
+                            StampGrid(title: continent,
+                                      entries: entries.filter { $0.city.continent == continent })
+                        }
+                    }
+                    .padding(.horizontal, 20)
+                    .padding(.bottom, 16)   // room for the last card's lip
                 }
             case .list:
                 PassportList(entries: found)

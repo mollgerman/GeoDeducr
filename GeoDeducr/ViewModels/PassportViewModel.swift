@@ -27,6 +27,11 @@ final class PassportViewModel {
         self.service = service
     }
 
+    /// The continents of the cities, each one once (a Set has no duplicates), A → Z.
+    var continents: [String] {
+        Set(cities.map { $0.continent }).sorted()
+    }
+
     // MARK: - Actions (called by the View)
 
     /// Loads the list of cities. Also the action of the "Retry" button on the error screen.
