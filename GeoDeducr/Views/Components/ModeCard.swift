@@ -26,6 +26,8 @@ struct ModeCard: View {
                     .font(.gdTitle3)
                 Text(subtitle)
                     .font(.gdSubheadline)
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.8)   // shrinks a little on a narrow iPhone instead of wrapping
             }
 
             Spacer()    // pushes the content left, stretches the card to full width

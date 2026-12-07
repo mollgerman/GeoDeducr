@@ -13,6 +13,8 @@ struct GameMapView: UIViewRepresentable {
     let result: RoundResult?
     /// Changes every time a round starts (also after "Restart"): the map then zooms back out to the world.
     let roundsStarted: Int
+    /// Where the clue drawer begins, in points from the top of the screen; 0 until it was measured.
+    let drawerTop: CGFloat
     /// Called with the map coordinate the player tapped.
     let onTap: (CLLocationCoordinate2D) -> Void
 
@@ -65,6 +67,6 @@ struct GameMapView: UIViewRepresentable {
 
 #Preview {
     // Only the satellite map: borders, names and markers come from GameViewModel (see GameView's preview).
-    GameMapView(countries: [], pin: nil, result: nil, roundsStarted: 1, onTap: { _ in })
+    GameMapView(countries: [], pin: nil, result: nil, roundsStarted: 1, drawerTop: 0, onTap: { _ in })
         .ignoresSafeArea()
 }

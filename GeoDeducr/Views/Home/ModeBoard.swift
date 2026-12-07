@@ -41,23 +41,22 @@ struct ModeBoard: View {
         .overlay { nails }
     }
 
-    /// Something the player taps is a Button (HIG), with our card as its label.
+    /// A mode the player can start is a Button (HIG) with our card as its label.
+    /// Today's finished Daily Challenge only shows its result, so it is the card without a button.
+    @ViewBuilder
     private func card(for mode: GameMode, now: Date) -> some View {
-        let isDoneToday = mode == .daily && dailyDay == DailyChallenge.dayNumber(for: now)
-        return Button {
-            selectedMode = mode
-        } label: {
-            ModeCard(
-                title: isDoneToday ? "Today: \(dailyScore.formatted()) pts" : mode.title,
-                subtitle: isDoneToday ? nextChallengeText(now: now) : mode.subtitle,
-                icon: isDoneToday ? "trophy.fill" : mode.icon,
-                fill: mode.fill,
-                lip: mode.lip,
-                textColor: mode.textColor
-            )
+        if mode == .daily && dailyDay == DailyChallenge.dayNumber(for: now) {
+            ModeCard(title: "Today: \(dailyScore.formatted()) pts", subtitle: nextChallengeText(now: now),
+                     icon: "trophy.fill", fill: mode.fill, lip: mode.lip, textColor: mode.textColor)
+        } else {
+            Button {
+                selectedMode = mode
+            } label: {
+                ModeCard(title: mode.title, subtitle: mode.subtitle,
+                         icon: mode.icon, fill: mode.fill, lip: mode.lip, textColor: mode.textColor)
+            }
+            .buttonStyle(.plain)   // keep our own look instead of the default blue button style
         }
-        .buttonStyle(.plain)   // keep our own look instead of the default blue button style
-        .disabled(isDoneToday)
     }
 
     /// Design, "Mode=Daily Played": the card shows today's score and the time to the next challenge.

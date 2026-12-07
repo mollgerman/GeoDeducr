@@ -9,6 +9,9 @@ struct GameView: View {
     /// for as long as the screen is open, so the game is not reset when HomeView redraws.
     @State var viewModel: GameViewModel
 
+    /// Where the clue drawer begins, in points from the top of the screen. The map needs it to show
+    /// the pin and the city above the drawer.
+    @State private var drawerTop: CGFloat = 0
     @Environment(\.dismiss) private var dismiss
     /// Active while the app is in front and in use; inactive or background when the player leaves it.
     @Environment(\.scenePhase) private var scenePhase
@@ -22,15 +25,8 @@ struct GameView: View {
             if let message = viewModel.errorMessage {
                 errorView(message)
             } else if viewModel.isGameOver {
-                GameSummaryView(
-                    mode: viewModel.mode,
-                    results: viewModel.results,
-                    totalScore: viewModel.totalScore,
-                    stars: viewModel.stars,
-                    onPlayAgain: { viewModel.restartGame() },
-                    onHome: { dismiss() }
-                )
-                .transition(.opacity)
+                summary
+                    .transition(.opacity)
             } else if viewModel.cities.isEmpty {
                 // Loading state: the short moment before startGame() has chosen the cities.
                 ProgressView("Loading…")
@@ -59,6 +55,18 @@ struct GameView: View {
         }
     }
 
+    /// The Game summary after the last round.
+    private var summary: some View {
+        GameSummaryView(
+            mode: viewModel.mode,
+            results: viewModel.results,
+            totalScore: viewModel.totalScore,
+            stars: viewModel.stars,
+            onPlayAgain: { viewModel.restartGame() },
+            onHome: { dismiss() }
+        )
+    }
+
     /// The full-screen map with the clue drawer over its bottom, the pause button,
     /// and the pause card while paused.
     private var gameScreen: some View {
@@ -68,6 +76,7 @@ struct GameView: View {
                 pin: viewModel.pin,
                 result: viewModel.lastResult,
                 roundsStarted: viewModel.roundsStarted,
+                drawerTop: drawerTop,
                 onTap: { viewModel.placePin(at: $0) }
             )
             // The map fills the whole screen: behind the status bar and behind the drawer below.
@@ -75,8 +84,8 @@ struct GameView: View {
 
             topBar   // stays inside the safe area, under the status bar
         }
-        // safeAreaInset puts the drawer at the bottom, over the map, and adds its height to the
-        // safe area, so the map knows which part of it is covered.
+        .overlay(alignment: .top) { statusBarBackground }
+        // safeAreaInset puts the drawer at the bottom, over the map.
         .safeAreaInset(edge: .bottom) { bottomControls }
         .overlay {
             if viewModel.isPaused {
@@ -88,6 +97,15 @@ struct GameView: View {
         .task {
             await runCountdown()
         }
+    }
+
+    /// HIG, "Obscure content under the status bar": a blurred strip keeps the time and the battery
+    /// readable on the dark satellite photos. The view has no height itself; its background grows
+    /// into the safe area above it, which is exactly the status bar.
+    private var statusBarBackground: some View {
+        Color.clear
+            .frame(height: 0)
+            .background(.regularMaterial, ignoresSafeAreaEdges: .top)
     }
 
     /// "Confirm guess" floating above the clue drawer (as in the Figma design).
@@ -102,6 +120,11 @@ struct GameView: View {
                 .transition(.opacity)
             }
             CluePanel(viewModel: viewModel)
+                .onGeometryChange(for: CGFloat.self) { geometry in
+                    geometry.frame(in: .global).minY   // global = measured from the top of the screen
+                } action: { newTop in
+                    drawerTop = newTop
+                }
         }
         .padding(.horizontal, 12)
         .padding(.bottom, 8)
