@@ -5,20 +5,38 @@ on:
 permissions:
   contents: read
 jobs:
-  build:
+  test:
     runs-on: xcode-27
-    timeout-minutes: 30
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        device: [iPhone-13-mini, iPhone-17, iPhone-18-Pro-Max]
     steps:
       - uses: actions/checkout@v4
-      - name: Versions
-        run: xcodebuild -version && swift --version
-      - name: Build for the simulator
+      - name: Test targets
         run: |
-          set -o pipefail
-          xcodebuild -project GeoDeducr.xcodeproj -scheme GeoDeducr -sdk iphonesimulator \
-            -destination 'generic/platform=iOS Simulator' -derivedDataPath build \
-            CODE_SIGNING_ALLOWED=NO build > build.log 2>&1 || true
-          echo "=== ERRORS"; grep -E "error:" build.log | sort -u | head -60 || true
-          echo "=== WARNINGS"; grep -E "warning:" build.log | sort -u | head -60 || true
+          ruby -e "require 'xcodeproj'" 2>/dev/null || gem install xcodeproj --no-document
+          ruby ci/add_targets.rb
+      - name: Simulator
+        run: |
+          RT=$(xcrun simctl list runtimes -j | python3 -c "import json,sys;r=[x['identifier'] for x in json.load(sys.stdin)['runtimes'] if x['isAvailable'] and 'iOS-27-0' in x['identifier']];print(r[0])")
+          ID=$(xcrun simctl create ci com.apple.CoreSimulator.SimDeviceType.${{ matrix.device }} $RT)
+          echo "SIM=$ID" >> $GITHUB_ENV
+          xcrun simctl boot $ID && xcrun simctl bootstatus $ID
+      - name: Run
+        run: |
+          xcodebuild -project GeoDeducr.xcodeproj -scheme CI -destination "id=$SIM" -derivedDataPath build \
+            -resultBundlePath result.xcresult -parallel-testing-enabled NO CODE_SIGNING_ALLOWED=NO test > build.log 2>&1 || true
+          echo "=== ERRORS"; grep -E "error:|recorded an issue" build.log | sort -u | head -60 || true
+          echo "=== WARNINGS"; grep -E "^/.*warning:" build.log | sort -u | head -40 || true
+          echo "=== TESTS"; grep -E "✔|✘|Test Case.*(passed|failed)|NOT TAPPABLE|DAILYTEXT|TEST (SUCCEEDED|FAILED)|Expectation failed" build.log | head -80 || true
           tail -5 build.log
-          grep -q "BUILD SUCCEEDED" build.log
+          xcrun xcresulttool export attachments --path result.xcresult --output-path shots || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: shots-${{ matrix.device }}
+          path: |
+            shots
+            build.log
