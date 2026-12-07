@@ -48,9 +48,9 @@ struct ModeBoard: View {
             selectedMode = mode
         } label: {
             ModeCard(
-                title: mode.title,
-                subtitle: isDoneToday ? doneSubtitle(now: now) : mode.subtitle,
-                icon: isDoneToday ? "checkmark.circle.fill" : mode.icon,
+                title: isDoneToday ? "Today: \(dailyScore.formatted()) pts" : mode.title,
+                subtitle: isDoneToday ? nextChallengeText(now: now) : mode.subtitle,
+                icon: isDoneToday ? "trophy.fill" : mode.icon,
                 fill: mode.fill,
                 lip: mode.lip,
                 textColor: mode.textColor
@@ -60,9 +60,10 @@ struct ModeBoard: View {
         .disabled(isDoneToday)
     }
 
-    /// Design: after today's Daily Challenge its card shows the score and the time to the next one.
-    private func doneSubtitle(now: Date) -> String {
-        "\(dailyScore.formatted()) pts · next in \(DailyChallenge.hoursUntilNext(from: now)) h"
+    /// Design, "Mode=Daily Played": the card shows today's score and the time to the next challenge.
+    private func nextChallengeText(now: Date) -> String {
+        let time = DailyChallenge.timeUntilNext(from: now)
+        return "Next challenge in \(time.formatted(.units(allowed: [.hours, .minutes], width: .narrow)))"   // 6h 12m
     }
 
     /// Four nails, one in each corner of the board.
