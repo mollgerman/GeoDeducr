@@ -1,6 +1,13 @@
 # Professor's rules for GeoDeducr (from lectures W2–W5)
 
 **Source:** mgr inż. Oleksandr Yeroshkin, *Mobile Applications for iOS*, lecture slides W2 (UI/UX), W3 (multimedia & copyright), W4 (implementation rules & app structure), W5 (Swift basics & core libraries). Read 17 Nov 2026.
+**Checked against the original slides on 7 Dec 2026** (local copies in `docs/lectures/`, git-ignored: the slides are the lecturer's and the repo is public). Points the summary left open:
+- *Passing the ViewModel in* is allowed: W5 "Good MVVM: clear layers" writes `@State var viewModel: PlayersViewModel` and passes it from outside. `GameView` does exactly this.
+- *`async throws`* is shown for services that download. Our `WeatherService` follows it; reading a file from the app bundle uses plain `throws` (as `decode(data)` in W5 "Common beginner mistakes").
+- *TASL* (W3) asks for the licence's **name and link**: `License.swift` holds both, and Acknowledgements shows them.
+- *SF Symbols*: "not in app icons **or logos**" (W3). The app icon and the splash globe are our own Figma drawing.
+- *LICENSE*: "Your own code: add a LICENSE file to every repository" (W3).
+- *GitHub Actions* ("build and test automatically") is on the W4 GitHub slide.
 **Use:** check every class's work against this list. Where Apple's docs and these slides differ, follow the slides.
 
 ---
