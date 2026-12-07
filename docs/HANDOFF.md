@@ -6,7 +6,7 @@
 - Branch `feature/hundred-cities` holds the newest work; `main` is at `cfb7731` (30 Nov) until it is merged.
 - **Verified with Xcode 27.1 on GitHub's macOS runner** (temporary branch `build-check`, not for `main`): the app builds without errors or compiler warnings, 10 Swift Testing tests pass, and a scripted run plays the app on iPhone 13 mini, 17 and 18 Pro Max and takes screenshots. A real iPhone has not been tried yet.
 - **Done:** Class 3 and Class 4 (saving, Passport by continent, Settings, Acknowledgements), app icon, MIT licence, hello clips for 15 cities, Daily Challenge (same 5 random cities for everyone, once a day; `Models/DailyChallenge.swift`, GameplayKit's seeded random source).
-- **In progress:** the list of 100 cities with photos and credits (`docs/cities_work/`, git-ignored).
+- **100 cities** with checked clues, one licensed photo each and their credits (30 Europe, 25 Asia, 14 North America, 13 Africa, 11 South America, 7 Oceania). Only the first 15 have a hello clip.
 
 ## What the screenshots showed and how it was fixed
 - The result camera hid the city behind the card: SwiftUI's `safeAreaInset` does not reach `MKMapView`. `GameView` now measures where the drawer begins (`onGeometryChange`) and the Coordinator keeps that part free. MapKit adds the map's `layoutMargins` to `edgePadding`, so they are subtracted.

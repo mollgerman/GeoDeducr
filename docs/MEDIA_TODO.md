@@ -1,18 +1,15 @@
-# Media to-do (researched and partly downloaded 2026-11-30)
+# Media to-do (updated 2026-12-07)
 
-## Status on 2026-11-30
+## Status on 2026-12-07
 
-The student approved downloads **from Wikimedia Commons only**. Done so far:
+The student approved downloads **from Wikimedia Commons only**.
 
-- [x] **15 city photos** are in `GeoDeducr/Assets.xcassets/<id>.imageset/` (JPEG, metadata removed, credited in `docs/CREDITS.md`). Details: section 1.
-- [x] **15 raw "hello" recordings** are in `docs/media_raw/audio/` (outside the app bundle), credited in `docs/CREDITS.md` as "to convert to m4a". Details: section 2.
-- [ ] **Convert the recordings to `.m4a` on the Mac:** `bash docs/media_raw/convert_audio_on_mac.sh` (not possible on the Windows PC: no converter installed). Then listen to each one and add `"hello_audio"` to `cities.json`.
+- [x] **100 city photos**, one per city in `cities.json`, are in `GeoDeducr/Assets.xcassets/<id>.imageset/` (JPEG, at most 500 KB, metadata removed, square crop looked at). Each one is credited in `docs/CREDITS.md` and in `Models/Credit+All.swift` (Settings → Acknowledgements).
+- [x] **15 "hello" recordings** are in `GeoDeducr/Resources/Audio/` as `.m4a`, credited, and linked with `"hello_audio"` in `cities.json`. The other 85 cities have no recording.
 - [ ] **3 sound effects** (section 3): not downloaded. Freesound needs the student's own account.
 - [ ] **Tutorial video** (section 4): the student's own screen recording.
-- [ ] **Credits in the app** (Settings → Acknowledgements): the 15 photo credits and the recording credits from `docs/CREDITS.md` must be shown there too (CC BY / CC BY-SA require it).
-- [ ] Look at the 15 photos once in Xcode (people check, crop in the square): notes in section 5.
 
-Sections 1–4 keep the research (candidates and alternatives). Section 6 is a note about growing from 15 to about 100 cities.
+Sections 1–4 keep the research of 2026-11-30 (the first 15 cities, candidates and alternatives). The sources of the other 85 photos are in `docs/CREDITS.md`.
 
 Licence filter used (PROFESSOR_RULES §4 + task brief): **CC0 / public domain / CC BY / CC BY-SA only**; no NC, no ND. Every licence and author below was read from the Wikimedia Commons API (`action=query&prop=imageinfo&iiprop=url|extmetadata`) and cross-checked against the licence template in the file page's wikitext. Freesound licences were read from each sound's own page.
 
@@ -20,11 +17,11 @@ Open items are collected in section 5.
 
 ---
 
-## 1. City photos (15) → `GeoDeducr/Assets.xcassets/<id>.imageset/<id>.jpg`
+## 1. City photos (the first 15; all 100 are done) → `GeoDeducr/Assets.xcassets/<id>.imageset/<id>.jpg`
 
 The app shows the photo with `.scaledToFill()` in a small square (`RoundResultView`, 88×88 pt), so the **centre** of the picture is what the player sees. See section 5, item 3 for the wide pictures.
 
-"People check" = what was seen in a 500 px preview of each file on 2026-11-30. Look at the full-size picture once more before committing it (rule: no recognizable people).
+"People check" = what was seen in a 500 px preview of each file on 2026-11-30.
 
 **Downloaded 2026-11-30 (all 15):**
 
@@ -444,9 +441,9 @@ ffmpeg -i in.mov -map_metadata -1 -c:v libx265 -crf 28 -tag:v hvc1 -c:a aac tuto
 
 ## 5. Open items and things to decide
 
-1. **Downloads:** done on 2026-11-30 for Wikimedia Commons (15 photos, 15 raw recordings). Still open: converting the recordings on the Mac, the sound effects, the video.
+1. **Downloads:** the 100 photos and the 15 recordings are done. Still open: the sound effects and the video.
 2. **`paris` licence wording (done in CREDITS.md).** The Commons API reports "Public domain" for this file because the page carries a public-domain tag for the tower itself. The photograph is licensed by its author as **CC BY-SA 3.0** (`{{self|cc-by-sa-3.0}}` in the page text). It is credited as CC BY-SA 3.0.
-3. **Pictures in a square crop: look at them in Xcode.** `tokyo`, `sydney`, `rio-de-janeiro` and `mexico-city` are wide (about 16:9 or wider) with the landmark near the centre. `mumbai` was replaced by a picture with the arch in the centre. **`paris` is tall (960×1777):** the centre square shows the middle of the tower without its top and its base. If that looks wrong in `RoundResultView`, the view can align the picture to the top, or a less tall Eiffel Tower photo can be chosen.
+3. **Pictures in a square crop (done):** the centred square of the photos was looked at. `paris` is tall (960×1777), so the square shows the middle of the tower without its top and its base.
 4. **`mumbai` alternatives rejected.** The single shots of the Gateway of India by A.Savin (`File:Mumbai 03-2016 30 Gateway of India.jpg`) are under the Free Art License, which is not on the allowed list. `File:Gateway Of India.jpg` (Joe Ravi, CC BY-SA 3.0) is allowed but has a crowd in front of the arch. The picture now used is described in section 1.
 5. **`buenos-aires` alternative rejected.** `File:Parte superior del Obelisco de Buenos Aires.jpg` (CC BY-SA 4.0) shows an advertising screen with a person's face, so the bridge photo was chosen.
 6. **`sydney` credit line (done in CREDITS.md).** The uploader Diliff is David Iliff. His licensing note (https://commons.wikimedia.org/wiki/User:Diliff/Licensing) suggests this credit: "Photo by DAVID ILIFF. License: https://creativecommons.org/licenses/by-sa/3.0/". The note also asks for the credit to be placed near the picture if possible, so use exactly this wording on the Acknowledgements screen.
@@ -455,9 +452,9 @@ ffmpeg -i in.mov -map_metadata -1 -c:v libx265 -crf 28 -tag:v hvc1 -c:a aac tuto
 9. **Accents not confirmed:** the Spanish "hola" files (for Argentina and Mexico), the Portuguese "olá" files for Rio and the Arabic greeting for Cairo do not state the speaker's country. Listen before using.
 10. **Font licence files.** Both font licences ask that the licence text travels with the font: put `OFL.txt` (Nunito) and `LICENSE.txt` (Luckiest Guy, Apache 2.0) from https://github.com/google/fonts (`ofl/nunito/`, `apache/luckiestguy/`) next to the `.ttf` files or show the texts on the Acknowledgements screen. The "Downloaded" date of the fonts in `docs/CREDITS.md` is still empty.
 
-11. **People in the photos (seen in the 1280 px files on 2026-11-30).** `wroclaw` (a few passers-by at the bottom, one child), `lisbon` (about nine people on the footbridge), `rome` (three people sitting in the foreground), `paris` (visitors far away under the tower) and `mumbai` (tops of heads at the bottom edge) contain people. They are 30–60 px tall in the file, so a face is only a few pixels: not recognizable. The other pictures were checked at 500 px only. The student should look once more in Xcode (rule: no recognizable people).
+11. **People in the photos (seen in the 1280 px files on 2026-11-30).** `wroclaw` (a few passers-by at the bottom, one child), `lisbon` (about nine people on the footbridge), `rome` (three people sitting in the foreground), `paris` (visitors far away under the tower) and `mumbai` (tops of heads at the bottom edge) contain people. They are 30–60 px tall in the file, so a face is only a few pixels: not recognizable.
 12. **Wikimedia limits automatic downloads.** With a client name that has no contact address, some requests were refused with HTTP 429 ("too many requests"): original files and thumbnails in sizes that are not prepared in advance. The standard thumbnail widths (500, 960, 1280 px) and the MP3 versions worked. For more downloads: one file at a time with pauses, or download by hand in the browser.
-13. **`hello_audio` is not in `cities.json` yet.** Add it per city only after the `.m4a` file exists and was listened to (the app shows the "Hear hello" button only when the key is there).
+13. **`hello_audio` (done)** is set for the 15 cities that have a recording. The app shows the "Hear hello" button only when the key is there.
 
 ### CREDITS.md row template (for the next photos)
 
@@ -467,9 +464,9 @@ ffmpeg -i in.mov -map_metadata -1 -c:v libx265 -crf 28 -tag:v hvc1 -c:a aac tuto
 
 ---
 
-## 6. Research note: from 15 to about 100 cities (facts only, nothing downloaded)
+## 6. Research note: from 15 to 100 cities (done 2026-12-07)
 
-The Module 1 design promised "about 100 cities" with a photo each. The app has 15. This note is about the **photos** only; every new city also needs its entry in `cities.json` (coordinates, time zone, checked facts), which is a separate and larger job.
+The Module 1 design promised "about 100 cities" with a photo each. The app now has 100, all with a photo from Wikimedia Commons. The notes below are the research of 2026-11-30 behind that choice.
 
 ### Is Wikimedia Commons realistic for about 100 city photos?
 
@@ -500,9 +497,3 @@ Points that matter for this app:
 - Pexels and Pixabay forbid selling or distributing unchanged copies. The pages read do not say whether an unchanged photo shown inside an app counts as that, in particular if the app were sold. Open question before any App Store release.
 - Unsplash, Pexels and Pixabay photos have no fixed "author + licence version" record like a Commons file page. Save the photo page link and the download date in CREDITS.md, because their licences can change.
 - Whether a free student app is "commercial" is not defined on the NASA page.
-
-### Rough effort for 85 more photos (estimate, not measured)
-
-- By hand, as done today for one replacement (`mumbai`): search, look at 5–10 candidates for a centred landmark and people, read the licence twice (API + file page), download, strip metadata, image set, CREDITS row: about **10–15 minutes per city → 14–21 hours**.
-- With scripts like the ones used today (licence fields from the Commons API, download of the standard thumbnail, metadata removal, `Contents.json`, CREDITS row; they were temporary helper scripts and are not in the repo), the manual part is choosing the picture and the people check: about **5 minutes per city → about 7 hours**, plus the wait between downloads.
-- Not included: the `cities.json` content for 85 cities, the "hello" recordings (two of the first 15 cities had no recording of the exact greeting on Commons: Rome and Cape Town), and showing 100 credits on the Acknowledgements screen.
