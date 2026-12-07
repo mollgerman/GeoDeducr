@@ -13,7 +13,7 @@ struct GeoDeducrTests {
     // MARK: data and media
     @Test func citiesAreCompleteAndUnique() throws {
         let cities = try allCities()
-        #expect(cities.count >= 26)
+        #expect(cities.count == 100)
         #expect(Set(cities.map(\.id)).count == cities.count)
         for city in cities {
             #expect(UIImage(named: city.photo) != nil, "photo missing: \(city.id)")
