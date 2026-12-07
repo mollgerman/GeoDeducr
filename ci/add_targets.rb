@@ -6,7 +6,7 @@ def mk(p, app, type, name, file)
   t.add_dependency(app)
   t.add_file_references([p.new_file(file)])
   t.build_configurations.each do |c|
-    c.build_settings.merge!('GENERATE_INFOPLIST_FILE' => 'YES', 'SWIFT_VERSION' => '5.0', 'CODE_SIGNING_ALLOWED' => 'NO',
+    c.build_settings.merge!('PRODUCT_NAME' => name, 'GENERATE_INFOPLIST_FILE' => 'YES', 'SWIFT_VERSION' => '5.0', 'CODE_SIGNING_ALLOWED' => 'NO',
       'PRODUCT_BUNDLE_IDENTIFIER' => "ci.#{name}", 'TARGETED_DEVICE_FAMILY' => '1', 'SDKROOT' => 'iphoneos')
     if type == :unit_test_bundle
       c.build_settings['TEST_HOST'] = '$(BUILT_PRODUCTS_DIR)/GeoDeducr.app/GeoDeducr'
