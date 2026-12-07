@@ -46,17 +46,15 @@ final class GameViewModel {
     private let weatherService: WeatherService
     private let soundPlayer: SoundPlayer
 
-    /// The services have defaults, so the app writes only GameViewModel(mode:).
+    /// The app writes only GameViewModel(mode:), and the services are created here (after ??).
     /// A unit test can pass its own instead (Module 3).
-    init(mode: GameMode, cityService: CityService = CityService(),
-         countryService: CountryService = CountryService(),
-         weatherService: WeatherService = WeatherService(),
-         soundPlayer: SoundPlayer = SoundPlayer()) {
+    init(mode: GameMode, cityService: CityService? = nil, countryService: CountryService? = nil,
+         weatherService: WeatherService? = nil, soundPlayer: SoundPlayer? = nil) {
         self.mode = mode
-        self.cityService = cityService
-        self.soundPlayer = soundPlayer
-        self.countryService = countryService
-        self.weatherService = weatherService
+        self.cityService = cityService ?? CityService()
+        self.countryService = countryService ?? CountryService()
+        self.weatherService = weatherService ?? WeatherService()
+        self.soundPlayer = soundPlayer ?? SoundPlayer()
     }
 
     // MARK: - Values derived from the state (the View only reads these)
