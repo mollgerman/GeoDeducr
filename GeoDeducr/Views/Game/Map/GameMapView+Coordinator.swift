@@ -17,9 +17,12 @@ extension GameMapView {
         private var framedDrawerTop: CGFloat?     // the drawer position the result was framed for
         private var hasPlacedLegalLink = false
 
-        /// With no guess to frame, the camera shows this much around the city, in map points
-        /// (MapKit's flat-map unit): 3,000,000 points are about 450 km at the equator.
-        private static let noGuessMargin = 3_000_000.0
+        /// When the camera can't show a pin too, it shows this much around the city, in map points
+        /// (MapKit's flat-map unit): 6,000,000 points are about 900 km at the equator.
+        private static let cityMargin = 6_000_000.0
+        /// On an iPhone held upright, the flat map can't zoom out further than about 85 of the
+        /// world's 360 degrees of longitude.
+        private static let widestResult = MKMapSize.world.width * 85 / 360
 
         /// Reduce Motion (Settings → Accessibility → Motion) turns the map's own animations off.
         private var animatesMap: Bool { !UIAccessibility.isReduceMotionEnabled }
@@ -94,7 +97,7 @@ extension GameMapView {
         }
 
         /// After the round is scored: the real city, a dashed line to the pin, and a camera showing both.
-        /// If the time ran out with no pin there is no line: the camera shows the city and the land around it.
+        /// With no pin, or a pin too far away to fit on the screen, the camera shows the city and the land around it.
         private func showResult(_ result: RoundResult?, on mapView: MKMapView) {
             guard result?.id != shownResultID else { return }   // nothing new
             shownResultID = result?.id
@@ -113,6 +116,11 @@ extension GameMapView {
             mapView.addAnnotation(marker)
             cityMarker = marker
 
+            let cityPoint = MKMapPoint(result.city.coordinate)
+            let margin = Self.cityMargin
+            resultRect = MKMapRect(x: cityPoint.x - margin, y: cityPoint.y - margin,
+                                   width: margin * 2, height: margin * 2)
+
             if let guess = result.guess {
                 let coordinates = [guess, result.city.coordinate]
                 // Geodesic = the shortest path on the globe, the same path the distance is measured along
@@ -120,13 +128,9 @@ extension GameMapView {
                 let line = MKGeodesicPolyline(coordinates: coordinates, count: coordinates.count)
                 mapView.addOverlay(line, level: .aboveLabels)
                 answerLine = line
-                resultRect = line.boundingMapRect.insetBy(dx: -50_000, dy: -50_000)
-            } else {
-                // No pin: a square with the city in the middle.
-                let cityPoint = MKMapPoint(result.city.coordinate)
-                let margin = Self.noGuessMargin
-                resultRect = MKMapRect(x: cityPoint.x - margin, y: cityPoint.y - margin,
-                                       width: margin * 2, height: margin * 2)
+                if line.boundingMapRect.width < Self.widestResult {
+                    resultRect = line.boundingMapRect.insetBy(dx: -50_000, dy: -50_000)   // the pin and the city
+                }
             }
         }
 
