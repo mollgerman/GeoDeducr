@@ -41,6 +41,10 @@ final class Walkthrough: XCTestCase {
         tap("Show all clues"); sleep(1); shot("drawer_open_1")
         for _ in 1...4 { app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Unlock next clue'")).firstMatch.tap(); sleep(1) }
         shot("drawer_open_5")
+        let w = app.windows.firstMatch
+        func drag(_ a: Double, _ b: Double) { w.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: a)).press(forDuration: 0.05, thenDragTo: w.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: b))); sleep(1) }
+        drag(0.70, 0.78); shot("drawer_scrolled_middle")
+        drag(0.62, 0.90); drag(0.62, 0.90); shot("drawer_scrolled_top")
         tap("Minimize the clues"); sleep(1); shot("drawer_min")
         tapMap(0.5, 0.35); shot("pin")
         XCTAssertTrue(tap("Confirm guess")); sleep(4); shot("result")

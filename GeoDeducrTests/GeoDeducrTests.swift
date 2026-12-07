@@ -1,3 +1,4 @@
+import AVFAudio
 import CoreLocation
 import Foundation
 import SwiftData
@@ -67,6 +68,18 @@ struct GeoDeducrTests {
         try FileManager.default.createDirectory(atPath: "/tmp/snaps", withIntermediateDirectories: true)
         try image.pngData()?.write(to: URL(filePath: "/tmp/snaps/\(name).png"))
         window.isHidden = true
+    }
+
+    @Test func helloClipsPlay() throws {
+        let cities = try allCities().filter { $0.helloAudio != nil }
+        #expect(cities.count == 15)
+        for city in cities {
+            let url = try #require(Bundle.main.url(forResource: city.helloAudio, withExtension: "m4a"))
+            let player = try AVAudioPlayer(contentsOf: url)
+            let started = player.play()
+            print("CLIP", city.name, String(format: "%.2f s", player.duration), started ? "plays" : "DOES NOT START")
+            #expect(player.duration > 0.5)
+        }
     }
 
     // MARK: rules

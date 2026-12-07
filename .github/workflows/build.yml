@@ -30,7 +30,7 @@ jobs:
             -resultBundlePath result.xcresult -parallel-testing-enabled NO CODE_SIGNING_ALLOWED=NO test > build.log 2>&1 || true
           echo "=== ERRORS"; grep -E "error:|recorded an issue" build.log | sort -u | head -60 || true
           echo "=== WARNINGS"; grep -E "^/.*warning:" build.log | sort -u | head -40 || true
-          echo "=== TESTS"; grep -E "✔|✘|Test Case.*(passed|failed)|NOT TAPPABLE|DAILYTEXT|TEST (SUCCEEDED|FAILED)|Expectation failed" build.log | head -80 || true
+          echo "=== TESTS"; grep -E "✔|✘|Test Case.*(passed|failed)|NOT TAPPABLE|DAILYTEXT|CLIP|TEST (SUCCEEDED|FAILED)|Expectation failed" build.log | head -80 || true
           tail -5 build.log
           xcrun xcresulttool export attachments --path result.xcresult --output-path shots || true
           cp -r /tmp/snaps snaps || true
