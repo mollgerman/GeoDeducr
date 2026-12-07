@@ -137,11 +137,12 @@ extension GameMapView {
             framedDrawerTop = drawerTop
 
             // edgePadding = space to keep free around the rectangle: the pause button and the marker's
-            // balloon at the top, and at the bottom everything the card covers.
-            let coveredHeight = max(mapView.bounds.height - drawerTop, 0)
+            // balloon at the top, and at the bottom what the card covers. The map adds its own layout
+            // margins to the padding (see placeLegalLink), so that part is taken off here.
+            let coveredHeight = max(mapView.bounds.height - drawerTop - mapView.layoutMargins.bottom, 0)
             mapView.setVisibleMapRect(
                 resultRect,
-                edgePadding: UIEdgeInsets(top: 170, left: 50, bottom: coveredHeight + 40, right: 50),
+                edgePadding: UIEdgeInsets(top: 150, left: 45, bottom: coveredHeight + 30, right: 45),
                 animated: animatesMap
             )
         }
@@ -153,6 +154,8 @@ extension GameMapView {
             hasPlacedLegalLink = true
             mapView.layoutMargins = UIEdgeInsets(top: 0, left: 7,
                                                  bottom: mapView.bounds.height - drawerTop + 10, right: 7)
+            // The map centres its region between the margins: show the start region again, now above the drawer.
+            mapView.setRegion(GameMapView.worldRegion, animated: false)
         }
 
         // MARK: - MKMapViewDelegate: how overlays and annotations look
