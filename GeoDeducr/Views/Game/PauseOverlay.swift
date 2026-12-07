@@ -37,9 +37,11 @@ struct PauseOverlay: View {
             ChunkyButton(title: "Resume") {
                 viewModel.resume()
             }
-            ChunkyButton(title: "Restart game", fill: .surfaceCard, lip: .surfaceLip,
-                         textColor: .textPrimary) {
-                viewModel.restartGame()
+            if viewModel.mode.canBePlayedAgain {
+                ChunkyButton(title: "Restart game", fill: .surfaceCard, lip: .surfaceLip,
+                             textColor: .textPrimary) {
+                    viewModel.restartGame()
+                }
             }
             Button(role: .destructive, action: onQuit) {
                 Text("Quit to Home")

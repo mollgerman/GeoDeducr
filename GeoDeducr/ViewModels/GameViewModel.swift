@@ -31,6 +31,7 @@ final class GameViewModel {
     private(set) var countries: [Country] = []    // borders and names drawn on the map
 
     // State only this class needs.
+    private var dailyDay: Int?            // the day whose Daily Challenge is being played; nil in other modes
     private var roundIndex = 0            // 0 = first round
     private var timeLeft: TimeInterval?   // seconds left in this round; nil in untimed modes
 
@@ -108,7 +109,7 @@ final class GameViewModel {
 
     // MARK: - Actions (called by the View)
 
-    /// Loads the cities and starts round 1 with 5 random ones.
+    /// Loads the cities, chooses 5 of them and starts round 1.
     func startGame() {
         loadCountriesIfNeeded()
         do {
@@ -119,7 +120,7 @@ final class GameViewModel {
                 Logger.game.error("cities.json contains no cities")
                 return
             }
-            cities = Array(allCities.shuffled().prefix(Self.roundsPerGame))
+            chooseCities(from: allCities)
             results = []
             roundIndex = 0
             errorMessage = nil
@@ -175,7 +176,7 @@ final class GameViewModel {
     /// GameView calls it once, when the Game summary appears, with the app's model context.
     func saveProgress(in modelContext: ModelContext) {
         guard isGameOver else { return }
-        ProgressService(modelContext: modelContext).saveGame(results)
+        ProgressService(modelContext: modelContext).saveGame(results, dailyDay: dailyDay)
     }
 
     /// Opens the pause card. The countdown stops because tick(now:) ignores a paused game.
@@ -232,6 +233,17 @@ final class GameViewModel {
     /// The countdown runs only while a timed round is being played.
     private var isTimerRunning: Bool {
         timeLeft != nil && !isPaused && lastResult == nil && currentCity != nil
+    }
+
+    /// Daily Challenge: today's 5 cities, the same for every player. Other modes: 5 random ones.
+    private func chooseCities(from allCities: [City]) {
+        if mode == .daily {
+            let today = DailyChallenge.dayNumber(for: .now)
+            dailyDay = today
+            cities = DailyChallenge.pickCities(from: allCities, count: Self.roundsPerGame, day: today)
+        } else {
+            cities = Array(allCities.shuffled().prefix(Self.roundsPerGame))
+        }
     }
 
     /// The borders only decorate the map: if they fail to load, the game still works without them.

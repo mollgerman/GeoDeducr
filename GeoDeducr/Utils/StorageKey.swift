@@ -9,4 +9,6 @@ enum StorageKey {
     static let totalScore = "totalScore"                 // Int, the sum of all finished games
     static let gamesPlayed = "gamesPlayed"               // Int
     static let bestGameScore = "bestGameScore"           // Int, the best total of one game
+    static let dailyDay = "dailyDay"                     // Int, day number of the last finished Daily Challenge
+    static let dailyScore = "dailyScore"                 // Int, the total of that game
 }

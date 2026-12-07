@@ -13,6 +13,8 @@ struct ResetProgressSection: View {
     @AppStorage(StorageKey.totalScore) private var totalScore = 0
     @AppStorage(StorageKey.gamesPlayed) private var gamesPlayed = 0
     @AppStorage(StorageKey.bestGameScore) private var bestGameScore = 0
+    @AppStorage(StorageKey.dailyDay) private var dailyDay = 0
+    @AppStorage(StorageKey.dailyScore) private var dailyScore = 0
 
     /// true = the "are you sure?" dialog is on screen.
     @State private var isConfirmingReset = false
@@ -45,7 +47,7 @@ struct ResetProgressSection: View {
         }
     }
 
-    /// Deletes every CityStamp and sets the three saved scores back to 0.
+    /// Deletes every CityStamp and sets the saved scores back to 0.
     /// The scores are only reset after the stamps are gone, so a failure leaves everything as it was.
     private func resetProgress() {
         do {
@@ -57,6 +59,8 @@ struct ResetProgressSection: View {
             totalScore = 0
             gamesPlayed = 0
             bestGameScore = 0
+            dailyDay = 0
+            dailyScore = 0
             Logger.game.info("Progress reset: all stamps deleted, scores set to 0")
         } catch {
             hasResetFailed = true
