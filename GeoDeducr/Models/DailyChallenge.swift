@@ -23,9 +23,9 @@ enum DailyChallenge {
         return Array(shuffled.prefix(count))
     }
 
-    /// Whole hours until the next challenge, rounded up: 1 to 24.
-    static func hoursUntilNext(from date: Date) -> Int {
+    /// The time until the next challenge starts, at midnight GMT.
+    static func timeUntilNext(from date: Date) -> Duration {
         let nextStart = TimeInterval(dayNumber(for: date) + 1) * secondsPerDay
-        return Int(((nextStart - date.timeIntervalSince1970) / 3_600).rounded(.up))
+        return .seconds(nextStart - date.timeIntervalSince1970)
     }
 }

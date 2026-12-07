@@ -23,9 +23,10 @@ struct SplashView: View {
     }
 
     private var globe: some View {
-        Image(systemName: "globe.europe.africa.fill")
-            .font(.system(size: 72))
-            .foregroundStyle(Color.accent)
+        Image("globe")   // our own drawing from Figma: SF Symbols must not be used in logos (lecture W3)
+            .resizable()
+            .scaledToFit()
+            .frame(width: 72, height: 72)
             .rotationEffect(.degrees(rotationDegrees))
             .accessibilityHidden(true)   // decoration: VoiceOver reads the logo and "Loading…"
     }
