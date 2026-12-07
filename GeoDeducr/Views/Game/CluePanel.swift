@@ -15,6 +15,9 @@ struct CluePanel: View {
     private let maxClueListHeight: CGFloat = 300
     /// The real height of the list, measured while it is on screen.
     @State private var clueListHeight: CGFloat = 0
+    /// true = there are clues above or below the visible part of the list, so a hint is shown there.
+    @State private var hasCluesAbove = false
+    @State private var hasCluesBelow = false
     /// The user's "Reduce Motion" accessibility setting.
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
@@ -109,16 +112,7 @@ struct CluePanel: View {
                     .foregroundStyle(Color.textSecondary)
             }
 
-            ScrollView {
-                clueList
-                    .onGeometryChange(for: CGFloat.self) { geometry in
-                        geometry.size.height
-                    } action: { newHeight in
-                        clueListHeight = newHeight
-                    }
-            }
-            .scrollBounceBehavior(.basedOnSize)   // no bounce when all the clues fit
-            .frame(height: min(clueListHeight, maxClueListHeight))   // as tall as its clues, up to the maximum
+            scrollingClueList
         } else if let newestClue = viewModel.visibleClues.last {
             ClueCard(clue: newestClue, showsWeatherCredit: needsWeatherCredit(newestClue))
                 .id(newestClue.id)   // a new clue is a new view, so it comes in with the transition
@@ -137,6 +131,43 @@ struct CluePanel: View {
             Text("Tap the map to drop your pin")
                 .font(.gdFootnote)
                 .foregroundStyle(Color.textSecondary)
+        }
+    }
+
+    /// The list of clues, as tall as its content up to maxClueListHeight. A taller list scrolls,
+    /// and a hint at its edge shows where the hidden clues are.
+    private var scrollingClueList: some View {
+        ScrollView {
+            clueList
+                .onGeometryChange(for: CGFloat.self) { geometry in
+                    geometry.size.height
+                } action: { newHeight in
+                    clueListHeight = newHeight
+                }
+        }
+        .defaultScrollAnchor(.bottom)         // starts at the newest clue, and stays there when one is added
+        .scrollBounceBehavior(.basedOnSize)   // no bounce when all the clues fit
+        // 8 points of tolerance, so the hint is gone as soon as the last clue is fully visible
+        .onScrollGeometryChange(for: Bool.self) { geometry in
+            geometry.visibleRect.minY > 8
+        } action: { _, isHidden in
+            hasCluesAbove = isHidden
+        }
+        .onScrollGeometryChange(for: Bool.self) { geometry in
+            geometry.visibleRect.maxY < geometry.contentSize.height - 8
+        } action: { _, isHidden in
+            hasCluesBelow = isHidden
+        }
+        .frame(height: min(clueListHeight, maxClueListHeight))
+        .overlay(alignment: .top) {
+            if hasCluesAbove {
+                ScrollHint(edge: .top)
+            }
+        }
+        .overlay(alignment: .bottom) {
+            if hasCluesBelow {
+                ScrollHint(edge: .bottom)
+            }
         }
     }
 
