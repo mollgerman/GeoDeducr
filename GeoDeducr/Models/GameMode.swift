@@ -41,6 +41,9 @@ enum GameMode: String, CaseIterable, Identifiable {
         }
     }
 
+    /// The Daily Challenge is played once a day: with the same cities again, the answers are known.
+    var canBePlayedAgain: Bool { self != .daily }
+
     /// The small line under the title, built from the numbers above.
     var subtitle: String {
         if self == .daily {

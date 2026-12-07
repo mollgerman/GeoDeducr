@@ -144,7 +144,9 @@ struct GameSummaryView: View {
 
     private var buttons: some View {
         VStack(spacing: 14) {
-            ChunkyButton(title: "Play again", action: onPlayAgain)
+            if mode.canBePlayedAgain {
+                ChunkyButton(title: "Play again", action: onPlayAgain)
+            }
             ChunkyButton(title: "Home", fill: .surfaceCard, lip: .surfaceLip, textColor: .textPrimary,
                          action: onHome)
         }

@@ -25,7 +25,7 @@ extension RoundResult {
     /// Builds a city with only the fields a result needs, and scores the guess like the real game.
     private static func sample(city name: String, country: String, latitude: Double, longitude: Double,
                                guess: CLLocationCoordinate2D?, cluesShown: Int) -> RoundResult {
-        let city = City(id: name.lowercased(), name: name, country: country,
+        let city = City(id: name.lowercased(), name: name, country: country, continent: "Europe",
                         latitude: latitude, longitude: longitude, timeZone: "UTC",
                         photo: name.lowercased(), helloAudio: nil, funFact: "",
                         facts: CityFacts(geography: [], language: [], food: [], famousFor: []))

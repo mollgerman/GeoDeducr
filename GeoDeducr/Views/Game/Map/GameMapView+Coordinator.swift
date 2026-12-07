@@ -13,10 +13,16 @@ extension GameMapView {
         private var answerLine: MKPolyline?
         private var shownResultID: UUID?
         private var shownRoundsStarted: Int?
+        private var resultRect: MKMapRect?        // the part of the map a result must show
+        private var framedDrawerTop: CGFloat?     // the drawer position the result was framed for
+        private var hasPlacedLegalLink = false
 
-        /// With no guess to frame, the camera shows this much around the city, in map points
-        /// (MapKit's flat-map unit): 3,000,000 points are about 450 km at the equator.
-        private static let noGuessMargin = 3_000_000.0
+        /// When the camera can't show a pin too, it shows this much around the city, in map points
+        /// (MapKit's flat-map unit): 6,000,000 points are about 900 km at the equator.
+        private static let cityMargin = 6_000_000.0
+        /// On an iPhone held upright, the flat map can't zoom out further than about 85 of the
+        /// world's 360 degrees of longitude.
+        private static let widestResult = MKMapSize.world.width * 85 / 360
 
         /// Reduce Motion (Settings → Accessibility → Motion) turns the map's own animations off.
         private var animatesMap: Bool { !UIAccessibility.isReduceMotionEnabled }
@@ -48,6 +54,8 @@ extension GameMapView {
             addCountriesIfNeeded(map.countries, to: mapView)
             showGuess(map.pin, on: mapView)
             showResult(map.result, on: mapView)
+            placeLegalLink(on: mapView, drawerTop: map.drawerTop)
+            frameResult(on: mapView, drawerTop: map.drawerTop)
 
             if map.roundsStarted != shownRoundsStarted {
                 if shownRoundsStarted != nil {   // a new round (not the first time the map appears)
@@ -89,7 +97,7 @@ extension GameMapView {
         }
 
         /// After the round is scored: the real city, a dashed line to the pin, and a camera showing both.
-        /// If the time ran out with no pin there is no line: the camera shows the city and the land around it.
+        /// With no pin, or a pin too far away to fit on the screen, the camera shows the city and the land around it.
         private func showResult(_ result: RoundResult?, on mapView: MKMapView) {
             guard result?.id != shownResultID else { return }   // nothing new
             shownResultID = result?.id
@@ -99,6 +107,8 @@ extension GameMapView {
             if let answerLine { mapView.removeOverlay(answerLine) }
             cityMarker = nil
             answerLine = nil
+            resultRect = nil
+            framedDrawerTop = nil
 
             guard let result else { return }
             let marker = GameMarkerAnnotation(kind: .city, coordinate: result.city.coordinate,
@@ -106,8 +116,11 @@ extension GameMapView {
             mapView.addAnnotation(marker)
             cityMarker = marker
 
-            // The part of the map the camera must show.
-            let visibleRect: MKMapRect
+            let cityPoint = MKMapPoint(result.city.coordinate)
+            let margin = Self.cityMargin
+            resultRect = MKMapRect(x: cityPoint.x - margin, y: cityPoint.y - margin,
+                                   width: margin * 2, height: margin * 2)
+
             if let guess = result.guess {
                 let coordinates = [guess, result.city.coordinate]
                 // Geodesic = the shortest path on the globe, the same path the distance is measured along
@@ -115,22 +128,38 @@ extension GameMapView {
                 let line = MKGeodesicPolyline(coordinates: coordinates, count: coordinates.count)
                 mapView.addOverlay(line, level: .aboveLabels)
                 answerLine = line
-                visibleRect = line.boundingMapRect.insetBy(dx: -50_000, dy: -50_000)
-            } else {
-                // No pin: a square with the city in the middle.
-                let cityPoint = MKMapPoint(result.city.coordinate)
-                let margin = Self.noGuessMargin
-                visibleRect = MKMapRect(x: cityPoint.x - margin, y: cityPoint.y - margin,
-                                        width: margin * 2, height: margin * 2)
+                if line.boundingMapRect.width < Self.widestResult {
+                    resultRect = line.boundingMapRect.insetBy(dx: -50_000, dy: -50_000)   // the pin and the city
+                }
             }
+        }
 
-            // edgePadding = extra space around the rectangle, so the markers are not at the very edge.
-            // The clue drawer is added with safeAreaInset, so it is part of the map's safe area.
+        /// Moves the camera so that the pin and the city are both visible above the result card.
+        /// It runs again when the card's position changes, because the card is taller than the clues.
+        private func frameResult(on mapView: MKMapView, drawerTop: CGFloat) {
+            guard let resultRect, drawerTop > 0, drawerTop != framedDrawerTop else { return }
+            framedDrawerTop = drawerTop
+
+            // edgePadding = space to keep free around the rectangle: the pause button and the marker's
+            // balloon at the top, and at the bottom what the card covers. The map adds its own layout
+            // margins to the padding (see placeLegalLink), so that part is taken off here.
+            let coveredHeight = max(mapView.bounds.height - drawerTop - mapView.layoutMargins.bottom, 0)
             mapView.setVisibleMapRect(
-                visibleRect,
-                edgePadding: UIEdgeInsets(top: 60, left: 50, bottom: 40, right: 50),
+                resultRect,
+                edgePadding: UIEdgeInsets(top: 150, left: 45, bottom: coveredHeight + 30, right: 45),
                 animated: animatesMap
             )
+        }
+
+        /// HIG, Maps: "Help people see the Apple logo and legal link". Both stay 10 points above the
+        /// lowest position of the drawer. The drawer starts there, so the first measured position is used.
+        private func placeLegalLink(on mapView: MKMapView, drawerTop: CGFloat) {
+            guard !hasPlacedLegalLink, drawerTop > 0, mapView.bounds.height > 0 else { return }
+            hasPlacedLegalLink = true
+            mapView.layoutMargins = UIEdgeInsets(top: 0, left: 7,
+                                                 bottom: mapView.bounds.height - drawerTop + 10, right: 7)
+            // The map centres its region between the margins: show the start region again, now above the drawer.
+            mapView.setRegion(GameMapView.worldRegion, animated: false)
         }
 
         // MARK: - MKMapViewDelegate: how overlays and annotations look

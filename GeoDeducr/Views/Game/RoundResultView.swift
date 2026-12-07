@@ -18,32 +18,8 @@ struct RoundResultView: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
-            HStack(spacing: 12) {
-                cityPhoto
-                VStack(alignment: .leading, spacing: 2) {
-                    Text(result.city.name)
-                        .font(.gdTitle2)
-                    Text(result.city.country)
-                        .font(.gdSubheadline)
-                        .foregroundStyle(Color.textSecondary)
-                    Text(distanceText)
-                        .font(.gdCallout)
-                }
-            }
-
-            row("Max points for the clues used", result.maxPoints.formatted())
-            // Design palette: Danger red for penalties, green for what was earned.
-            row(result.hasGuess ? "Distance penalty" : "No pin on the map", penaltyText,
-                valueColor: result.penalty > 0 ? .feedbackDanger : .textPrimary)
-            Divider()
-            row("Round score", shownScore.formatted(), isTotal: true,
-                valueColor: result.score > 0 ? .feedbackSuccess : .textPrimary)
-                // without Reduce Motion the digits roll; with it the number just changes
-                .contentTransition(reduceMotion ? .identity : .numericText())
-            if isLastRound {
-                row("Game total", totalScore.formatted(), isTotal: true)
-            }
-
+            cityHeader
+            pointsBreakdown
             ChunkyButton(title: isLastRound ? "See results" : "Next round") {
                 if isLastRound {
                     onFinish()   // on to the Game summary
@@ -58,6 +34,38 @@ struct RoundResultView: View {
             withAnimation(.easeOut(duration: 0.6)) {
                 shownScore = result.score
             }
+        }
+    }
+
+    /// The city's photo, name and country, and how far away the guess was.
+    private var cityHeader: some View {
+        HStack(spacing: 12) {
+            cityPhoto
+            VStack(alignment: .leading, spacing: 2) {
+                Text(result.city.name)
+                    .font(.gdTitle2)
+                Text(result.city.country)
+                    .font(.gdSubheadline)
+                    .foregroundStyle(Color.textSecondary)
+                Text(distanceText)
+                    .font(.gdCallout)
+            }
+        }
+    }
+
+    /// Maximum − penalty = round score. Design palette: Danger red for penalties, green for what was earned.
+    @ViewBuilder
+    private var pointsBreakdown: some View {
+        row("Max points for the clues used", result.maxPoints.formatted())
+        row(result.hasGuess ? "Distance penalty" : "No pin on the map", penaltyText,
+            valueColor: result.penalty > 0 ? .feedbackDanger : .textPrimary)
+        Divider()
+        row("Round score", shownScore.formatted(), isTotal: true,
+            valueColor: result.score > 0 ? .feedbackSuccess : .textPrimary)
+            // without Reduce Motion the digits roll; with it the number just changes
+            .contentTransition(reduceMotion ? .identity : .numericText())
+        if isLastRound {
+            row("Game total", totalScore.formatted(), isTotal: true)
         }
     }
 

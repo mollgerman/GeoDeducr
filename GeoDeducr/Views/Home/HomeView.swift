@@ -17,24 +17,34 @@ struct HomeView: View {
     @State private var selectedMode: GameMode?
 
     var body: some View {
-        ScrollView {    // scrolls on small iPhones (SE, mini), no bounce when everything fits
-            VStack(spacing: 16) {
-                VStack(spacing: 4) {   // the tagline sits right under the logo
-                    LogoView()
-                    tagline
-                }
-                ModeBoard(selectedMode: $selectedMode)   // $ = pass a Binding, not a copy
-                ScorePanel(score: totalScore)
-            }
-            .padding(.horizontal, 20)
-            .padding(.top, 8)
-            .padding(.bottom, 16)
+        // ViewThatFits shows the first version that fits above the tab bar: everything, then without
+        // the tagline (iPhone mini), and with a very large text size a version that scrolls.
+        ViewThatFits(in: .vertical) {
+            content(showsTagline: true)
+            content(showsTagline: false)
+            ScrollView { content(showsTagline: false) }
         }
-        .scrollBounceBehavior(.basedOnSize)
+        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
         .background { SkyBackground() }
         .fullScreenCover(item: $selectedMode) { mode in
             GameView(viewModel: GameViewModel(mode: mode))    // closing it sets selectedMode back to nil
         }
+    }
+
+    private func content(showsTagline: Bool) -> some View {
+        VStack(spacing: 16) {
+            VStack(spacing: 4) {   // the tagline sits right under the logo
+                LogoView()
+                if showsTagline {
+                    tagline
+                }
+            }
+            ModeBoard(selectedMode: $selectedMode)   // $ = pass a Binding, not a copy
+            ScorePanel(score: totalScore)
+        }
+        .padding(.horizontal, 20)
+        .padding(.top, 8)
+        .padding(.bottom, 16)
     }
 
     private var tagline: some View {

@@ -13,6 +13,8 @@ struct CluePanel: View {
     /// The tallest the open list of clues may get, in points. With more clues (or a large text size)
     /// the list scrolls inside this height instead of pushing the drawer off the screen.
     private let maxClueListHeight: CGFloat = 300
+    /// The real height of the list, measured while it is on screen.
+    @State private var clueListHeight: CGFloat = 0
     /// The user's "Reduce Motion" accessibility setting.
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
@@ -107,13 +109,16 @@ struct CluePanel: View {
                     .foregroundStyle(Color.textSecondary)
             }
 
-            // ViewThatFits shows the first of its views that fits: the plain list when it is short
-            // enough, the scrolling list when it is taller than maxClueListHeight.
-            ViewThatFits(in: .vertical) {
+            ScrollView {
                 clueList
-                ScrollView { clueList }
+                    .onGeometryChange(for: CGFloat.self) { geometry in
+                        geometry.size.height
+                    } action: { newHeight in
+                        clueListHeight = newHeight
+                    }
             }
-            .frame(maxHeight: maxClueListHeight)
+            .scrollBounceBehavior(.basedOnSize)   // no bounce when all the clues fit
+            .frame(height: min(clueListHeight, maxClueListHeight))   // as tall as its clues, up to the maximum
         } else if let newestClue = viewModel.visibleClues.last {
             ClueCard(clue: newestClue, showsWeatherCredit: needsWeatherCredit(newestClue))
                 .id(newestClue.id)   // a new clue is a new view, so it comes in with the transition

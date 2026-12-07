@@ -13,7 +13,7 @@ extension PassportEntry {
     /// Builds a city with only the fields the Passport shows.
     private static func sample(city name: String, country: String, timesFound: Int, bestScore: Int,
                                helloAudio: String? = nil) -> PassportEntry {
-        let city = City(id: name.lowercased(), name: name, country: country,
+        let city = City(id: name.lowercased(), name: name, country: country, continent: "Europe",
                         latitude: 0, longitude: 0, timeZone: "UTC",
                         photo: name.lowercased(), helloAudio: helloAudio,
                         funFact: "A made-up fun fact about \(name), long enough to fill two lines of the card.",

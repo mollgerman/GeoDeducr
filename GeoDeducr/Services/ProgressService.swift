@@ -4,7 +4,7 @@ import SwiftData
 
 /// Saves what a finished game has earned (roadmap step 4.1):
 /// - the Passport stamps as CityStamp objects in SwiftData,
-/// - the three totals in UserDefaults, under the keys of StorageKey. The views read the same
+/// - the totals in UserDefaults, under the keys of StorageKey. The views read the same
 ///   keys with @AppStorage, so they update by themselves.
 /// One job only: writing the progress. It gets the model context and the UserDefaults from
 /// outside, so a unit test can give it a database in memory and its own UserDefaults.
@@ -18,9 +18,15 @@ struct ProgressService {
     }
 
     /// Saves one finished game. Call it once per game, with the results of all its rounds.
-    func saveGame(_ results: [RoundResult]) {
+    /// - Parameter dailyDay: the day number of a Daily Challenge; nil for every other mode.
+    func saveGame(_ results: [RoundResult], dailyDay: Int? = nil) {
         let gameScore = results.reduce(0) { $0 + $1.score }
         saveTotals(gameScore: gameScore)
+        if let dailyDay {
+            // Home reads these two: today's card shows the score and can't be played again.
+            defaults.set(dailyDay, forKey: StorageKey.dailyDay)
+            defaults.set(gameScore, forKey: StorageKey.dailyScore)
+        }
 
         do {
             try saveStamps(results)

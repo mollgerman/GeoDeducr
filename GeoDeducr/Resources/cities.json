@@ -3,6 +3,7 @@
     "id": "paris",
     "name": "Paris",
     "country": "France",
+    "continent": "Europe",
     "latitude": 48.8566,
     "longitude": 2.3522,
     "time_zone": "Europe/Paris",
@@ -30,6 +31,7 @@
     "id": "wroclaw",
     "name": "Wrocław",
     "country": "Poland",
+    "continent": "Europe",
     "latitude": 51.1079,
     "longitude": 17.0385,
     "time_zone": "Europe/Warsaw",
@@ -57,6 +59,7 @@
     "id": "tokyo",
     "name": "Tokyo",
     "country": "Japan",
+    "continent": "Asia",
     "latitude": 35.6762,
     "longitude": 139.6503,
     "time_zone": "Asia/Tokyo",
@@ -84,6 +87,7 @@
     "id": "lisbon",
     "name": "Lisbon",
     "country": "Portugal",
+    "continent": "Europe",
     "latitude": 38.7223,
     "longitude": -9.1393,
     "time_zone": "Europe/Lisbon",
@@ -111,6 +115,7 @@
     "id": "buenos-aires",
     "name": "Buenos Aires",
     "country": "Argentina",
+    "continent": "South America",
     "latitude": -34.6037,
     "longitude": -58.3816,
     "time_zone": "America/Argentina/Buenos_Aires",
@@ -138,6 +143,7 @@
     "id": "new-york",
     "name": "New York",
     "country": "United States",
+    "continent": "North America",
     "latitude": 40.7128,
     "longitude": -74.006,
     "time_zone": "America/New_York",
@@ -168,6 +174,7 @@
     "id": "cairo",
     "name": "Cairo",
     "country": "Egypt",
+    "continent": "Africa",
     "latitude": 30.0444,
     "longitude": 31.2357,
     "time_zone": "Africa/Cairo",
@@ -197,6 +204,7 @@
     "id": "sydney",
     "name": "Sydney",
     "country": "Australia",
+    "continent": "Oceania",
     "latitude": -33.8688,
     "longitude": 151.2093,
     "time_zone": "Australia/Sydney",
@@ -226,6 +234,7 @@
     "id": "rio-de-janeiro",
     "name": "Rio de Janeiro",
     "country": "Brazil",
+    "continent": "South America",
     "latitude": -22.9068,
     "longitude": -43.1729,
     "time_zone": "America/Sao_Paulo",
@@ -256,6 +265,7 @@
     "id": "mumbai",
     "name": "Mumbai",
     "country": "India",
+    "continent": "Asia",
     "latitude": 19.076,
     "longitude": 72.8777,
     "time_zone": "Asia/Kolkata",
@@ -285,6 +295,7 @@
     "id": "rome",
     "name": "Rome",
     "country": "Italy",
+    "continent": "Europe",
     "latitude": 41.9028,
     "longitude": 12.4964,
     "time_zone": "Europe/Rome",
@@ -314,6 +325,7 @@
     "id": "istanbul",
     "name": "Istanbul",
     "country": "Turkey",
+    "continent": "Europe",
     "latitude": 41.0082,
     "longitude": 28.9784,
     "time_zone": "Europe/Istanbul",
@@ -344,6 +356,7 @@
     "id": "cape-town",
     "name": "Cape Town",
     "country": "South Africa",
+    "continent": "Africa",
     "latitude": -33.9249,
     "longitude": 18.4241,
     "time_zone": "Africa/Johannesburg",
@@ -374,6 +387,7 @@
     "id": "mexico-city",
     "name": "Mexico City",
     "country": "Mexico",
+    "continent": "North America",
     "latitude": 19.4326,
     "longitude": -99.1332,
     "time_zone": "America/Mexico_City",
@@ -403,6 +417,7 @@
     "id": "seoul",
     "name": "Seoul",
     "country": "South Korea",
+    "continent": "Asia",
     "latitude": 37.5665,
     "longitude": 126.978,
     "time_zone": "Asia/Seoul",
@@ -425,6 +440,2478 @@
       "famous_for": [
         "Five grand royal palaces of the Joseon dynasty.",
         "It is the home of K-pop, and of the Gangnam district from the 2012 hit song."
+      ]
+    }
+  },
+  {
+    "id": "manila",
+    "name": "Manila",
+    "country": "Philippines",
+    "continent": "Asia",
+    "latitude": 14.5995,
+    "longitude": 120.9842,
+    "time_zone": "Asia/Manila",
+    "photo": "manila",
+    "fun_fact": "Its Chinatown, Binondo, was founded in 1594 and is said to be the oldest Chinatown in the world.",
+    "facts": {
+      "geography": [
+        "It lies on the eastern shore of a large bay, and a river flows through the middle of the city.",
+        "Fewer than 2 million people live in the city itself, but about 14 million live in its metropolitan area.",
+        "It is one of the most densely populated cities in the world."
+      ],
+      "language": [
+        "People greet you with \"Kumusta\" and welcome you with \"Mabuhay\".",
+        "You pay in pesos."
+      ],
+      "food": [
+        "Adobo: chicken or pork simmered in vinegar, soy sauce and garlic.",
+        "Halo-halo: crushed ice with milk, sweet beans, fruit and purple yam jam."
+      ],
+      "famous_for": [
+        "A walled old town, begun by the Spanish in 1571, stands in the middle of the modern city.",
+        "Jeepneys: brightly painted minibuses that began as army jeeps left behind after the Second World War."
+      ]
+    }
+  },
+  {
+    "id": "delhi",
+    "name": "Delhi",
+    "country": "India",
+    "continent": "Asia",
+    "latitude": 28.6139,
+    "longitude": 77.209,
+    "time_zone": "Asia/Kolkata",
+    "photo": "delhi",
+    "fun_fact": "An iron pillar here has stood in the open air for about 1,600 years without rusting away.",
+    "facts": {
+      "geography": [
+        "It lies far inland, on a river that flows down from the Himalayas.",
+        "More than 28 million people live in its metropolitan area, one of the largest in the world.",
+        "Late May is the hottest time, with highs around 42 °C, and thick fog is common in January."
+      ],
+      "language": [
+        "People greet you with \"Namaste\".",
+        "You pay in rupees."
+      ],
+      "food": [
+        "Chole bhature: spicy chickpea curry with puffy deep-fried bread.",
+        "Butter chicken, made famous by a restaurant in the old town in the 1950s."
+      ],
+      "famous_for": [
+        "A huge fort with red sandstone walls, built for the Mughal emperor Shah Jahan in the 17th century.",
+        "A sandstone minaret more than 72 metres tall, begun in 1199."
+      ]
+    }
+  },
+  {
+    "id": "kolkata",
+    "name": "Kolkata",
+    "country": "India",
+    "continent": "Asia",
+    "latitude": 22.5726,
+    "longitude": 88.3639,
+    "time_zone": "Asia/Kolkata",
+    "photo": "kolkata",
+    "fun_fact": "Its most famous bridge, opened in 1943, has no nuts and bolts: the whole steel structure is held together by rivets.",
+    "facts": {
+      "geography": [
+        "It lies on the east bank of a river, in one of the largest river deltas in the world.",
+        "About 4.5 million people live in the city, and more than 14 million in its metropolitan area.",
+        "It was its country's capital until 1911."
+      ],
+      "language": [
+        "People greet you with \"Nomoshkar\".",
+        "You pay in rupees."
+      ],
+      "food": [
+        "Rosogolla: soft balls of fresh cheese cooked in sugar syrup.",
+        "Kathi rolls: kebab wrapped in a paratha flatbread, a street food that started here."
+      ],
+      "famous_for": [
+        "A huge white marble memorial to Queen Victoria, now a museum.",
+        "Its autumn festival for the goddess Durga is on UNESCO's list of intangible cultural heritage."
+      ]
+    }
+  },
+  {
+    "id": "kathmandu",
+    "name": "Kathmandu",
+    "country": "Nepal",
+    "continent": "Asia",
+    "latitude": 27.7172,
+    "longitude": 85.324,
+    "time_zone": "Asia/Kathmandu",
+    "photo": "kathmandu",
+    "fun_fact": "Clocks here run 5 hours and 45 minutes ahead of UTC. Only three time zones in the world have a 45-minute offset.",
+    "facts": {
+      "geography": [
+        "It lies in a valley about 1,400 m above sea level.",
+        "About 850,000 people live in the city.",
+        "Some of the highest mountains in the world rise to the north of it."
+      ],
+      "language": [
+        "People greet you with \"Namaste\", palms pressed together.",
+        "You pay in rupees."
+      ],
+      "food": [
+        "Momo: steamed dumplings served with a spicy tomato dip.",
+        "Dal bhat: lentil soup with rice, the everyday meal."
+      ],
+      "famous_for": [
+        "Great white stupas with the Buddha's eyes painted on all four sides. The one on a hilltop is nicknamed the Monkey Temple.",
+        "It is the gateway to the Himalayas: most Everest expeditions set out from here."
+      ]
+    }
+  },
+  {
+    "id": "colombo",
+    "name": "Colombo",
+    "country": "Sri Lanka",
+    "continent": "Asia",
+    "latitude": 6.9271,
+    "longitude": 79.8612,
+    "time_zone": "Asia/Colombo",
+    "photo": "colombo",
+    "fun_fact": "A red-and-white striped mosque from 1909 stands in its old market district. Sailors are said to have used it as a landmark for the port.",
+    "facts": {
+      "geography": [
+        "It is a port on the west coast of a tropical island.",
+        "It lies about 7 degrees north of the Equator and is hot all year round.",
+        "It is the biggest city in its country, but the parliament sits in a smaller city right next door."
+      ],
+      "language": [
+        "People greet you with \"Ayubowan\" or \"Vanakkam\".",
+        "You pay in rupees."
+      ],
+      "food": [
+        "Kottu roti: chopped flatbread fried on a hot griddle with vegetables, egg and spices.",
+        "Hoppers: pancakes of fermented rice batter and coconut milk, often with an egg cooked in the middle."
+      ],
+      "famous_for": [
+        "A 350-metre tower shaped like a lotus flower, the tallest self-supporting structure in South Asia.",
+        "Galle Face Green, a seaside lawn half a kilometre long where people fly kites and buy street food in the evening."
+      ]
+    }
+  },
+  {
+    "id": "dubai",
+    "name": "Dubai",
+    "country": "United Arab Emirates",
+    "continent": "Asia",
+    "latitude": 25.2048,
+    "longitude": 55.2708,
+    "time_zone": "Asia/Dubai",
+    "photo": "dubai",
+    "fun_fact": "You can ski here in the desert heat: one shopping mall has an indoor slope 400 metres long, and penguins live there too.",
+    "facts": {
+      "geography": [
+        "It grew up around a natural saltwater creek on a desert coast.",
+        "Summer days reach about 40 °C, and rain is rare.",
+        "It is the biggest city in its country, but the capital is another city further along the coast."
+      ],
+      "language": [
+        "People greet you with \"Marhaba\" or \"As-salamu alaykum\".",
+        "You pay in dirhams."
+      ],
+      "food": [
+        "Luqaimat: small deep-fried dough balls drizzled with syrup or honey, served with coffee."
+      ],
+      "famous_for": [
+        "The tallest building in the world, almost 830 metres high.",
+        "Artificial islands shaped like a palm tree, built out into the sea."
+      ]
+    }
+  },
+  {
+    "id": "doha",
+    "name": "Doha",
+    "country": "Qatar",
+    "continent": "Asia",
+    "latitude": 25.2854,
+    "longitude": 51.531,
+    "time_zone": "Asia/Qatar",
+    "photo": "doha",
+    "fun_fact": "Its old market, Souq Waqif, has a row of falcon shops and a hospital that treats only falcons.",
+    "facts": {
+      "geography": [
+        "It sits on the east coast of a desert peninsula, around a crescent-shaped bay.",
+        "A seaside promenade about 7 km long follows the curve of the bay.",
+        "From May to September it is usually hotter than 38 °C, and it hardly ever rains."
+      ],
+      "language": [
+        "People greet you with \"As-salamu alaykum\", and you answer \"Wa alaykum as-salam\".",
+        "You pay in riyals."
+      ],
+      "food": [
+        "Machboos: rice cooked with meat, onions, tomatoes and spices.",
+        "Karak: strong tea simmered with milk, sugar and cardamom."
+      ],
+      "famous_for": [
+        "It hosted the football World Cup in 2022.",
+        "A museum of Islamic art designed by I. M. Pei stands on its own small island in the bay."
+      ]
+    }
+  },
+  {
+    "id": "amman",
+    "name": "Amman",
+    "country": "Jordan",
+    "continent": "Asia",
+    "latitude": 31.9539,
+    "longitude": 35.9106,
+    "time_zone": "Asia/Amman",
+    "photo": "amman",
+    "fun_fact": "In ancient Greek and Roman times the city was called Philadelphia.",
+    "facts": {
+      "geography": [
+        "It was first built on seven hills and now spreads over at least nineteen.",
+        "It lies between 700 and 1,100 m above sea level, and snow falls once or twice most winters.",
+        "More than 4 million people live here."
+      ],
+      "language": [
+        "People greet you with \"Marhaba\" and welcome you with \"Ahlan wa sahlan\".",
+        "You pay in dinars."
+      ],
+      "food": [
+        "Mansaf: lamb cooked in a sauce of dried fermented yoghurt, served on rice."
+      ],
+      "famous_for": [
+        "A Roman theatre with 6,000 seats, cut into a hillside in the city centre.",
+        "The ruins of a Roman temple of Hercules stand on its hilltop citadel."
+      ]
+    }
+  },
+  {
+    "id": "tehran",
+    "name": "Tehran",
+    "country": "Iran",
+    "continent": "Asia",
+    "latitude": 35.6892,
+    "longitude": 51.389,
+    "time_zone": "Asia/Tehran",
+    "photo": "tehran",
+    "fun_fact": "Valiasr Street, lined with thousands of plane trees, runs for about 18 km and is called the longest street in the Middle East.",
+    "facts": {
+      "geography": [
+        "It lies at the foot of a high mountain range, and its northern districts are hundreds of metres higher than its southern ones.",
+        "About 9 million people live in the city.",
+        "A peak almost 4,000 m high rises right behind it, and dry desert country begins to the south."
+      ],
+      "language": [
+        "People greet you with \"Salam\".",
+        "You pay in rials."
+      ],
+      "food": [
+        "Chelow kabab: grilled kebab served with steamed white rice.",
+        "Tahdig: the golden, crispy crust of rice from the bottom of the pot."
+      ],
+      "famous_for": [
+        "A white marble tower in the shape of an upside-down Y, built in 1971.",
+        "A 435-metre telecommunications tower, one of the tallest in the world."
+      ]
+    }
+  },
+  {
+    "id": "tashkent",
+    "name": "Tashkent",
+    "country": "Uzbekistan",
+    "continent": "Asia",
+    "latitude": 41.2995,
+    "longitude": 69.2401,
+    "time_zone": "Asia/Tashkent",
+    "photo": "tashkent",
+    "fun_fact": "Its name means \"Stone City\", yet an earthquake in 1966 destroyed much of its old town.",
+    "facts": {
+      "geography": [
+        "It lies on a well-watered plain beside a river, far from any ocean.",
+        "About 3 million people live here.",
+        "Summers are long, hot and dry, and winters are cold and often snowy."
+      ],
+      "language": [
+        "People greet you with \"Assalomu alaykum\" or simply \"Salom\".",
+        "You pay in sum."
+      ],
+      "food": [
+        "Plov: rice simmered with lamb, carrots and onions in a big cauldron over an open fire."
+      ],
+      "famous_for": [
+        "The first metro in Central Asia, opened in 1977, with stations decorated in marble, granite and ceramics.",
+        "A bazaar under a huge blue dome in the old town."
+      ]
+    }
+  },
+  {
+    "id": "almaty",
+    "name": "Almaty",
+    "country": "Kazakhstan",
+    "continent": "Asia",
+    "latitude": 43.238,
+    "longitude": 76.9455,
+    "time_zone": "Asia/Almaty",
+    "photo": "almaty",
+    "fun_fact": "Its brightly painted cathedral is 56 metres tall and built of wood. It survived a strong earthquake in 1911 with little damage.",
+    "facts": {
+      "geography": [
+        "It lies at the foot of snow-capped mountains, 700 to 900 m above sea level.",
+        "More than 2 million people live here.",
+        "It is the biggest city in its country, and it was the capital until 1997."
+      ],
+      "language": [
+        "People greet you with \"Salem\" or, more formally, \"Salemetsiz be\".",
+        "You pay in tenge."
+      ],
+      "food": [
+        "Beshbarmak: boiled horse meat or mutton on thin sheets of pasta, served with broth.",
+        "Baursak, balls of fried dough, and kumis, fermented mare's milk."
+      ],
+      "famous_for": [
+        "Apples: the wild ancestor of the apple is thought to come from the mountains around the city.",
+        "A huge ice-skating rink high in the mountains above the city, almost 1,700 m above sea level."
+      ]
+    }
+  },
+  {
+    "id": "berlin",
+    "name": "Berlin",
+    "country": "Germany",
+    "continent": "Europe",
+    "latitude": 52.52,
+    "longitude": 13.405,
+    "time_zone": "Europe/Berlin",
+    "photo": "berlin",
+    "fun_fact": "When the sun shines on the shiny ball of its 368-metre TV tower, the reflection forms a cross. Locals call it \"the Pope's Revenge\".",
+    "facts": {
+      "geography": [
+        "It is the capital and the biggest city of its country, with about 3.8 million people.",
+        "It lies on a flat plain where two rivers meet.",
+        "Forests, parks, lakes and rivers cover about a third of the city."
+      ],
+      "language": [
+        "People greet you with \"Guten Tag\" or just \"Hallo\".",
+        "You pay in euros."
+      ],
+      "food": [
+        "Currywurst: a sliced sausage covered in curry ketchup, invented here in 1949.",
+        "The döner kebab sandwich became a popular fast food here in the 1970s."
+      ],
+      "famous_for": [
+        "A wall divided the city into an eastern and a western half from 1961 to 1989.",
+        "A great gate with tall columns, topped with a chariot and four horses, stands at the end of a grand boulevard."
+      ]
+    }
+  },
+  {
+    "id": "munich",
+    "name": "Munich",
+    "country": "Germany",
+    "continent": "Europe",
+    "latitude": 48.1375,
+    "longitude": 11.575,
+    "time_zone": "Europe/Berlin",
+    "photo": "munich",
+    "fun_fact": "Oktoberfest began in 1810 as a royal wedding party. Today it starts in September.",
+    "facts": {
+      "geography": [
+        "About 1.5 million people live here, the third most in its country.",
+        "It lies on a river about 520 m above sea level, and the Alps are only about 50 km away.",
+        "It is the capital of its state, but not of its country."
+      ],
+      "language": [
+        "People greet you with \"Grüß Gott\" or \"Servus\".",
+        "You pay in euros."
+      ],
+      "food": [
+        "Weisswurst: white veal sausages with sweet mustard and a soft pretzel, traditionally eaten before noon.",
+        "Roast pork knuckle with potato dumplings."
+      ],
+      "famous_for": [
+        "The world's largest folk festival, with huge beer tents, takes place here every autumn.",
+        "Every day, figures dance and knights joust in the chiming clock on its New Town Hall."
+      ]
+    }
+  },
+  {
+    "id": "vienna",
+    "name": "Vienna",
+    "country": "Austria",
+    "continent": "Europe",
+    "latitude": 48.2083,
+    "longitude": 16.3725,
+    "time_zone": "Europe/Vienna",
+    "photo": "vienna",
+    "fun_fact": "Its zoo opened in 1752 in the gardens of the imperial summer palace. It is the oldest zoo in the world that is still open.",
+    "facts": {
+      "geography": [
+        "About 2 million people live here, more than a fifth of its country's population.",
+        "It lies on the Danube, at the north-eastern edge of the Alps.",
+        "Vineyards grow inside the city limits."
+      ],
+      "language": [
+        "People greet you with \"Grüß Gott\", or with \"Servus\" among friends.",
+        "You pay in euros."
+      ],
+      "food": [
+        "A thin veal cutlet coated in breadcrumbs and fried golden.",
+        "Sachertorte: a chocolate cake with apricot jam, served in the city's grand coffee houses."
+      ],
+      "famous_for": [
+        "Mozart, Beethoven, Schubert and Strauss all lived and composed here.",
+        "A giant Ferris wheel from 1897 still turns at the entrance of its amusement park."
+      ]
+    }
+  },
+  {
+    "id": "prague",
+    "name": "Prague",
+    "country": "Czech Republic",
+    "continent": "Europe",
+    "latitude": 50.0875,
+    "longitude": 14.4214,
+    "time_zone": "Europe/Prague",
+    "photo": "prague",
+    "fun_fact": "Guinness World Records lists its castle as the largest ancient castle in the world: about 570 m long and 130 m wide.",
+    "facts": {
+      "geography": [
+        "About 1.4 million people live here.",
+        "A river flows north through the city, between green hills.",
+        "It is the capital of a country with no sea coast."
+      ],
+      "language": [
+        "People greet you with \"Dobrý den\" or \"Ahoj\".",
+        "You pay in koruna."
+      ],
+      "food": [
+        "Svíčková: beef in a creamy vegetable sauce with bread dumplings.",
+        "Golden lager beer: its country is known for drinking the most beer per person in the world."
+      ],
+      "famous_for": [
+        "A medieval astronomical clock from 1410 on the Old Town Hall.",
+        "A 14th-century stone bridge lined with 30 statues leads towards a huge castle on a hill."
+      ]
+    }
+  },
+  {
+    "id": "budapest",
+    "name": "Budapest",
+    "country": "Hungary",
+    "continent": "Europe",
+    "latitude": 47.4925,
+    "longitude": 19.0514,
+    "time_zone": "Europe/Budapest",
+    "photo": "budapest",
+    "fun_fact": "Its first underground railway line opened in 1896, the first on the European mainland. Trains still run on it today.",
+    "facts": {
+      "geography": [
+        "The Danube divides the city into a hilly west bank and a flat east bank.",
+        "About 1.7 million people live here.",
+        "It became one city in 1873, when three towns joined together."
+      ],
+      "language": [
+        "People greet you with \"Jó napot\" or \"Szia\".",
+        "You pay in forints."
+      ],
+      "food": [
+        "Goulash: a beef soup coloured red with paprika.",
+        "Lángos: deep-fried flatbread topped with sour cream and cheese."
+      ],
+      "famous_for": [
+        "Thermal baths fed by more than 100 hot springs.",
+        "A huge neo-Gothic parliament building with a tall dome stands right on the river bank."
+      ]
+    }
+  },
+  {
+    "id": "warsaw",
+    "name": "Warsaw",
+    "country": "Poland",
+    "continent": "Europe",
+    "latitude": 52.23,
+    "longitude": 21.0111,
+    "time_zone": "Europe/Warsaw",
+    "photo": "warsaw",
+    "fun_fact": "The heart of the composer Frédéric Chopin is sealed inside a pillar of a church here.",
+    "facts": {
+      "geography": [
+        "About 1.9 million people live here, the most in its country.",
+        "It lies on a wide plain, on its country's longest river.",
+        "It is about 260 km from the sea."
+      ],
+      "language": [
+        "People greet you with \"Dzień dobry\" or \"Cześć\".",
+        "You pay in złoty."
+      ],
+      "food": [
+        "Wuzetka: a square chocolate sponge cake filled with whipped cream, first baked here around 1950.",
+        "Pyzy: big round potato dumplings stuffed with meat."
+      ],
+      "famous_for": [
+        "Its old town was destroyed in the Second World War and rebuilt so carefully that it is now a UNESCO World Heritage Site.",
+        "A mermaid with a sword and a shield is the symbol of the city, and a 237-metre palace from 1955 towers over its centre."
+      ]
+    }
+  },
+  {
+    "id": "krakow",
+    "name": "Kraków",
+    "country": "Poland",
+    "continent": "Europe",
+    "latitude": 50.0614,
+    "longitude": 19.9372,
+    "time_zone": "Europe/Warsaw",
+    "photo": "krakow",
+    "fun_fact": "A bronze dragon statue below the castle breathes real fire every few minutes.",
+    "facts": {
+      "geography": [
+        "About 800,000 people live here, the second most in its country.",
+        "It lies in the south of its country, on its longest river, not far from high mountains.",
+        "It was its country's capital until 1596."
+      ],
+      "language": [
+        "People greet you with \"Dzień dobry\", and with \"Dobry wieczór\" in the evening.",
+        "You pay in złoty."
+      ],
+      "food": [
+        "Obwarzanek: a braided ring of bread, boiled and then baked, sold from street carts.",
+        "Zapiekanka: half a baguette toasted with mushrooms and cheese."
+      ],
+      "famous_for": [
+        "Every hour a trumpeter plays from a church tower, and the tune breaks off in the middle.",
+        "A royal castle stands on a hill above the river, and legend says a dragon lived in the cave below."
+      ]
+    }
+  },
+  {
+    "id": "copenhagen",
+    "name": "Copenhagen",
+    "country": "Denmark",
+    "continent": "Europe",
+    "latitude": 55.6761,
+    "longitude": 12.5683,
+    "time_zone": "Europe/Copenhagen",
+    "photo": "copenhagen",
+    "fun_fact": "You can ski all year round on the roof of a power plant here. The plant burns waste to make heat and electricity.",
+    "facts": {
+      "geography": [
+        "The city is spread over two islands beside a narrow sea strait.",
+        "A bridge links it to another country on the other side of the strait.",
+        "About 670,000 people live in the city itself and about 1.4 million in its urban area."
+      ],
+      "language": [
+        "People greet you with \"Hej\" or \"Goddag\".",
+        "You pay in kroner."
+      ],
+      "food": [
+        "Smørrebrød: open sandwiches on buttered dark rye bread.",
+        "Flaky, buttery breakfast pastries that the rest of the world names after this country."
+      ],
+      "famous_for": [
+        "A small bronze statue of the Little Mermaid from the fairy tale sits on a rock at the water's edge.",
+        "An amusement park from 1843 lies in the middle of the city, and colourful old houses line its harbour canal."
+      ]
+    }
+  },
+  {
+    "id": "stockholm",
+    "name": "Stockholm",
+    "country": "Sweden",
+    "continent": "Europe",
+    "latitude": 59.3294,
+    "longitude": 18.0686,
+    "time_zone": "Europe/Stockholm",
+    "photo": "stockholm",
+    "fun_fact": "Its metro is called the world's longest art gallery: more than 90 of its 100 stations are decorated with art.",
+    "facts": {
+      "geography": [
+        "The city is built on 14 islands, where a big lake flows into the sea.",
+        "About 1 million people live in the city itself.",
+        "Around midsummer it has more than 18 hours of daylight, and in late December only about 6."
+      ],
+      "language": [
+        "People greet you with \"Hej\" or \"Hejsan\".",
+        "You pay in kronor."
+      ],
+      "food": [
+        "Meatballs with potatoes, gravy and lingonberry jam.",
+        "Fika: a coffee break with a cinnamon bun."
+      ],
+      "famous_for": [
+        "Most of the Nobel Prizes are presented here every December.",
+        "A warship that sank on its first voyage in 1628 was raised from the harbour and now fills its own museum."
+      ]
+    }
+  },
+  {
+    "id": "oslo",
+    "name": "Oslo",
+    "country": "Norway",
+    "continent": "Europe",
+    "latitude": 59.9133,
+    "longitude": 10.7389,
+    "time_zone": "Europe/Oslo",
+    "photo": "oslo",
+    "fun_fact": "Every year since 1947 the city has sent a Christmas tree to Trafalgar Square in London, as a thank-you for Britain's help in the Second World War.",
+    "facts": {
+      "geography": [
+        "It lies at the inner end of a long fjord, with forested hills behind it.",
+        "About 720,000 people live here.",
+        "Two thirds of the city's area are protected forests, hills and lakes."
+      ],
+      "language": [
+        "People greet you with \"Hei\" or \"God dag\".",
+        "You pay in kroner."
+      ],
+      "food": [
+        "Brunost: a brown cheese that tastes like caramel, sliced thin onto bread or waffles.",
+        "Fårikål: a stew of mutton and cabbage, the national dish."
+      ],
+      "famous_for": [
+        "The Nobel Peace Prize is presented in its city hall every 10 December.",
+        "You can walk up the sloping white roof of its opera house, which seems to rise out of the water."
+      ]
+    }
+  },
+  {
+    "id": "helsinki",
+    "name": "Helsinki",
+    "country": "Finland",
+    "continent": "Europe",
+    "latitude": 60.1708,
+    "longitude": 24.9375,
+    "time_zone": "Europe/Helsinki",
+    "photo": "helsinki",
+    "fun_fact": "One of its churches was built straight into solid rock in 1969, under a copper dome ringed with skylights.",
+    "facts": {
+      "geography": [
+        "It sits at the tip of a peninsula on a sea gulf, with more than 300 islands along its shore.",
+        "About 690,000 people live here."
+      ],
+      "language": [
+        "People greet you with \"Hei\" or \"Moi\", and the city has two official languages.",
+        "You pay in euros."
+      ],
+      "food": [
+        "Karelian pasties: thin rye crusts filled with rice and topped with egg butter.",
+        "Creamy salmon soup with potatoes and dill."
+      ],
+      "famous_for": [
+        "A white cathedral with green domes stands at the top of wide steps above the main square.",
+        "A sea fortress built across several islands guards the harbour."
+      ]
+    }
+  },
+  {
+    "id": "kyiv",
+    "name": "Kyiv",
+    "country": "Ukraine",
+    "continent": "Europe",
+    "latitude": 50.45,
+    "longitude": 30.5233,
+    "time_zone": "Europe/Kyiv",
+    "photo": "kyiv",
+    "fun_fact": "One of its metro stations lies about 105 metres underground. It is one of the deepest stations in the world.",
+    "facts": {
+      "geography": [
+        "A wide river divides the city into a hilly western bank and a low, flat eastern bank.",
+        "About 3 million people live here.",
+        "It is one of the oldest cities in Eastern Europe, about 1,500 years old."
+      ],
+      "language": [
+        "People greet you with \"Dobryi den\" or \"Pryvit\".",
+        "You pay in hryvnia."
+      ],
+      "food": [
+        "Borscht, a beetroot soup with sour cream, and varenyky: boiled dumplings filled with potato or cabbage.",
+        "A breaded chicken cutlet filled with melting butter carries this city's name around the world."
+      ],
+      "famous_for": [
+        "An 11th-century cathedral with green and golden domes, full of old mosaics and frescoes.",
+        "A monastery of caves stands above the river: monks once lived in its underground passages."
+      ]
+    }
+  },
+  {
+    "id": "london",
+    "name": "London",
+    "country": "United Kingdom",
+    "continent": "Europe",
+    "latitude": 51.5074,
+    "longitude": -0.1278,
+    "time_zone": "Europe/London",
+    "photo": "london",
+    "fun_fact": "Its first underground railway opened in 1863, which makes it the oldest metro network in the world.",
+    "facts": {
+      "geography": [
+        "A tidal river flows through the centre, so the water level rises and falls every day.",
+        "It is the capital and the biggest city of its country.",
+        "The 0° line of longitude passes through one of its districts."
+      ],
+      "language": [
+        "People greet you with \"Hello\" or \"Hiya\".",
+        "You pay in pounds."
+      ],
+      "food": [
+        "Fish and chips, and a big cooked breakfast served all day."
+      ],
+      "famous_for": [
+        "A bridge with two towers, and the oldest underground railway in the world."
+      ]
+    }
+  },
+  {
+    "id": "edinburgh",
+    "name": "Edinburgh",
+    "country": "United Kingdom",
+    "continent": "Europe",
+    "latitude": 55.9533,
+    "longitude": -3.1883,
+    "time_zone": "Europe/London",
+    "photo": "edinburgh",
+    "fun_fact": "Its Old Town and New Town are a World Heritage Site together, and the two parts look very different.",
+    "facts": {
+      "geography": [
+        "An old castle stands on the plug of a volcano that died out long ago.",
+        "A wide inlet of the sea lies to the north, and low hills lie to the south.",
+        "Its landscape was shaped by old volcanoes and by ice."
+      ],
+      "language": [
+        "People greet you with \"Hello\".",
+        "You pay in pounds, and three local banks print their own banknotes."
+      ],
+      "food": [
+        "Haggis, a savoury pudding."
+      ],
+      "famous_for": [
+        "A castle on a rocky hill and a giant arts festival every August."
+      ]
+    }
+  },
+  {
+    "id": "dublin",
+    "name": "Dublin",
+    "country": "Ireland",
+    "continent": "Europe",
+    "latitude": 53.3498,
+    "longitude": -6.2603,
+    "time_zone": "Europe/Dublin",
+    "photo": "dublin",
+    "fun_fact": "A famous novel follows a single day here in 1904, and fans celebrate that day every 16 June.",
+    "facts": {
+      "geography": [
+        "It sits where a river meets a wide bay on the east coast of an island.",
+        "Low mountains rise just south of the city."
+      ],
+      "language": [
+        "People greet you with \"Dia dhuit\" in the old local language, though most people speak English.",
+        "You pay in euros."
+      ],
+      "food": [
+        "A stew made with lamb, potatoes and onions."
+      ],
+      "famous_for": [
+        "A brewery founded in 1759 that grew into one of the biggest in the world."
+      ]
+    }
+  },
+  {
+    "id": "madrid",
+    "name": "Madrid",
+    "country": "Spain",
+    "continent": "Europe",
+    "latitude": 40.4168,
+    "longitude": -3.7038,
+    "time_zone": "Europe/Madrid",
+    "photo": "madrid",
+    "fun_fact": "A small plaque in a main square marks the point from which all the country's main roads are measured.",
+    "facts": {
+      "geography": [
+        "It sits on a high plateau in the middle of the country, far from any sea.",
+        "It is the second-highest capital city in Europe, at about 650 metres above sea level."
+      ],
+      "language": [
+        "People greet you with \"Hola\".",
+        "You pay in euros."
+      ],
+      "food": [
+        "Thick hot chocolate with fried dough sticks, and fried squid in a bread roll."
+      ],
+      "famous_for": [
+        "A huge art museum with paintings by Velázquez and Goya."
+      ]
+    }
+  },
+  {
+    "id": "barcelona",
+    "name": "Barcelona",
+    "country": "Spain",
+    "continent": "Europe",
+    "latitude": 41.3874,
+    "longitude": 2.1686,
+    "time_zone": "Europe/Madrid",
+    "photo": "barcelona",
+    "fun_fact": "New beaches and green areas were added as the city got ready for the 1992 Summer Olympics.",
+    "facts": {
+      "geography": [
+        "The city sits between a low coastal mountain range and the sea.",
+        "A hill with an old castle and a cable car stands above the port."
+      ],
+      "language": [
+        "People greet you with \"Bon dia\" in the local language, or \"Buenos días\" in the other main language.",
+        "You pay in euros."
+      ],
+      "food": [
+        "Bread rubbed with tomato, and a custard with a burnt sugar top."
+      ],
+      "famous_for": [
+        "A church with tall spires designed by Gaudí, with building work that began in 1882."
+      ]
+    }
+  },
+  {
+    "id": "porto",
+    "name": "Porto",
+    "country": "Portugal",
+    "continent": "Europe",
+    "latitude": 41.1579,
+    "longitude": -8.6291,
+    "time_zone": "Europe/Lisbon",
+    "photo": "porto",
+    "fun_fact": "Its main train station has a hall covered with about 20,000 painted tiles that show scenes from history.",
+    "facts": {
+      "geography": [
+        "It lies where a river meets the Atlantic Ocean, in the north of the country.",
+        "A double-deck metal arch bridge crosses the river."
+      ],
+      "language": [
+        "People greet you with \"Olá\".",
+        "You pay in euros."
+      ],
+      "food": [
+        "A sandwich with hot meats and melted cheese, covered in a tomato and beer sauce."
+      ],
+      "famous_for": [
+        "A sweet fortified wine aged in riverside cellars, and blue-and-white tiles on many buildings."
+      ]
+    }
+  },
+  {
+    "id": "amsterdam",
+    "name": "Amsterdam",
+    "country": "Netherlands",
+    "continent": "Europe",
+    "latitude": 52.3676,
+    "longitude": 4.9041,
+    "time_zone": "Europe/Amsterdam",
+    "photo": "amsterdam",
+    "fun_fact": "A royal palace in the centre stands on more than 13,000 wooden piles driven into the ground.",
+    "facts": {
+      "geography": [
+        "The city lies about 2 metres below sea level.",
+        "Rings of canals curve around the old centre."
+      ],
+      "language": [
+        "People greet you with \"Hallo\" or \"Hoi\".",
+        "You pay in euros."
+      ],
+      "food": [
+        "Mini pancakes with butter and sugar, and raw herring with onions."
+      ],
+      "famous_for": [
+        "Tall, narrow houses along canals, and a huge number of bicycles."
+      ]
+    }
+  },
+  {
+    "id": "brussels",
+    "name": "Brussels",
+    "country": "Belgium",
+    "continent": "Europe",
+    "latitude": 50.8503,
+    "longitude": 4.3517,
+    "time_zone": "Europe/Brussels",
+    "photo": "brussels",
+    "fun_fact": "A tiny bronze statue of a boy has a wardrobe of about a thousand costumes.",
+    "facts": {
+      "geography": [
+        "A river was covered over in the 19th century and now flows through tunnels under the centre.",
+        "The old upper town sits on higher ground, away from the river floods."
+      ],
+      "language": [
+        "People greet you with \"Bonjour\" or \"Hallo\", because two languages share the city.",
+        "You pay in euros."
+      ],
+      "food": [
+        "Waffles, chocolate and a big plate of fries."
+      ],
+      "famous_for": [
+        "A giant model of an iron crystal, built for a world's fair in 1958."
+      ]
+    }
+  },
+  {
+    "id": "zurich",
+    "name": "Zürich",
+    "country": "Switzerland",
+    "continent": "Europe",
+    "latitude": 47.3769,
+    "longitude": 8.5417,
+    "time_zone": "Europe/Zurich",
+    "photo": "zurich",
+    "fun_fact": "Every spring, a snowman figure stuffed with fireworks is burned, and people say a faster explosion means a warmer summer.",
+    "facts": {
+      "geography": [
+        "It sits at the northern tip of a long lake, with a river flowing through the centre.",
+        "On clear days you can see the Alps in the distance."
+      ],
+      "language": [
+        "People greet you with \"Hallo\".",
+        "You pay in francs."
+      ],
+      "food": [
+        "Thin strips of veal in a creamy sauce."
+      ],
+      "famous_for": [
+        "A leading centre for banks and insurance, and a museum full of football memorabilia."
+      ]
+    }
+  },
+  {
+    "id": "venice",
+    "name": "Venice",
+    "country": "Italy",
+    "continent": "Europe",
+    "latitude": 45.4408,
+    "longitude": 12.3155,
+    "time_zone": "Europe/Rome",
+    "photo": "venice",
+    "fun_fact": "The main waterway through the city is shaped like a backwards letter S.",
+    "facts": {
+      "geography": [
+        "It is built on more than 100 small islands in a shallow lagoon.",
+        "The historic centre has no cars, and people go around on foot or by boat."
+      ],
+      "language": [
+        "People greet you with \"Ciao\", a word that began in the local dialect.",
+        "You pay in euros."
+      ],
+      "food": [
+        "Black pasta coloured with squid ink, and small snacks called cicchetti served in bars."
+      ],
+      "famous_for": [
+        "Long black boats with curved ends, and a winter carnival where people wear masks."
+      ]
+    }
+  },
+  {
+    "id": "naples",
+    "name": "Naples",
+    "country": "Italy",
+    "continent": "Europe",
+    "latitude": 40.8518,
+    "longitude": 14.2681,
+    "time_zone": "Europe/Rome",
+    "photo": "naples",
+    "fun_fact": "Many kilometres of old tunnels run under the city, and some can be visited.",
+    "facts": {
+      "geography": [
+        "It sits on a wide bay, between two volcanic areas.",
+        "It is one of the oldest continuously inhabited cities in the world."
+      ],
+      "language": [
+        "People greet you with \"Ciao\".",
+        "You pay in euros."
+      ],
+      "food": [
+        "Pizza baked in a wood-fired oven, and a shell-shaped pastry."
+      ],
+      "famous_for": [
+        "A food that began here and spread worldwide, and a buried Roman town nearby."
+      ]
+    }
+  },
+  {
+    "id": "athens",
+    "name": "Athens",
+    "country": "Greece",
+    "continent": "Europe",
+    "latitude": 37.9838,
+    "longitude": 23.7275,
+    "time_zone": "Europe/Athens",
+    "photo": "athens",
+    "fun_fact": "The first modern Olympic Games were held here in 1896.",
+    "facts": {
+      "geography": [
+        "It sits in a basin ringed by four mountains.",
+        "A rocky hill with ancient ruins rises in the middle of the city."
+      ],
+      "language": [
+        "People greet you with \"Yassou\" in a language that has its own alphabet.",
+        "You pay in euros."
+      ],
+      "food": [
+        "Gyros wrapped in pita bread, and a salad of tomato, olives and feta cheese."
+      ],
+      "famous_for": [
+        "A marble temple on a rocky hill, built in the 400s BC for a goddess."
+      ]
+    }
+  },
+  {
+    "id": "reykjavik",
+    "name": "Reykjavík",
+    "country": "Iceland",
+    "continent": "Europe",
+    "latitude": 64.1466,
+    "longitude": -21.9426,
+    "time_zone": "Atlantic/Reykjavik",
+    "photo": "reykjavik",
+    "fun_fact": "Most people are listed by first name in the phone book, because last names come from the father's first name.",
+    "facts": {
+      "geography": [
+        "It is the northernmost capital of an independent country in the world.",
+        "All buildings are heated with hot water from underground.",
+        "In midsummer the sun barely sets, and in midwinter daylight is very short."
+      ],
+      "language": [
+        "People greet you with \"Halló\" or \"Góðan daginn\".",
+        "You pay in krónur."
+      ],
+      "food": [
+        "Skyr, a thick, creamy dairy product, and smoked lamb."
+      ],
+      "famous_for": [
+        "A tall church with a tower inspired by columns of cooled lava."
+      ]
+    }
+  },
+  {
+    "id": "beijing",
+    "name": "Beijing",
+    "country": "China",
+    "continent": "Asia",
+    "latitude": 39.9042,
+    "longitude": 116.4074,
+    "time_zone": "Asia/Shanghai",
+    "photo": "beijing",
+    "fun_fact": "It was the first city to host both the Summer and the Winter Olympic Games.",
+    "facts": {
+      "geography": [
+        "It lies on a wide, flat plain, with mountains to the north and west.",
+        "More than 20 million people live in the city.",
+        "Winters are brief, cold and dry, and summers are hot and humid."
+      ],
+      "language": [
+        "People greet you with \"Nǐ hǎo\".",
+        "You pay in yuan."
+      ],
+      "food": [
+        "Roast duck wrapped in thin pancakes."
+      ],
+      "famous_for": [
+        "A vast palace compound that was home to the emperors of two dynasties.",
+        "Sections of a very long ancient wall cross the mountains in the north of the city."
+      ]
+    }
+  },
+  {
+    "id": "shanghai",
+    "name": "Shanghai",
+    "country": "China",
+    "continent": "Asia",
+    "latitude": 31.2304,
+    "longitude": 121.4737,
+    "time_zone": "Asia/Shanghai",
+    "photo": "shanghai",
+    "fun_fact": "From 2004 to 2021, its airport maglev train, at 431 km/h, was the fastest train in regular service in the world.",
+    "facts": {
+      "geography": [
+        "It lies where a huge river meets the sea.",
+        "A smaller river runs through the middle of the city and splits it into an old west bank and a newer east bank.",
+        "About 25 million people live in the city, the most of any city in its country."
+      ],
+      "language": [
+        "Locals greet you with \"Nóng hǎo\" in their own dialect, or \"Nǐ hǎo\" in the standard language.",
+        "You pay in yuan."
+      ],
+      "food": [
+        "Xiaolongbao: small dumplings filled with hot soup, steamed in bamboo baskets.",
+        "Pork belly braised in soy sauce and sugar until it is soft and shiny."
+      ],
+      "famous_for": [
+        "A waterfront walk with old European-style bank buildings facing a skyline of glass towers.",
+        "A TV tower with big spheres, and some of the tallest skyscrapers in the world."
+      ]
+    }
+  },
+  {
+    "id": "hong-kong",
+    "name": "Hong Kong",
+    "country": "China",
+    "continent": "Asia",
+    "latitude": 22.3193,
+    "longitude": 114.1694,
+    "time_zone": "Asia/Hong_Kong",
+    "photo": "hong-kong",
+    "fun_fact": "One of the longest outdoor covered escalator systems in the world, over 800 metres long, carries people up its hillside.",
+    "facts": {
+      "geography": [
+        "A deep, busy harbour separates a hilly island from a peninsula, and ferries cross it all day.",
+        "About 7.5 million people live in a small territory, so it is one of the most densely populated places in the world.",
+        "Much of the land is hilly or mountainous, with very little flat ground."
+      ],
+      "language": [
+        "People greet you with \"Nei hou\" in Cantonese.",
+        "You pay in dollars."
+      ],
+      "food": [
+        "Dim sum: small steamed dishes, served in bamboo baskets with tea.",
+        "Egg tarts and mango pudding."
+      ],
+      "famous_for": [
+        "A skyline with more skyscrapers than any other city in the world, lit up every night.",
+        "Double-decker trams that have rolled along the island's north shore since 1904."
+      ]
+    }
+  },
+  {
+    "id": "kyoto",
+    "name": "Kyoto",
+    "country": "Japan",
+    "continent": "Asia",
+    "latitude": 35.0116,
+    "longitude": 135.7681,
+    "time_zone": "Asia/Tokyo",
+    "photo": "kyoto",
+    "fun_fact": "It was the imperial capital for about eleven centuries, starting in 794.",
+    "facts": {
+      "geography": [
+        "It sits in a basin with mountains on three sides, far from the sea.",
+        "About 1.5 million people live in the city.",
+        "The old centre still follows a grid of straight streets laid out in the year 794."
+      ],
+      "language": [
+        "People greet you with \"Konnichiwa\", and shopkeepers welcome you with \"Okoshiyasu\" in the local dialect.",
+        "You pay in yen."
+      ],
+      "food": [
+        "Kaiseki: a traditional multi-course dinner of small, carefully made dishes.",
+        "Matcha: powdered green tea, used in tea ceremonies."
+      ],
+      "famous_for": [
+        "About 2,000 temples and shrines, including a pavilion whose top floors are covered in gold leaf.",
+        "Thousands of bright red gates that wind up a forested hillside."
+      ]
+    }
+  },
+  {
+    "id": "osaka",
+    "name": "Osaka",
+    "country": "Japan",
+    "continent": "Asia",
+    "latitude": 34.6937,
+    "longitude": 135.5023,
+    "time_zone": "Asia/Tokyo",
+    "photo": "osaka",
+    "fun_fact": "Its rice merchants developed an early form of futures trading in the 1700s.",
+    "facts": {
+      "geography": [
+        "It sits on a plain where a river meets the sea, and canals cross its old centre.",
+        "About 2.8 million people live in the city.",
+        "It is the centre of a metropolitan area with about 19 million people."
+      ],
+      "language": [
+        "Merchants greet each other with \"Mōkarimakka?\" in the local dialect, which means \"How's business?\".",
+        "You pay in yen."
+      ],
+      "food": [
+        "Takoyaki: round batter balls filled with octopus.",
+        "Okonomiyaki: a thick savoury pancake cooked on a hot plate."
+      ],
+      "famous_for": [
+        "A big castle first built in the 1580s by a famous warlord.",
+        "A canal lined with huge neon signs, including a running man and a moving crab."
+      ]
+    }
+  },
+  {
+    "id": "ulaanbaatar",
+    "name": "Ulaanbaatar",
+    "country": "Mongolia",
+    "continent": "Asia",
+    "latitude": 47.8864,
+    "longitude": 106.9057,
+    "time_zone": "Asia/Ulaanbaatar",
+    "photo": "ulaanbaatar",
+    "fun_fact": "Its name means \"Red Hero\".",
+    "facts": {
+      "geography": [
+        "It is often called the coldest capital city in the world, and winter mornings can drop below -35 °C.",
+        "It sits in a valley about 1,300 metres above sea level.",
+        "About 1.6 million people live in the city, around half of the whole country."
+      ],
+      "language": [
+        "People greet you with \"Sain baina uu\".",
+        "You pay in tögrög."
+      ],
+      "food": [
+        "Buuz: steamed dumplings filled with meat.",
+        "Suutei tsai: a drink made from tea, milk and salt."
+      ],
+      "famous_for": [
+        "A summer festival of wrestling, archery and horse racing.",
+        "Round white tents called gers, found across the plains and on the edges of the city."
+      ]
+    }
+  },
+  {
+    "id": "singapore",
+    "name": "Singapore",
+    "country": "Singapore",
+    "continent": "Asia",
+    "latitude": 1.3521,
+    "longitude": 103.8198,
+    "time_zone": "Asia/Singapore",
+    "photo": "singapore",
+    "fun_fact": "Its airport has the tallest indoor waterfall in the world, surrounded by a garden.",
+    "facts": {
+      "geography": [
+        "It is a city and a nation on one main island, about 1 degree north of the equator.",
+        "It is hot and humid all year, with sudden heavy rain.",
+        "About 6 million people live in a small area, so land is scarce."
+      ],
+      "language": [
+        "Four languages are official here, so you can be greeted in English, Mandarin, Malay or Tamil.",
+        "You pay in dollars."
+      ],
+      "food": [
+        "Hainanese chicken rice: soft chicken with fragrant rice.",
+        "Chilli crab: crab in a sweet and savoury sauce of tomato and chilli."
+      ],
+      "famous_for": [
+        "A mascot statue with the head of a lion and the body of a fish.",
+        "Giant tree-like structures, called Supertrees, in a garden by the bay."
+      ]
+    }
+  },
+  {
+    "id": "bangkok",
+    "name": "Bangkok",
+    "country": "Thailand",
+    "continent": "Asia",
+    "latitude": 13.7563,
+    "longitude": 100.5018,
+    "time_zone": "Asia/Bangkok",
+    "photo": "bangkok",
+    "fun_fact": "Locals call it \"Krung Thep\", the \"City of Angels\", and its full ceremonial name is listed as the longest place name in the world.",
+    "facts": {
+      "geography": [
+        "It lies on a flat delta plain along a wide river.",
+        "It is only about 1.5 metres above sea level on average.",
+        "About 9 million people live in the city, and it is hot all year."
+      ],
+      "language": [
+        "People greet you with \"Sawasdee\", followed by \"krap\" if you are a man or \"kha\" if you are a woman.",
+        "You pay in baht."
+      ],
+      "food": [
+        "Tom yum: a hot and sour soup with lemongrass, lime and prawns.",
+        "Mango with sticky rice and sweet coconut cream."
+      ],
+      "famous_for": [
+        "Three-wheeled taxis called tuk-tuks.",
+        "A riverside temple and a grand royal palace."
+      ]
+    }
+  },
+  {
+    "id": "hanoi",
+    "name": "Hanoi",
+    "country": "Vietnam",
+    "continent": "Asia",
+    "latitude": 21.0285,
+    "longitude": 105.8542,
+    "time_zone": "Asia/Ho_Chi_Minh",
+    "photo": "hanoi",
+    "fun_fact": "The name of its central lake means \"Lake of the Returned Sword\", from an old legend about a magic sword and a giant turtle.",
+    "facts": {
+      "geography": [
+        "It lies in the north of a long, thin country, on a plain by a river named for its red colour.",
+        "The city has many lakes, and trees line many of its streets.",
+        "About 8.7 million people live in the city, and motorbikes are the main way to get around."
+      ],
+      "language": [
+        "People greet you with \"Xin chào\".",
+        "You pay in dong."
+      ],
+      "food": [
+        "Phở: a noodle soup that began in the north of the country in the early 20th century.",
+        "Egg coffee: coffee topped with whipped egg yolk, sugar and condensed milk."
+      ],
+      "famous_for": [
+        "An old quarter beside the lake that keeps most of its original street layout.",
+        "A temple of learning from 1070 that holds the country's first university."
+      ]
+    }
+  },
+  {
+    "id": "kuala-lumpur",
+    "name": "Kuala Lumpur",
+    "country": "Malaysia",
+    "continent": "Asia",
+    "latitude": 3.139,
+    "longitude": 101.6869,
+    "time_zone": "Asia/Kuala_Lumpur",
+    "photo": "kuala-lumpur",
+    "fun_fact": "Its name means \"muddy confluence\", because it began where two muddy rivers met.",
+    "facts": {
+      "geography": [
+        "It sits just 3 degrees north of the equator, so it is hot all year.",
+        "It was founded where two rivers meet.",
+        "About 2 million people live in the city, and nearly 9 million in the area around it."
+      ],
+      "language": [
+        "People greet you with \"Apa khabar?\", which means \"How are you?\".",
+        "You pay in ringgit."
+      ],
+      "food": [
+        "Nasi lemak: rice cooked in coconut milk and pandan leaf.",
+        "Satay: grilled skewers of meat, served with a peanut sauce."
+      ],
+      "famous_for": [
+        "Twin skyscrapers joined by a sky bridge, once the tallest buildings in the world.",
+        "A limestone cave with Hindu temples and a statue 43 metres tall at its entrance."
+      ]
+    }
+  },
+  {
+    "id": "jakarta",
+    "name": "Jakarta",
+    "country": "Indonesia",
+    "continent": "Asia",
+    "latitude": -6.2088,
+    "longitude": 106.8456,
+    "time_zone": "Asia/Jakarta",
+    "photo": "jakarta",
+    "fun_fact": "It was called Batavia under Dutch rule, until 1942.",
+    "facts": {
+      "geography": [
+        "It lies on the coast of a large island, about 6 degrees south of the equator.",
+        "More than 10 million people live in the city, and far more in the metropolitan area.",
+        "Parts of the city are slowly sinking."
+      ],
+      "language": [
+        "People greet you with \"Selamat siang\", which means \"good day\".",
+        "You pay in rupiah."
+      ],
+      "food": [
+        "Nasi goreng: fried rice with sweet soy sauce, topped with a fried egg.",
+        "Soto: a traditional soup of broth, meat and vegetables."
+      ],
+      "famous_for": [
+        "A tall monument topped by a flame covered in gold leaf, in the middle of a huge square.",
+        "The largest mosque in Southeast Asia, next to a cathedral."
+      ]
+    }
+  },
+  {
+    "id": "los-angeles",
+    "name": "Los Angeles",
+    "country": "United States",
+    "continent": "North America",
+    "latitude": 34.0522,
+    "longitude": -118.2437,
+    "time_zone": "America/Los_Angeles",
+    "photo": "los-angeles",
+    "fun_fact": "The giant white letters on its famous hill first spelled a longer word and were built in 1923 to advertise homes.",
+    "facts": {
+      "geography": [
+        "It lies mostly in a wide basin beside the Pacific Ocean, with mountains to the north.",
+        "It is the second biggest city in its country.",
+        "It has plenty of sunshine all year round."
+      ],
+      "language": [
+        "People greet you with \"Hi\" or \"Hey, what's up?\".",
+        "You pay in dollars."
+      ],
+      "food": [
+        "Tacos, burritos and other Mexican dishes served from food trucks and stands."
+      ],
+      "famous_for": [
+        "Its film industry is known around the world.",
+        "Giant white letters stand on a hill above it."
+      ]
+    }
+  },
+  {
+    "id": "san-francisco",
+    "name": "San Francisco",
+    "country": "United States",
+    "continent": "North America",
+    "latitude": 37.7749,
+    "longitude": -122.4194,
+    "time_zone": "America/Los_Angeles",
+    "photo": "san-francisco",
+    "fun_fact": "Its famous red-orange bridge is painted a colour called \"International Orange\".",
+    "facts": {
+      "geography": [
+        "It is built on hills at the north end of a peninsula, between the ocean and a large bay.",
+        "More than 50 hills lie within the city limits.",
+        "Cool fog often rolls in from the ocean."
+      ],
+      "language": [
+        "People greet you with \"Hi\" or \"Hey\".",
+        "You pay in dollars."
+      ],
+      "food": [
+        "Dungeness crab from a working fishing fleet, served in restaurants on the waterfront wharf."
+      ],
+      "famous_for": [
+        "A long red-orange suspension bridge crosses the mouth of its bay.",
+        "Cable cars climb its steep streets, and a former island prison lies offshore."
+      ]
+    }
+  },
+  {
+    "id": "chicago",
+    "name": "Chicago",
+    "country": "United States",
+    "continent": "North America",
+    "latitude": 41.8781,
+    "longitude": -87.6298,
+    "time_zone": "America/Chicago",
+    "photo": "chicago",
+    "fun_fact": "In 1900 engineers reversed the flow of its main river so it would carry waste away from the lake.",
+    "facts": {
+      "geography": [
+        "It lies on the western shore of a huge freshwater lake.",
+        "It is the third biggest city in its country."
+      ],
+      "language": [
+        "People greet you with \"Hi\" or \"Hey there\".",
+        "You pay in dollars."
+      ],
+      "food": [
+        "Deep-dish pizza, said to have started at a place called Pizzeria Uno.",
+        "Hot dogs topped with pickle, tomato and peppers, but never ketchup."
+      ],
+      "famous_for": [
+        "The first steel-framed skyscraper was built here in 1885.",
+        "A giant bean-shaped mirror sculpture stands in a downtown park."
+      ]
+    }
+  },
+  {
+    "id": "washington",
+    "name": "Washington",
+    "country": "United States",
+    "continent": "North America",
+    "latitude": 38.9072,
+    "longitude": -77.0369,
+    "time_zone": "America/New_York",
+    "photo": "washington",
+    "fun_fact": "A law from 1910 limits building heights, so its skyline stays low.",
+    "facts": {
+      "geography": [
+        "It stands on the northeast bank of a river, facing one state across the water and surrounded by another.",
+        "It is the capital of its country, but it is not part of any state."
+      ],
+      "language": [
+        "People greet you with \"Hi\" or \"Hey\".",
+        "You pay in dollars."
+      ],
+      "food": [
+        "The half-smoke, a half-beef, half-pork sausage in a bun, topped with onion, chili and cheese.",
+        "Chili dogs, a hot dog covered in chili."
+      ],
+      "famous_for": [
+        "A white-domed Capitol and a white house where the president lives stand here.",
+        "A long grassy mall is lined with national monuments and museums, including a tall white obelisk."
+      ]
+    }
+  },
+  {
+    "id": "new-orleans",
+    "name": "New Orleans",
+    "country": "United States",
+    "continent": "North America",
+    "latitude": 29.9511,
+    "longitude": -90.0715,
+    "time_zone": "America/Chicago",
+    "photo": "new-orleans",
+    "fun_fact": "The colours of its big carnival are purple, green and gold, meaning justice, faith and power.",
+    "facts": {
+      "geography": [
+        "It lies along a great river.",
+        "The average height of the city is below sea level, so levees and pumps protect it.",
+        "Summers are hot and very humid."
+      ],
+      "language": [
+        "People greet you with \"Hello\" or \"Where y'at?\".",
+        "You pay in dollars."
+      ],
+      "food": [
+        "Gumbo, a thick stew of seafood or sausage served over rice.",
+        "Beignets, square doughnuts covered in powdered sugar."
+      ],
+      "famous_for": [
+        "Its French Quarter is full of old French and Spanish Creole buildings.",
+        "Its big carnival is famous worldwide, and its Jazz & Heritage Festival is one of the biggest music festivals in its country."
+      ]
+    }
+  },
+  {
+    "id": "miami",
+    "name": "Miami",
+    "country": "United States",
+    "continent": "North America",
+    "latitude": 25.7617,
+    "longitude": -80.1918,
+    "time_zone": "America/New_York",
+    "photo": "miami",
+    "fun_fact": "It is the only major city in its country that was founded by a woman.",
+    "facts": {
+      "geography": [
+        "It lies on a broad plain between a huge wetland and a bay.",
+        "The land averages only about 1.8 m above sea level.",
+        "Summers are hot and humid, and most of the rain falls in that wet season."
+      ],
+      "language": [
+        "People greet you with \"Hola\" or \"Hi\", because Spanish is heard everywhere.",
+        "You pay in dollars."
+      ],
+      "food": [
+        "Cuban sandwiches, pressed with ham, roast pork, Swiss cheese, pickles and mustard."
+      ],
+      "famous_for": [
+        "A beach district is full of colourful Art Deco buildings.",
+        "Many Cubans settled here after 1959, so Spanish is heard everywhere."
+      ]
+    }
+  },
+  {
+    "id": "las-vegas",
+    "name": "Las Vegas",
+    "country": "United States",
+    "continent": "North America",
+    "latitude": 36.1699,
+    "longitude": -115.1398,
+    "time_zone": "America/Los_Angeles",
+    "photo": "las-vegas",
+    "fun_fact": "Most of its famous main strip lies just outside the city limits, in a neighbouring town.",
+    "facts": {
+      "geography": [
+        "It sits in a basin on the floor of a desert, surrounded by mountain ranges.",
+        "It is about 620 m above sea level.",
+        "It has about 310 sunny days a year."
+      ],
+      "language": [
+        "People greet you with \"Hi\" or \"Hey\".",
+        "You pay in dollars."
+      ],
+      "food": [
+        "Many celebrity chefs have opened restaurants inside its big casinos and resorts."
+      ],
+      "famous_for": [
+        "Its famous Strip is a road lined with giant resort hotels and casinos.",
+        "A mall inside one hotel has canals with gondolas and singing gondoliers."
+      ]
+    }
+  },
+  {
+    "id": "toronto",
+    "name": "Toronto",
+    "country": "Canada",
+    "continent": "North America",
+    "latitude": 43.6532,
+    "longitude": -79.3832,
+    "time_zone": "America/Toronto",
+    "photo": "toronto",
+    "fun_fact": "About half of its people were born in another country, and more than 200 ethnic origins live here.",
+    "facts": {
+      "geography": [
+        "It lies on the northwestern shore of one of the Great Lakes.",
+        "It is the biggest city in its country, but not the capital.",
+        "A set of islands sits just offshore in the lake."
+      ],
+      "language": [
+        "People greet you with \"Hello\" or \"Hey\".",
+        "You pay in dollars."
+      ],
+      "food": [
+        "Peameal bacon sandwiches, bacon rolled in cornmeal and grilled.",
+        "Butter tarts, small sweet pastries with a gooey filling."
+      ],
+      "famous_for": [
+        "A 553 m tower, completed in 1976, defines its skyline.",
+        "The hall of fame for ice hockey is in the city."
+      ]
+    }
+  },
+  {
+    "id": "montreal",
+    "name": "Montreal",
+    "country": "Canada",
+    "continent": "North America",
+    "latitude": 45.5017,
+    "longitude": -73.5673,
+    "time_zone": "America/Toronto",
+    "photo": "montreal",
+    "fun_fact": "Its Olympic stadium has the tallest leaning tower in the world.",
+    "facts": {
+      "geography": [
+        "It is centred on a large island in a wide river.",
+        "A hill with a park, designed by the same man as Central Park, rises in the middle of the island.",
+        "Winters are cold and snowy, and an underground network links many shops and stations."
+      ],
+      "language": [
+        "People greet you with \"Bonjour\" or the mix \"Bonjour-hi\".",
+        "You pay in dollars."
+      ],
+      "food": [
+        "Poutine: fries topped with cheese curds and hot gravy.",
+        "Bagels boiled in honey water and baked in wood-fired ovens."
+      ],
+      "famous_for": [
+        "Its old town has buildings from the late 1600s beside a grand basilica.",
+        "It hosts the largest jazz festival in the world."
+      ]
+    }
+  },
+  {
+    "id": "vancouver",
+    "name": "Vancouver",
+    "country": "Canada",
+    "continent": "North America",
+    "latitude": 49.2827,
+    "longitude": -123.1207,
+    "time_zone": "America/Vancouver",
+    "photo": "vancouver",
+    "fun_fact": "The Winter Olympics were held here in 2010, together with a ski resort town two hours away.",
+    "facts": {
+      "geography": [
+        "Snow-capped mountains dominate the view behind its skyline.",
+        "Its climate is one of the mildest in its country.",
+        "A huge park of about 400 hectares sits right next to downtown."
+      ],
+      "language": [
+        "People greet you with \"Hello\" or \"Hi\", and Cantonese and Mandarin are also widely spoken.",
+        "You pay in dollars."
+      ],
+      "food": [
+        "Food from many cultures, from a big Chinese-speaking community to a Punjabi Market."
+      ],
+      "famous_for": [
+        "Its busy film industry has earned it the nickname \"Hollywood North\".",
+        "A huge forested park is surrounded by water, beside the downtown towers."
+      ]
+    }
+  },
+  {
+    "id": "havana",
+    "name": "Havana",
+    "country": "Cuba",
+    "continent": "North America",
+    "latitude": 23.1136,
+    "longitude": -82.3666,
+    "time_zone": "America/Havana",
+    "photo": "havana",
+    "fun_fact": "The mojito, a drink of rum, lime and mint, is said to have been born here.",
+    "facts": {
+      "geography": [
+        "It is the biggest city in the Caribbean region.",
+        "Its harbour made it a stop for Spanish treasure ships, and old walls and forts guard it.",
+        "It has a tropical climate, warm all year."
+      ],
+      "language": [
+        "People greet you with \"Hola\" or \"¿Qué bolá?\".",
+        "You pay in pesos."
+      ],
+      "food": [
+        "Ropa vieja, shredded beef stewed with tomatoes."
+      ],
+      "famous_for": [
+        "A colossal capitol building from 1929 stands in the centre.",
+        "Its old town has been a UNESCO World Heritage Site since 1982."
+      ]
+    }
+  },
+  {
+    "id": "panama-city",
+    "name": "Panama City",
+    "country": "Panama",
+    "continent": "North America",
+    "latitude": 8.9824,
+    "longitude": -79.5199,
+    "time_zone": "America/Panama",
+    "photo": "panama-city",
+    "fun_fact": "Locks lift ships about 26 m above sea level so they can cross between two oceans nearby.",
+    "facts": {
+      "geography": [
+        "It lies between the Pacific Ocean and tropical rain forest.",
+        "Temperatures stay around 27 degrees Celsius all year.",
+        "A nature park full of rain forest stretches inside the city."
+      ],
+      "language": [
+        "People greet you with \"Hola\" or \"¿Qué xopa?\".",
+        "You pay with coins called balboas and with dollar bills."
+      ],
+      "food": [
+        "Sancocho, a hearty soup of meat, plantain and root vegetables."
+      ],
+      "famous_for": [
+        "A famous canal has its Pacific entrance here.",
+        "Many tall towers form a dense skyline beside an old quarter."
+      ]
+    }
+  },
+  {
+    "id": "honolulu",
+    "name": "Honolulu",
+    "country": "United States",
+    "continent": "Oceania",
+    "latitude": 21.3069,
+    "longitude": -157.8583,
+    "time_zone": "Pacific/Honolulu",
+    "photo": "honolulu",
+    "fun_fact": "Its island's royal palace is the only royal palace on its country's soil.",
+    "facts": {
+      "geography": [
+        "It is the most remote major city in its country and one of the most isolated in the world.",
+        "Part of an old volcanic field lies inside the city."
+      ],
+      "language": [
+        "People greet you with \"Aloha\", a word that also means goodbye and love.",
+        "You pay in dollars."
+      ],
+      "food": [
+        "Poke, a dish of diced raw fish tossed in sauce and often served over rice."
+      ],
+      "famous_for": [
+        "Its famous tourist beach district lies right beside an extinct crater.",
+        "A memorial stands over a sunken battleship in a nearby harbour."
+      ]
+    }
+  },
+  {
+    "id": "sao-paulo",
+    "name": "São Paulo",
+    "country": "Brazil",
+    "continent": "South America",
+    "latitude": -23.5505,
+    "longitude": -46.6333,
+    "time_zone": "America/Sao_Paulo",
+    "photo": "sao-paulo",
+    "fun_fact": "A law passed in 2007 banned billboards, and advertisers say about 15,000 of them were taken down.",
+    "facts": {
+      "geography": [
+        "The city sits on a plateau about 800 m above sea level.",
+        "The sea is only about 70 km away, but a steep mountain range lies in between.",
+        "It is the largest urban area in the world outside Asia."
+      ],
+      "language": [
+        "People greet you with \"Olá\" or \"Oi\".",
+        "You pay in reais."
+      ],
+      "food": [
+        "A bean stew with pork or beef, called feijoada."
+      ],
+      "famous_for": [
+        "One of the largest Japanese communities outside Japan lives here."
+      ]
+    }
+  },
+  {
+    "id": "lima",
+    "name": "Lima",
+    "country": "Peru",
+    "continent": "South America",
+    "latitude": -12.0464,
+    "longitude": -77.0428,
+    "time_zone": "America/Lima",
+    "photo": "lima",
+    "fun_fact": "It was founded on 6 January 1535 and first named the City of the Kings.",
+    "facts": {
+      "geography": [
+        "It is one of the biggest cities in the world built in a desert.",
+        "It looks out over the Pacific Ocean.",
+        "In winter, a thin morning drizzle called \"garúa\" often wets the streets."
+      ],
+      "language": [
+        "People greet you with \"Hola\".",
+        "You pay in soles."
+      ],
+      "food": [
+        "Ceviche, a dish of marinated raw fish or seafood."
+      ],
+      "famous_for": [
+        "It is called the gastronomical capital of the Americas.",
+        "Its old centre has more than 1,600 historic balconies."
+      ]
+    }
+  },
+  {
+    "id": "cusco",
+    "name": "Cusco",
+    "country": "Peru",
+    "continent": "South America",
+    "latitude": -13.532,
+    "longitude": -71.9675,
+    "time_zone": "America/Lima",
+    "photo": "cusco",
+    "fun_fact": "A painting in its cathedral shows the Last Supper with guinea pig on the table.",
+    "facts": {
+      "geography": [
+        "The city lies about 3,400 m above sea level.",
+        "It is in the central Andes, with peaks of 4,000 to 6,000 m to the north.",
+        "Much of the city was built on top of monuments left by an ancient empire."
+      ],
+      "language": [
+        "People greet you with \"Hola\", and many also speak Quechua.",
+        "You pay in soles."
+      ],
+      "food": [
+        "Roast guinea pig, called cuy, is a popular dish."
+      ],
+      "famous_for": [
+        "It was the capital of the Inca Empire, and it is the way in to ruins like Machu Picchu.",
+        "A famous lane has a stone with twelve angles fitted perfectly into a wall."
+      ]
+    }
+  },
+  {
+    "id": "bogota",
+    "name": "Bogotá",
+    "country": "Colombia",
+    "continent": "South America",
+    "latitude": 4.711,
+    "longitude": -74.0721,
+    "time_zone": "America/Bogota",
+    "photo": "bogota",
+    "fun_fact": "On Sundays and public holidays, main roads close to cars so people can cycle, over about 120 km.",
+    "facts": {
+      "geography": [
+        "The city lies on a high plateau in the Andes, about 2,640 m above sea level.",
+        "Hills run along its eastern side, and a cable car or funicular climbs one of them.",
+        "It is among the highest capital cities in the world."
+      ],
+      "language": [
+        "People greet you with \"Hola\".",
+        "You pay in pesos."
+      ],
+      "food": [
+        "Ajiaco, a chicken and potato soup with corn, served with sour cream and capers."
+      ],
+      "famous_for": [
+        "A museum holds about 35,000 pieces of ancient gold."
+      ]
+    }
+  },
+  {
+    "id": "cartagena",
+    "name": "Cartagena",
+    "country": "Colombia",
+    "continent": "South America",
+    "latitude": 10.391,
+    "longitude": -75.4794,
+    "time_zone": "America/Bogota",
+    "photo": "cartagena",
+    "fun_fact": "A famous novel called Love in the Time of Cholera is set in a city based on this one.",
+    "facts": {
+      "geography": [
+        "The city sits on the Caribbean Sea.",
+        "It is hot and windy, and the air is humid, about 80 percent on average.",
+        "Thick stone walls surround the old part of the city."
+      ],
+      "language": [
+        "People greet you with \"Hola\".",
+        "You pay in pesos."
+      ],
+      "food": [
+        "Fried arepas filled with white cheese and eggs are a favourite in the north of the continent."
+      ],
+      "famous_for": [
+        "Its walled old town and fortresses are a World Heritage Site.",
+        "A huge hilltop fortress, finished in 1654, guards the city from the land side."
+      ]
+    }
+  },
+  {
+    "id": "quito",
+    "name": "Quito",
+    "country": "Ecuador",
+    "continent": "South America",
+    "latitude": -0.1807,
+    "longitude": -78.4678,
+    "time_zone": "America/Guayaquil",
+    "photo": "quito",
+    "fun_fact": "In 1978 its old town and one in Poland became the first places on UNESCO's World Heritage list.",
+    "facts": {
+      "geography": [
+        "The city lies about 2,850 m above sea level, in a valley of the Andes.",
+        "An active volcano rises over its western side.",
+        "It is the capital city closest to the equator."
+      ],
+      "language": [
+        "People greet you with \"Hola\".",
+        "You pay in US dollars."
+      ],
+      "food": [
+        "Hornado, roast pig, is a popular street food in the mountains."
+      ],
+      "famous_for": [
+        "Its old town is one of the largest and best preserved in the Americas.",
+        "A 41-metre aluminium statue of the Virgin Mary stands on a hill over the city."
+      ]
+    }
+  },
+  {
+    "id": "santiago",
+    "name": "Santiago",
+    "country": "Chile",
+    "continent": "South America",
+    "latitude": -33.4489,
+    "longitude": -70.6693,
+    "time_zone": "America/Santiago",
+    "photo": "santiago",
+    "fun_fact": "A popular street drink is a sweet peach nectar with husked wheat grains in it.",
+    "facts": {
+      "geography": [
+        "The city lies in a valley with the Andes to the east and a coastal mountain range to the west.",
+        "Summers are warm and dry, and winters bring smog.",
+        "Ski resorts lie just east of the city."
+      ],
+      "language": [
+        "People greet you with \"Hola\".",
+        "You pay in pesos."
+      ],
+      "food": [
+        "A big hot dog called a completo, topped with tomato, avocado and mayonnaise."
+      ],
+      "famous_for": [
+        "A skyscraper here is the tallest building in South America.",
+        "A 14-metre statue of the Virgin Mary stands on a hill in the middle of the city."
+      ]
+    }
+  },
+  {
+    "id": "la-paz",
+    "name": "La Paz",
+    "country": "Bolivia",
+    "continent": "South America",
+    "latitude": -16.4897,
+    "longitude": -68.1193,
+    "time_zone": "America/La_Paz",
+    "photo": "la-paz",
+    "fun_fact": "Each year a month-long fair starts on 24 January where people buy and give miniature items.",
+    "facts": {
+      "geography": [
+        "The city lies in a bowl-shaped valley about 3,650 m above sea level.",
+        "A snow-covered mountain with three peaks overlooks it.",
+        "It is the highest seat of government in the world."
+      ],
+      "language": [
+        "People greet you with \"Hola\".",
+        "Many people also speak Aymara, a language of the Andes."
+      ],
+      "food": [
+        "Salteñas, baked pastries filled with a juicy stew."
+      ],
+      "famous_for": [
+        "It has the largest urban cable car network in the world.",
+        "Its Witches' Market sells herbs and remedies used in old Aymara traditions."
+      ]
+    }
+  },
+  {
+    "id": "montevideo",
+    "name": "Montevideo",
+    "country": "Uruguay",
+    "continent": "South America",
+    "latitude": -34.9011,
+    "longitude": -56.1645,
+    "time_zone": "America/Montevideo",
+    "photo": "montevideo",
+    "fun_fact": "A seafront avenue runs along the whole coastline of the city.",
+    "facts": {
+      "geography": [
+        "The city lies on the northeastern bank of a very wide river mouth.",
+        "About 1.3 million people live in the city.",
+        "It has four seasons, with warm summers and cool winters."
+      ],
+      "language": [
+        "People greet you with \"Hola\".",
+        "You pay in pesos."
+      ],
+      "food": [
+        "The chivito, a sandwich of sliced steak, ham, mozzarella, tomato and olives."
+      ],
+      "famous_for": [
+        "It hosted every match of the first football World Cup, in 1930.",
+        "A tall palace from 1928 dominates the skyline of the bay."
+      ]
+    }
+  },
+  {
+    "id": "melbourne",
+    "name": "Melbourne",
+    "country": "Australia",
+    "continent": "Oceania",
+    "latitude": -37.8136,
+    "longitude": 144.9631,
+    "time_zone": "Australia/Melbourne",
+    "photo": "melbourne",
+    "fun_fact": "A famous street artist said that the graffiti scene here leads the world.",
+    "facts": {
+      "geography": [
+        "The city wraps around the northern and eastern shores of a big bay.",
+        "A river runs through the centre.",
+        "The weather is famously changeable."
+      ],
+      "language": [
+        "People greet you with \"G'day\".",
+        "You pay in dollars."
+      ],
+      "food": [
+        "Streets full of Italian and Greek restaurants, and a ten-day food and wine festival."
+      ],
+      "famous_for": [
+        "It has the largest tram network in the world, with about 250 km of double track.",
+        "A huge sports ground holds about 100,000 people."
+      ]
+    }
+  },
+  {
+    "id": "perth",
+    "name": "Perth",
+    "country": "Australia",
+    "continent": "Oceania",
+    "latitude": -31.9505,
+    "longitude": 115.8605,
+    "time_zone": "Australia/Perth",
+    "photo": "perth",
+    "fun_fact": "In 1962 residents switched on their lights so an astronaut orbiting Earth could see them.",
+    "facts": {
+      "geography": [
+        "The city lies between the Indian Ocean and a line of low hills.",
+        "The nearest city of more than 100,000 people is over 2,100 km away.",
+        "It gets about 3,200 hours of sunshine a year, more than any other capital in its country."
+      ],
+      "language": [
+        "People greet you with \"G'day\".",
+        "You pay in dollars."
+      ],
+      "food": [
+        "Wineries in a nearby valley, and roadside stalls selling seasonal fruit."
+      ],
+      "famous_for": [
+        "A nearby island is home to small, smiling animals called quokkas."
+      ]
+    }
+  },
+  {
+    "id": "auckland",
+    "name": "Auckland",
+    "country": "New Zealand",
+    "continent": "Oceania",
+    "latitude": -36.8485,
+    "longitude": 174.7633,
+    "time_zone": "Pacific/Auckland",
+    "photo": "auckland",
+    "fun_fact": "Its youngest volcano, an island in the harbour, last erupted around 1450, and people living here saw it.",
+    "facts": {
+      "geography": [
+        "The centre sits on a narrow strip of land between two harbours on two different seas.",
+        "About 53 small volcanic cones dot the landscape.",
+        "Its nickname refers to the many sailing boats on the water."
+      ],
+      "language": [
+        "People greet you with \"Kia ora\".",
+        "You pay in dollars."
+      ],
+      "food": [
+        "Food cooked in a pit with heated stones, covered with earth, called a hāngī."
+      ],
+      "famous_for": [
+        "A tall tower is among the tallest structures in the southern hemisphere."
+      ]
+    }
+  },
+  {
+    "id": "wellington",
+    "name": "Wellington",
+    "country": "New Zealand",
+    "continent": "Oceania",
+    "latitude": -41.2865,
+    "longitude": 174.7762,
+    "time_zone": "Pacific/Auckland",
+    "photo": "wellington",
+    "fun_fact": "It has more cafés per person than New York City, and its Old Government Buildings are among the largest wooden buildings in the world.",
+    "facts": {
+      "geography": [
+        "It is the southernmost capital city in the world.",
+        "Strong winds blow in from a narrow strait, and it is the windiest city in the world by average wind speed.",
+        "Land is scarce, so homes and streets climb the hills around the harbour."
+      ],
+      "language": [
+        "People greet you with \"Kia ora\".",
+        "You pay in dollars."
+      ],
+      "food": [
+        "Café culture is huge, with lots of small coffee houses."
+      ],
+      "famous_for": [
+        "The government's executive building is nicknamed the Beehive.",
+        "Much of a famous fantasy film trilogy was made in and around the city."
+      ]
+    }
+  },
+  {
+    "id": "suva",
+    "name": "Suva",
+    "country": "Fiji",
+    "continent": "Oceania",
+    "latitude": -18.1416,
+    "longitude": 178.4419,
+    "time_zone": "Pacific/Fiji",
+    "photo": "suva",
+    "fun_fact": "In 1877 the capital moved here from the main colonial settlement of the time.",
+    "facts": {
+      "geography": [
+        "It sits on a hilly peninsula between a bay and a harbour.",
+        "Mountains behind it catch the trade winds, so it gets about 3,000 mm of rain a year."
+      ],
+      "language": [
+        "People greet you with \"Bula\".",
+        "You pay in dollars."
+      ],
+      "food": [
+        "Fish and seafood, often with steamed taro or cassava on the side.",
+        "Many families have roti and curry for breakfast."
+      ],
+      "famous_for": [
+        "It is home to the biggest university in the Pacific Islands outside Hawaii.",
+        "A museum founded in 1904 sits in a garden with plants from across the South Pacific."
+      ]
+    }
+  },
+  {
+    "id": "marrakech",
+    "name": "Marrakech",
+    "country": "Morocco",
+    "continent": "Africa",
+    "latitude": 31.6295,
+    "longitude": -7.9811,
+    "time_zone": "Africa/Casablanca",
+    "photo": "marrakech",
+    "fun_fact": "The name of its most famous mosque comes from the Arabic word for books, because booksellers once worked around it.",
+    "facts": {
+      "geography": [
+        "It sits on a dry plain, with high snow-capped mountains to the south.",
+        "Long walls of reddish packed earth surround its old town.",
+        "Summers are very hot, and winters are mild."
+      ],
+      "language": [
+        "People greet you with \"Salam\", and many also speak French.",
+        "You pay in dirhams."
+      ],
+      "food": [
+        "Tagine: a slow-cooked stew made in a clay pot with a cone-shaped lid.",
+        "Sweet mint tea poured from a height into small glasses."
+      ],
+      "famous_for": [
+        "A huge square where storytellers, musicians and food stalls fill up at dusk.",
+        "A 12th-century minaret towers over its skyline."
+      ]
+    }
+  },
+  {
+    "id": "tunis",
+    "name": "Tunis",
+    "country": "Tunisia",
+    "continent": "Africa",
+    "latitude": 36.8065,
+    "longitude": 10.1815,
+    "time_zone": "Africa/Tunis",
+    "photo": "tunis",
+    "fun_fact": "UNESCO says its old town holds around 700 monuments, such as palaces, mosques and fountains.",
+    "facts": {
+      "geography": [
+        "It lies close to the Mediterranean, beside a shallow lagoon.",
+        "It is near the northern tip of its continent, not far from the island of Sicily.",
+        "The ruins of an ancient empire's capital lie in a suburb a few kilometres away."
+      ],
+      "language": [
+        "People greet you with \"Aslema\", and many also speak French.",
+        "You pay in dinars."
+      ],
+      "food": [
+        "Brik: a thin pastry triangle filled with egg and tuna, then deep fried.",
+        "Harissa: a hot chili paste served with many meals."
+      ],
+      "famous_for": [
+        "A walled old town with a great mosque named after an olive tree.",
+        "A palace museum with one of the world's biggest collections of Roman mosaics."
+      ]
+    }
+  },
+  {
+    "id": "lagos",
+    "name": "Lagos",
+    "country": "Nigeria",
+    "continent": "Africa",
+    "latitude": 6.5244,
+    "longitude": 3.3792,
+    "time_zone": "Africa/Lagos",
+    "photo": "lagos",
+    "fun_fact": "A bridge over its lagoon is almost 12 km long.",
+    "facts": {
+      "geography": [
+        "It spreads over islands and mainland around a large lagoon on the Atlantic coast.",
+        "It is the biggest city in its country, but not the capital.",
+        "It is hot all year, and the rainy season lasts about half the year."
+      ],
+      "language": [
+        "People greet you with \"Bawo ni\" in Yoruba, and English is widely used.",
+        "You pay in naira."
+      ],
+      "food": [
+        "Suya: spicy grilled meat skewers dusted with ground peanut spice.",
+        "Akara: fried bean cakes, often eaten for breakfast."
+      ],
+      "famous_for": [
+        "A busy centre of music and film, where Afrobeat legend Fela Kuti played."
+      ]
+    }
+  },
+  {
+    "id": "accra",
+    "name": "Accra",
+    "country": "Ghana",
+    "continent": "Africa",
+    "latitude": 5.6037,
+    "longitude": -0.187,
+    "time_zone": "Africa/Accra",
+    "photo": "accra",
+    "fun_fact": "Carpenters here build coffins shaped like fish, planes, cars and even giant onions.",
+    "facts": {
+      "geography": [
+        "Its coast faces the Gulf of Guinea, close to the Equator.",
+        "The line of zero longitude runs a short distance to the east.",
+        "It is hot all year, with two rainy seasons."
+      ],
+      "language": [
+        "People greet you with \"Akwaaba\", which means \"welcome\" in Twi, and English is widely used.",
+        "You pay in cedis."
+      ],
+      "food": [
+        "Waakye: rice and beans cooked together and served with spicy sauce and eggs.",
+        "Kenkey: sour corn dumplings eaten with fried fish and pepper sauce."
+      ],
+      "famous_for": [
+        "A huge square with a giant gate topped by a black star, where national parades are held."
+      ]
+    }
+  },
+  {
+    "id": "dakar",
+    "name": "Dakar",
+    "country": "Senegal",
+    "continent": "Africa",
+    "latitude": 14.7167,
+    "longitude": -17.4677,
+    "time_zone": "Africa/Dakar",
+    "photo": "dakar",
+    "fun_fact": "A lake about 35 km away is called the Pink Lake, because tiny algae can colour its salty water.",
+    "facts": {
+      "geography": [
+        "It sits on a peninsula that reaches the westernmost point of its continent's mainland.",
+        "A small island with colourful old houses lies just offshore.",
+        "It has a long dry season and a short rainy season in late summer."
+      ],
+      "language": [
+        "People greet you with \"Salaam aleekum\" or \"Nanga def\" in Wolof, and French is widely spoken.",
+        "You pay in CFA francs."
+      ],
+      "food": [
+        "Thieboudienne: fish and rice cooked in a tomato sauce with vegetables.",
+        "Yassa: chicken or fish with lemon and caramelised onions."
+      ],
+      "famous_for": [
+        "A huge bronze statue of a man, a woman and a child stands on a hill above the city."
+      ]
+    }
+  },
+  {
+    "id": "addis-ababa",
+    "name": "Addis Ababa",
+    "country": "Ethiopia",
+    "continent": "Africa",
+    "latitude": 9.0192,
+    "longitude": 38.7525,
+    "time_zone": "Africa/Addis_Ababa",
+    "photo": "addis-ababa",
+    "fun_fact": "Its calendar has 13 months, and its year number is about seven or eight years behind most of the world.",
+    "facts": {
+      "geography": [
+        "It stands in the mountains, more than 2,300 m above sea level, which makes it one of the highest big cities in the world.",
+        "Summers are cool and rainy, and the dry season is sunny."
+      ],
+      "language": [
+        "People greet you with \"Selam\" in Amharic, a language with its own script.",
+        "You pay in birr."
+      ],
+      "food": [
+        "Injera: a large, spongy sourdough flatbread used instead of cutlery.",
+        "Doro wat: a spicy chicken stew served with boiled eggs."
+      ],
+      "famous_for": [
+        "Coffee ceremonies, where beans are roasted and brewed in front of guests.",
+        "A museum here keeps the skeleton of Lucy, who lived about 3.2 million years ago."
+      ]
+    }
+  },
+  {
+    "id": "nairobi",
+    "name": "Nairobi",
+    "country": "Kenya",
+    "continent": "Africa",
+    "latitude": -1.2864,
+    "longitude": 36.8172,
+    "time_zone": "Africa/Nairobi",
+    "photo": "nairobi",
+    "fun_fact": "At a centre here, visitors can feed giraffes from a raised platform.",
+    "facts": {
+      "geography": [
+        "It lies just south of the Equator, but evenings can be cool because it stands almost 1,800 m above sea level.",
+        "It has a mild climate, with two rainy seasons."
+      ],
+      "language": [
+        "People greet you with \"Jambo\", and a slang mixing Swahili and English is heard in the streets.",
+        "You pay in shillings."
+      ],
+      "food": [
+        "Nyama choma: grilled meat, often goat, shared with friends.",
+        "Ugali: a stiff maize porridge eaten with stew."
+      ],
+      "famous_for": [
+        "Lions and rhinos live in a national park just outside the centre, with skyscrapers on the horizon.",
+        "It is nicknamed the safari capital of the world."
+      ]
+    }
+  },
+  {
+    "id": "dar-es-salaam",
+    "name": "Dar es Salaam",
+    "country": "Tanzania",
+    "continent": "Africa",
+    "latitude": -6.7924,
+    "longitude": 39.2083,
+    "time_zone": "Africa/Dar_es_Salaam",
+    "photo": "dar-es-salaam",
+    "fun_fact": "It was built in the 1860s next to a fishing village called Mzizima, which means \"healthy town\" in Swahili.",
+    "facts": {
+      "geography": [
+        "It is a hot, humid port on the Indian Ocean, with a natural harbour.",
+        "It is the biggest city in its country, but not the capital.",
+        "Ferries cross to a famous spice island."
+      ],
+      "language": [
+        "People greet elders with \"Shikamoo\" and friends with \"Mambo\".",
+        "You pay in shillings."
+      ],
+      "food": [
+        "Mishkaki: marinated beef skewers grilled on the street."
+      ],
+      "famous_for": [
+        "Chipsi mayai, an omelette with chips that is now eaten all over the country, was invented on its streets."
+      ]
+    }
+  },
+  {
+    "id": "johannesburg",
+    "name": "Johannesburg",
+    "country": "South Africa",
+    "continent": "Africa",
+    "latitude": -26.2041,
+    "longitude": 28.0473,
+    "time_zone": "Africa/Johannesburg",
+    "photo": "johannesburg",
+    "fun_fact": "In October thousands of jacaranda trees turn its streets purple.",
+    "facts": {
+      "geography": [
+        "It stands on a high, dry plateau, about 1,750 m above sea level, far from the sea.",
+        "Unlike most very big cities, it is not on a large river, a lake or a coast.",
+        "Summer brings afternoon thunderstorms, and winters are dry and sunny with cold nights."
+      ],
+      "language": [
+        "People greet you with \"Sawubona\" in Zulu or \"Dumela\" in Sotho.",
+        "You pay in rand."
+      ],
+      "food": [
+        "Braai: an outdoor barbecue with boerewors, a coiled sausage.",
+        "Pap: a soft maize porridge served with spicy chakalaka relish."
+      ],
+      "famous_for": [
+        "It began as a gold-mining camp in the 1880s.",
+        "A street in a huge former township was home to two Nobel Peace Prize winners."
+      ]
+    }
+  },
+  {
+    "id": "antananarivo",
+    "name": "Antananarivo",
+    "country": "Madagascar",
+    "continent": "Africa",
+    "latitude": -18.8792,
+    "longitude": 47.5079,
+    "time_zone": "Indian/Antananarivo",
+    "photo": "antananarivo",
+    "fun_fact": "Its name means \"City of the Thousand\", after the 1,000 soldiers who are said to have guarded the site for a king.",
+    "facts": {
+      "geography": [
+        "It lies on a huge island off the south-east coast of its continent, but far from any beach.",
+        "It spreads over steep hills in the central highlands, about 1,300 m above sea level.",
+        "Wide rice fields lie at the foot of its hills."
+      ],
+      "language": [
+        "People greet you with \"Salama\" or \"Manao ahoana\", and French is also widely used.",
+        "You pay in ariary."
+      ],
+      "food": [
+        "Most meals are built around a base of rice.",
+        "Romazava: a beef stew with leafy greens, tomatoes and onions."
+      ],
+      "famous_for": [
+        "A royal palace complex on a high hill overlooks the old town."
+      ]
+    }
+  },
+  {
+    "id": "kigali",
+    "name": "Kigali",
+    "country": "Rwanda",
+    "continent": "Africa",
+    "latitude": -1.9441,
+    "longitude": 30.0619,
+    "time_zone": "Africa/Kigali",
+    "photo": "kigali",
+    "fun_fact": "On the last Saturday morning of each month, many people join community work such as cleaning streets, called umuganda.",
+    "facts": {
+      "geography": [
+        "It spreads over several green hills just south of the Equator, more than 1,500 m above sea level.",
+        "It lies far from any sea, in a land often called the land of a thousand hills.",
+        "It has a mild climate all year, with two rainy seasons."
+      ],
+      "language": [
+        "People greet you with \"Muraho\".",
+        "You pay in francs."
+      ],
+      "food": [
+        "Brochettes: grilled skewers of goat, beef or fish.",
+        "Isombe: cassava leaves cooked with spinach and aubergine."
+      ],
+      "famous_for": [
+        "A very tidy city: plastic bags have been banned there since 2008.",
+        "Many trips to see mountain gorillas start here."
       ]
     }
   }

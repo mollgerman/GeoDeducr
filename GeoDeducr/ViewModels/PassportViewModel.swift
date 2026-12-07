@@ -23,8 +23,14 @@ final class PassportViewModel {
     private let service: CityService
     private let soundPlayer = SoundPlayer()
 
-    init(service: CityService = CityService()) {
-        self.service = service
+    /// A unit test can pass its own service; the app creates the normal one.
+    init(service: CityService? = nil) {
+        self.service = service ?? CityService()
+    }
+
+    /// The continents of the cities, each one once (a Set has no duplicates), A → Z.
+    var continents: [String] {
+        Set(cities.map { $0.continent }).sorted()
     }
 
     // MARK: - Actions (called by the View)

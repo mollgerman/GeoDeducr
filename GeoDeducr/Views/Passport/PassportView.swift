@@ -80,9 +80,15 @@ struct PassportView: View {
             switch displayMode {
             case .stamps:
                 ScrollView {
-                    StampGrid(entries: entries)
-                        .padding(.horizontal, 20)
-                        .padding(.bottom, 16)   // room for the card's lip
+                    // One card of stamps per continent, as in the design.
+                    VStack(spacing: 20) {
+                        ForEach(viewModel.continents, id: \.self) { continent in
+                            StampGrid(title: continent,
+                                      entries: entries.filter { $0.city.continent == continent })
+                        }
+                    }
+                    .padding(.horizontal, 20)
+                    .padding(.bottom, 16)   // room for the last card's lip
                 }
             case .list:
                 PassportList(entries: found)
@@ -103,11 +109,12 @@ struct PassportView: View {
 
     /// Empty state. HIG: never hide a tab, explain its empty content.
     private var emptyView: some View {
-        ContentUnavailableView(
-            "No stamps yet",
-            systemImage: "book.closed",
-            description: Text("Play a game and drop your pin close to a city to earn its stamp.")
-        )
+        ContentUnavailableView {
+            Label("No stamps yet", systemImage: "book.closed")
+        } description: {
+            Text("Play a game and drop your pin close to a city to earn its stamp.")
+        }
+        .foregroundStyle(Color.textPrimary, Color.textPrimary)   // the default grey is too pale on the sky
     }
 
     /// Error state: say what happened and offer an action.
