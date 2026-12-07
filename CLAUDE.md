@@ -17,7 +17,7 @@ Read this file first, then `docs/HANDOFF.md` (current state + next tasks), `docs
 
 ## How the student wants to work (follow strictly)
 1. **The student must be able to explain every line** in the oral defence. Work in **small steps**; after each step: short explanation of the concepts + the official source, then a **short multiple-choice quiz** (4–6 questions). Before each assessment: a "mock defence" (student explains files, Claude asks questions).
-2. **Check everything against Apple's official documentation** (developer.apple.com; tip: append `.md` to a documentation URL to get markdown) **and the lecture slides** (`docs/PROFESSOR_RULES.md`). Cite the source of each key API. Where Apple and the lecturer differ, follow the lecturer, and say which rules are the lecturer's conventions vs. Apple requirements.
+2. **Check everything against Apple's official documentation** (developer.apple.com; tip: append `.md` to a documentation URL to get markdown) **and the lecture slides** (`docs/PROFESSOR_RULES.md`). The original slides are in `docs/lectures/` (local only, git-ignored; `pdftotext -layout` reads them). Cite the source of each key API. Where Apple and the lecturer differ, follow the lecturer, and say which rules are the lecturer's conventions vs. Apple requirements.
 3. **Ask before design decisions** (scoring, what the map shows, cutting features). Short answers. Don't generate whole features unasked.
 4. Keep `docs/LEARNING_LOG.md` (session notes) and the Progress table in `docs/ROADMAP.md` up to date at the end of every session.
 5. Commit messages in the lecturer's style: "Add … / Fix … / Update …", small commits. **No `Co-Authored-By` line or any other attribution trailer** (asked by the student on 30 Nov 2026).

@@ -81,4 +81,4 @@
 | 2 | 22 Nov | 2.1–2.5 written | 2.6 photos open; test in the lab |
 | 2 (map) | 30 Nov | Map v3 with MKMapView pushed | to compile and judge in the lab |
 | 3 | 30 Nov | 3.1–3.7 written (Claude Code, parallel) | not compiled when written; media files missing (photos, tutorial.mp4, sounds); cities.json has 15 cities |
-| 4 | | | |
+| 4 | 30 Nov + 7 Dec | 4.1–4.4 written, built with Xcode 27.1 and run on 3 simulators; app icon; Daily Challenge | 4.5 open: iPhone run, Module 2 PDF, zip; media still missing: tutorial.mp4, 3 sound effects |

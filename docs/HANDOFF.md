@@ -1,4 +1,35 @@
-# GeoDeducr – handoff (2026-11-30)
+# GeoDeducr – handoff (updated 2026-12-07)
+
+**Read this section first. Everything from "0. Update, 30 Nov" on is history** and describes older states of the code.
+
+## Current state (7 Dec 2026)
+- Branch `feature/hundred-cities` holds the newest work; `main` is at `cfb7731` (30 Nov) until it is merged.
+- **Verified with Xcode 27.1 on GitHub's macOS runner** (temporary branch `build-check`, not for `main`): the app builds without errors or compiler warnings, 10 Swift Testing tests pass, and a scripted run plays the app on iPhone 13 mini, 17 and 18 Pro Max and takes screenshots. A real iPhone has not been tried yet.
+- **Done:** Class 3 and Class 4 (saving, Passport by continent, Settings, Acknowledgements), app icon, MIT licence, hello clips for 15 cities, Daily Challenge (same 5 random cities for everyone, once a day; `Models/DailyChallenge.swift`, GameplayKit's seeded random source).
+- **In progress:** the list of 100 cities with photos and credits (`docs/cities_work/`, git-ignored).
+
+## What the screenshots showed and how it was fixed
+- The result camera hid the city behind the card: SwiftUI's `safeAreaInset` does not reach `MKMapView`. `GameView` now measures where the drawer begins (`onGeometryChange`) and the Coordinator keeps that part free. MapKit adds the map's `layoutMargins` to `edgePadding`, so they are subtracted.
+- The flat map can't zoom out further than about 85° of longitude on an upright iPhone: for farther guesses the camera shows the city.
+- The Apple Maps logo and "Legal" link were behind the drawer (HIG, Maps): placed with `layoutMargins`.
+- The status bar was unreadable on the satellite photos (HIG, Status bars): a material strip behind it.
+- Home did not fit on the 13 mini: `ViewThatFits` drops the tagline there.
+
+## Decisions by the student
+0.4 points per km beyond 25 km; every revealed clue costs 1,000 (also automatic ones); pause card restarts the whole game; no second quit confirmation; 100 cities; Wikimedia Commons downloads approved; MIT; no attribution lines in commits.
+
+## Decisions by Claude, to confirm
+Stamp within 100 km; City detail is pushed, not a sheet; the Daily Challenge has no "Restart" or "Play again" (the answers would be known), but quitting it halfway still allows another try; no music toggle.
+
+## Left for Module 2
+1. **The student:** `tutorial.mp4`; three sound effects (`pin_drop`, `clue_reveal`, `round_result` as `.m4a`; check whether Epidemic Sound's licence allows use inside an app); listen to the 15 hello clips; Team + real bundle identifier + a run on an iPhone with iOS 27.
+2. **Module 2 PDF** (project structure), including the changes since the Module 1 design: no Share, no world map on the summary, no music, clue cards without audio or pictures, satellite map with a 5 km zoom limit, restart game instead of round.
+3. **Teaching and mock defence** for everything in LEARNING_LOG's "not yet taught" list.
+
+Module 3 (tests): the tests on `build-check` (`GeoDeducrTests/`) can be the start; the Xcode project on `main` has no test target yet.
+
+---
+
 
 Everything a new Claude Code session needs to continue without losing anything. Rules and environment are in `/CLAUDE.md`; the plan is `docs/ROADMAP.md`; lecturer rules `docs/PROFESSOR_RULES.md`; progress `docs/LEARNING_LOG.md`.
 
@@ -101,7 +132,7 @@ Not yet existing: SoundPlayer, Onboarding, Splash, GameSummary, Pause, timer, We
 4. Clue panel = bottom panel (`safeAreaInset`), **not** a draggable sheet (sheet over fullScreenCover complicates dismiss). Noted in ROADMAP 2.4.
 5. Clue order: live → geography → language & culture → food → famous for (vague → revealing). Live clue = local time; live weather comes in 3.7.
 6. **Map (final, after a long investigation, §5):** satellite imagery, **country borders + country names**, **no city names, no city dots, no subdivisions**. Zoom minimum **5 km** (student changed it from 1,500 km so players can find the city on the satellite).
-7. Media licensing: lecture W3 says "NC – an app with ads or paid features is commercial → avoid NC". GeoDeducr is free with no ads, so **NC is acceptable** (prefer non-NC). ND not allowed. Credits in `docs/CREDITS.md`.
+7. Media licensing: CC0, public domain, CC BY and CC BY-SA only. Lecture W3 says to avoid NC; ND is not allowed. Credits in `docs/CREDITS.md`.
 
 ---
 

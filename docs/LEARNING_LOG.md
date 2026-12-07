@@ -78,3 +78,9 @@ Single source of truth between sessions. Read this first in every new session.
 - Decisions taken by Claude to keep moving, to confirm: every revealed clue (automatic too) costs 1,000; clues arrive every seconds ÷ clues; Restart restarts the whole game; auto-pause when the app leaves the foreground; splash 1.5 s with "Loading…".
 - Still open: media files (15 photos, tutorial.mp4, 3 sound effects, hello clips), Open-Meteo credit in the app, distance-penalty decision, 1.8 iPhone run, merging ChunkyButton and GameButtonLabel.
 - Not yet taught or quizzed: UIViewRepresentable + Coordinator + delegate, MKMultiPolygon, annotation views; and everything written today (async/await + URLSession, AVAudioPlayer, VideoPlayer, @AppStorage, the timer, transitions).
+
+### 2026-12-07 (home, Windows, Claude Code session)
+- Read the original lecture slides W1–W5 and the course rules (docs/lectures/, not in Git) and corrected docs/PROFESSOR_RULES.md.
+- First build on a Mac away from the lab: GitHub Actions with Xcode 27.1. Builds without warnings; tests and a scripted run on 13 mini, 17 and 18 Pro Max pass. The screenshots led to seven fixes (see HANDOFF).
+- New: Daily Challenge (GKMersenneTwisterRandomSource with the day number as seed, TimelineView on the Home card), License enum with links, app icon and splash globe from the Figma drawing, Passport grouped by continent.
+- New topics to teach and quiz: seeded random numbers, TimelineView, ViewThatFits, onGeometryChange, MKMapView layoutMargins and edgePadding, SwiftData (@Model, @Query, ModelContext), Duration formatting.
