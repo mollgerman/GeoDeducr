@@ -1,7 +1,8 @@
 import Foundation
 import SwiftUI
 
-/// One row of the Acknowledgements list: what is used, who made it, its licence and a link to the source.
+/// One row of the Acknowledgements list, with lecture W3's "TASL":
+/// the Title, the Author, a link to the Source and a link to the License.
 struct CreditRow: View {
     let credit: Credit
 
@@ -10,19 +11,27 @@ struct CreditRow: View {
             Text(credit.title)
                 .font(.gdHeadline)
                 .foregroundStyle(Color.textPrimary)
-            Text("\(credit.author) · \(credit.license)")
+            Text(credit.author)
                 .font(.gdFootnote)
                 .foregroundStyle(Color.textSecondary)
-            // URL(string:) returns nil when the text is not a valid address; then the row has no link.
-            if let url = URL(string: credit.sourceURL) {
-                // Link opens the address in the browser and is drawn in the app's tint colour.
-                Link(destination: url) {
-                    Text(credit.sourceName)
-                        .font(.gdSubheadline)
-                }
-            }
+            link(credit.sourceName, to: credit.sourceURL)
+            link(credit.license.rawValue, to: credit.license.address)
         }
         .padding(.vertical, 4)
+        .buttonStyle(.borderless)   // two links in one list row: each one reacts only to its own tap
+    }
+
+    /// Link opens the address in the browser and is drawn in the app's tint colour.
+    /// URL(string:) returns nil when the text is not a valid address; then only the text is shown.
+    @ViewBuilder
+    private func link(_ title: String, to address: String) -> some View {
+        if let url = URL(string: address) {
+            Link(title, destination: url)
+                .font(.gdSubheadline)
+        } else {
+            Text(title)
+                .font(.gdSubheadline)
+        }
     }
 }
 

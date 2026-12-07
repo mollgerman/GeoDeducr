@@ -8,7 +8,7 @@ struct Credit: Identifiable {
     let kind: CreditKind     // which section of the Acknowledgements list it belongs to
     let title: String        // what it is
     let author: String       // who made it
-    let license: String      // the licence's name, e.g. "CC BY 4.0"
+    let license: License     // its name and the link to its text
     let sourceName: String   // the text of the link, e.g. "Google Fonts"
     let sourceURL: String    // where it comes from; CreditRow turns this text into a URL
 }
