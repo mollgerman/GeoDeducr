@@ -34,6 +34,7 @@ jobs:
           tail -5 build.log
           xcrun xcresulttool export attachments --path result.xcresult --output-path shots || true
           cp -r /tmp/snaps snaps || true
+          grep -q "TEST SUCCEEDED" build.log   # otherwise the job is green although a test failed
       - uses: actions/upload-artifact@v4
         if: always()
         with:
