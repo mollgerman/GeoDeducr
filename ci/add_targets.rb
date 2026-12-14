@@ -17,7 +17,10 @@ def mk(p, app, type, name, file)
   end
   t
 end
-ut = mk(p, app, :unit_test_bundle, 'GeoDeducrTests', 'GeoDeducrTests/*.swift')
+# The project has its own GeoDeducrTests target (a synchronized folder: every file in GeoDeducrTests/
+# is in it, also CIExtras.swift here). Only its signing is changed for the runner.
+ut = p.targets.find { |t| t.name == 'GeoDeducrTests' }
+ut.build_configurations.each { |c| c.build_settings.merge!('CODE_SIGNING_ALLOWED' => 'NO', 'PRODUCT_BUNDLE_IDENTIFIER' => 'ci.GeoDeducrTests') }
 ui = mk(p, app, :ui_test_bundle, 'GeoDeducrUITests', 'GeoDeducrUITests/Walkthrough.swift')
 app.build_configurations.each { |c| c.build_settings['PRODUCT_BUNDLE_IDENTIFIER'] = 'ci.GeoDeducr'; c.build_settings['ENABLE_TESTABILITY'] = 'YES' }
 p.save
