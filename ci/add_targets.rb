@@ -4,7 +4,7 @@ app = p.targets.find { |t| t.name == 'GeoDeducr' }
 def mk(p, app, type, name, file)
   t = p.new_target(type, name, :ios, '27.0')
   t.add_dependency(app)
-  t.add_file_references([p.new_file(file)])
+  t.add_file_references(Dir.glob(file).sort.map { |f| p.new_file(f) })
   t.build_configurations.each do |c|
     c.build_settings.merge!('PRODUCT_NAME' => name, 'GENERATE_INFOPLIST_FILE' => 'YES', 'SWIFT_VERSION' => '5.0', 'CODE_SIGNING_ALLOWED' => 'NO',
       'PRODUCT_BUNDLE_IDENTIFIER' => "ci.#{name}", 'TARGETED_DEVICE_FAMILY' => '1', 'SDKROOT' => 'iphoneos')
@@ -17,7 +17,7 @@ def mk(p, app, type, name, file)
   end
   t
 end
-ut = mk(p, app, :unit_test_bundle, 'GeoDeducrTests', 'GeoDeducrTests/GeoDeducrTests.swift')
+ut = mk(p, app, :unit_test_bundle, 'GeoDeducrTests', 'GeoDeducrTests/*.swift')
 ui = mk(p, app, :ui_test_bundle, 'GeoDeducrUITests', 'GeoDeducrUITests/Walkthrough.swift')
 app.build_configurations.each { |c| c.build_settings['PRODUCT_BUNDLE_IDENTIFIER'] = 'ci.GeoDeducr'; c.build_settings['ENABLE_TESTABILITY'] = 'YES' }
 p.save
