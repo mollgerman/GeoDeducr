@@ -15,9 +15,19 @@ struct SegmentedSwitch<Value: Hashable>: View {
     @Binding var selection: Value
 
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+
+    /// Side by side; at the accessibility text sizes one under the other, so every label fits
+    /// in full (HIG, Typography: let text grow, don't truncate it). AnyLayout switches between
+    /// the two stacks without rebuilding the buttons.
+    private var layout: AnyLayout {
+        dynamicTypeSize.isAccessibilitySize
+            ? AnyLayout(VStackLayout(spacing: 4))
+            : AnyLayout(HStackLayout(spacing: 4))
+    }
 
     var body: some View {
-        HStack(spacing: 4) {
+        layout {
             ForEach(options, id: \.self) { option in
                 segment(for: option)
             }
