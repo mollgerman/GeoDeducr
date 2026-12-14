@@ -1,10 +1,3 @@
-//
-//  ScorePanel.swift
-//  GeoDeducr
-//
-//  Created by stud on 17/11/2026.
-//
-
 import SwiftUI
 
 /// The cream "TOTAL SCORE" panel under the board.

@@ -28,6 +28,12 @@ final class CountryLabelView: MKAnnotationView {
         label.layer.shadowOffset = .zero
         addSubview(label)
         configure()
+
+        // The new font arrives by itself, but the label's frame was measured for the old size:
+        // measure again when the player changes the text size while the map is on screen.
+        registerForTraitChanges([UITraitPreferredContentSizeCategory.self]) { (view: CountryLabelView, _: UITraitCollection) in
+            view.configure()
+        }
     }
 
     /// Only used when a view is loaded from a storyboard, which this app never does.

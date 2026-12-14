@@ -1,10 +1,3 @@
-//
-//  ChunkyBackground.swift
-//  GeoDeducr
-//
-//  Created by stud on 17/11/2026.
-//
-
 import SwiftUI
 
 /// The GeoDeducr "toy" look: a filled rounded shape, a dark outline and a solid lip underneath.

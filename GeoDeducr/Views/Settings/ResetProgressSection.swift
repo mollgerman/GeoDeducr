@@ -64,7 +64,7 @@ struct ResetProgressSection: View {
             Logger.game.info("Progress reset: all stamps deleted, scores set to 0")
         } catch {
             hasResetFailed = true
-            Logger.game.error("Resetting the progress failed: \(error.localizedDescription)")
+            Logger.game.error("Resetting the progress failed: \(error.localizedDescription, privacy: .public)")
         }
     }
 }

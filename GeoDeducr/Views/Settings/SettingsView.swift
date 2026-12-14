@@ -27,7 +27,8 @@ struct SettingsView: View {
 
     private var soundSection: some View {
         Section("Sound") {
-            // SoundPlayer reads the same key before every sound.
+            // SoundPlayer reads the same key before every sound effect. The "Hear hello" clips always
+            // play: the player asks for them with a button (HIG, Playing audio).
             Toggle("Sound effects", isOn: $isSoundOn)
         }
     }

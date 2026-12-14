@@ -1,7 +1,9 @@
 import SwiftUI
 
-/// The launch screen (Module 1 design, screen 1): a spinning globe, the logo and "Loading…".
-/// It only draws. RootView decides how long it stays on screen.
+/// The splash (Module 1 design, screen 1): a spinning globe and the logo, with a short start animation.
+/// HIG, Launching: "If you need a splash screen, … you might display your splash screen as soon as
+/// launching completes." (The system's launch screen before it is only the sky colour: Info.plist.)
+/// It only draws. RootView decides how long it stays on screen, and a tap skips it.
 struct SplashView: View {
     /// The system setting Accessibility → Motion → Reduce Motion.
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
@@ -21,10 +23,6 @@ struct SplashView: View {
                     .scaleEffect(intro.globeScale)
                 LogoView()
                     .offset(y: intro.logoOffset)
-                    .opacity(intro.logoOpacity)
-                Text("Loading…")
-                    .font(.gdHeadline)
-                    .foregroundStyle(Color.textPrimary)
                     .opacity(intro.logoOpacity)
             }
         } keyframes: { _ in
@@ -54,7 +52,7 @@ struct SplashView: View {
             .scaledToFit()
             .frame(width: 72, height: 72)
             .rotationEffect(.degrees(rotationDegrees))
-            .accessibilityHidden(true)   // decoration: VoiceOver reads the logo and "Loading…"
+            .accessibilityHidden(true)   // decoration: VoiceOver reads the logo
     }
 
     /// Starts the start animation and the spinning: one full turn every 2 seconds,

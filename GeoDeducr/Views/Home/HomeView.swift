@@ -1,10 +1,3 @@
-//
-//  HomeView.swift
-//  GeoDeducr
-//
-//  Created by stud on 17/11/2026.
-//
-
 import SwiftData
 import SwiftUI
 

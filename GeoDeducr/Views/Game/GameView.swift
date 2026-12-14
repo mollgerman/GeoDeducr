@@ -1,3 +1,4 @@
+import Accessibility
 import SwiftData
 import SwiftUI
 
@@ -6,7 +7,10 @@ import SwiftUI
 /// MVVM: this view only shows GameViewModel's state and calls its methods.
 struct GameView: View {
     /// Passed in by HomeView, as in the W5 "Good MVVM" slide. @State keeps this first instance
-    /// for as long as the screen is open, so the game is not reset when HomeView redraws.
+    /// for as long as the screen is open, so the game is not reset when HomeView redraws:
+    /// "SwiftUI initializes the state's storage only once for each container instance"
+    /// (https://developer.apple.com/documentation/swiftui/state/init(wrappedvalue:)).
+    /// Apple's State page advises private state; this is the one exception, taken from the lecture.
     @State var viewModel: GameViewModel
 
     /// Where the clue drawer begins, in points from the top of the screen. The map needs it to show
@@ -28,7 +32,8 @@ struct GameView: View {
                 summary
                     .transition(.opacity)
             } else if viewModel.cities.isEmpty {
-                // Loading state: the short moment before startGame() has chosen the cities.
+                // Loading state, in case the cities are not there yet. In practice it is rarely seen:
+                // startGame() has no await, so it runs before the first frame is drawn.
                 ProgressView("Loading…")
             } else {
                 gameScreen
@@ -41,10 +46,26 @@ struct GameView: View {
                 viewModel.startGame()
             }
         }
+        .onDisappear {
+            viewModel.stop()   // Quit or the end of the game: stop the weather download
+        }
         .onChange(of: scenePhase) {
             // The player left the app (Home screen, another app, Control Centre): pause, so the countdown stops.
             if scenePhase != .active {
                 viewModel.pause()
+            }
+        }
+        // HIG, VoiceOver: "Inform VoiceOver when visible content or layout changes occur."
+        // A timed round shows clues by itself and ends by itself: VoiceOver reads them out.
+        .onChange(of: viewModel.cluesShown) { oldCount, newCount in
+            if newCount > oldCount, let clue = viewModel.visibleClues.last {
+                announce("New clue: \(clue.text)")
+            }
+        }
+        .onChange(of: viewModel.lastResult?.id) {
+            if let result = viewModel.lastResult {
+                let distance = viewModel.distanceText(for: result).map { "\($0) away" } ?? "No pin"
+                announce("\(result.city.name). \(distance). \(result.score) points.")
             }
         }
         .onChange(of: viewModel.isGameOver) {
@@ -55,6 +76,11 @@ struct GameView: View {
         }
     }
 
+    /// Asks VoiceOver to read a sentence out (does nothing when VoiceOver is off).
+    private func announce(_ text: String) {
+        AccessibilityNotification.Announcement(text).post()
+    }
+
     /// The Game summary after the last round.
     private var summary: some View {
         GameSummaryView(
@@ -62,6 +88,7 @@ struct GameView: View {
             results: viewModel.results,
             totalScore: viewModel.totalScore,
             stars: viewModel.stars,
+            distanceTexts: viewModel.results.map { viewModel.distanceText(for: $0) },
             onPlayAgain: { viewModel.restartGame() },
             onHome: { dismiss() }
         )
@@ -133,8 +160,8 @@ struct GameView: View {
 
     /// Drives the countdown of the timed modes. The rules are in GameViewModel.tick(now:);
     /// this loop only tells it the current time 4 times per second.
-    /// .task belongs to the game screen: when that disappears SwiftUI cancels the task,
-    /// Task.sleep throws, Task.isCancelled becomes true and the loop ends.
+    /// .task belongs to the game screen: when that disappears SwiftUI cancels the task.
+    /// Task.isCancelled becomes true, Task.sleep throws CancellationError, and the loop ends.
     private func runCountdown() async {
         guard viewModel.isTimed else { return }
         while !Task.isCancelled {

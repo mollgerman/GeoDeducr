@@ -8,6 +8,9 @@ struct GameSummaryView: View {
     let totalScore: Int
     /// 0 to 3, worked out by the ViewModel.
     let stars: Int
+    /// Each round's distance as text, e.g. "412 km", in the same order as `results`
+    /// (prepared by GameViewModel.distanceText(for:)); nil = no pin.
+    let distanceTexts: [String?]
     let onPlayAgain: () -> Void
     let onHome: () -> Void
 
@@ -15,8 +18,6 @@ struct GameSummaryView: View {
     /// so the digits roll up to it.
     @State private var shownTotal = 0
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
-    /// The distance unit chosen in Settings (false = kilometres).
-    @AppStorage(StorageKey.usesMiles) private var usesMiles = false
 
     var body: some View {
         ScrollView {    // scrolls on small iPhones or with large text, no bounce when everything fits
@@ -104,14 +105,14 @@ struct GameSummaryView: View {
                 if index > 0 {
                     Divider()
                 }
-                roundRow(number: index + 1, result: results[index])
+                roundRow(number: index + 1, result: results[index], distance: distanceLine(at: index))
             }
         }
         .padding(.horizontal, 16)
         .chunkyBackground(fill: .surfaceCard, lip: .surfaceLip)
     }
 
-    private func roundRow(number: Int, result: RoundResult) -> some View {
+    private func roundRow(number: Int, result: RoundResult, distance: String) -> some View {
         HStack(spacing: 12) {
             Text("\(number)")
                 .font(.gdFootnote)
@@ -123,7 +124,7 @@ struct GameSummaryView: View {
             Text(result.city.name)
                 .font(.gdHeadline)
             Spacer()
-            Text(distanceText(for: result))
+            Text(distance)
                 .font(.gdSubheadline)
                 .foregroundStyle(Color.textSecondary)
             Text(result.score.formatted())
@@ -133,13 +134,14 @@ struct GameSummaryView: View {
         .foregroundStyle(Color.textPrimary)
         .padding(.vertical, 12)
         .accessibilityElement(children: .ignore)
-        .accessibilityLabel("Round \(number): \(result.city.name), \(distanceText(for: result)), \(result.score) points")
+        .accessibilityLabel("Round \(number): \(result.city.name), \(distance), \(result.score) points")
     }
 
     /// "412 km", or "no pin" when a timed round ended without a guess.
-    private func distanceText(for result: RoundResult) -> String {
-        guard let km = result.distanceKm else { return "no pin" }
-        return UnitFormatting.distanceText(km: km, usesMiles: usesMiles)
+    /// The index check protects against a list shorter than `results`.
+    private func distanceLine(at index: Int) -> String {
+        guard distanceTexts.indices.contains(index), let text = distanceTexts[index] else { return "no pin" }
+        return text
     }
 
     private var buttons: some View {
@@ -157,5 +159,5 @@ struct GameSummaryView: View {
     let results = RoundResult.previewSamples
     GameSummaryView(mode: .classic, results: results,
                     totalScore: results.reduce(0) { $0 + $1.score }, stars: 2,
-                    onPlayAgain: { }, onHome: { })
+                    distanceTexts: results.map { _ in "412 km" }, onPlayAgain: { }, onHome: { })
 }

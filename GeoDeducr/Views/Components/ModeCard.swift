@@ -1,10 +1,3 @@
-//
-//  ModeCard.swift
-//  GeoDeducr
-//
-//  Created by stud on 17/11/2026.
-//
-
 import SwiftUI
 
 struct ModeCard: View {
@@ -41,7 +34,7 @@ struct ModeCard: View {
 
 #Preview {
     VStack(spacing: 18) {
-        ModeCard(title: "Daily Challenge", subtitle: "Same 5 cities for everyone · 60 s",
+        ModeCard(title: "Daily challenge", subtitle: "Same 5 cities for everyone · 60 s",
                  icon: "star.fill", fill: .modeDailyFill, lip: .modeDailyLip,
                  textColor: .modeDailyText)
         ModeCard(title: "Classic", subtitle: "5 clues · no timer",
