@@ -7,7 +7,7 @@ import SwiftUI
 /// MVVM: PassportViewModel loads the cities and pairs them with the saved stamps;
 /// this view shows the result.
 struct PassportView: View {
-    /// The two ways to show the collection: the options of the segmented Picker.
+    /// The two ways to show the collection: the options of the Stamps / List switch.
     private enum DisplayMode: String, CaseIterable, Identifiable {
         case stamps = "Stamps"
         case list = "List"
@@ -69,13 +69,10 @@ struct PassportView: View {
         VStack(spacing: 16) {
             statsRow(foundCount: found.count, cityCount: entries.count)
 
-            Picker("Show as", selection: $displayMode) {
-                ForEach(DisplayMode.allCases) { mode in
-                    Text(mode.rawValue).tag(mode)   // tag = the value this option gives to the selection
-                }
-            }
-            .pickerStyle(.segmented)
-            .padding(.horizontal, 20)
+            // The design system's segmented control (Views/Components/SegmentedSwitch.swift).
+            SegmentedSwitch(title: "Show as", options: DisplayMode.allCases,
+                            label: { $0.rawValue }, selection: $displayMode)
+                .padding(.horizontal, 20)
 
             switch displayMode {
             case .stamps:

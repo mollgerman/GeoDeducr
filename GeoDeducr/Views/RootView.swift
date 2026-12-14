@@ -41,7 +41,7 @@ struct RootView: View {
             }
         }
         .animation(.easeInOut(duration: 0.4), value: launchState)   // animates the change of screen
-        .tint(Color.accent)             // every system control (tab bar, links, toggles) in the accent green
+        .tint(Color.accent)             // every system control (links, toggles) in the accent green; ContentView gives the tab bar its own
         // Module 1 design: the app runs in light mode (the palette has no dark colours).
         // Info.plist (UIUserInterfaceStyle = Light) does the same for the whole app, also the launch screen;
         // this line keeps the Xcode previews light too.

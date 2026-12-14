@@ -12,17 +12,25 @@ struct AcknowledgementsView: View {
                     Section {
                         ForEach(credits) { credit in
                             CreditRow(credit: credit)
+                                .listRowBackground(Color.surfaceCard)   // the cream of the app's cards
                         }
                     } header: {
                         Text(kind.title)
+                            .font(.gdHeadline)
+                            .foregroundStyle(Color.textPrimary)
                     } footer: {
                         if let note = kind.note {
                             Text(note)
+                                .font(.gdFootnote)
+                                .foregroundStyle(Color.textPrimary)
                         }
                     }
                 }
             }
         }
+        // The same sky as Settings behind the list: the list's own grey background is hidden.
+        .scrollContentBackground(.hidden)
+        .background { PassportBackground() }
         .navigationTitle("Acknowledgements")
         .overlay {
             // Empty state, on top of the empty list
