@@ -720,6 +720,14 @@ extension Credit {
                sourceName: "Wikimedia Commons",
                sourceURL: "https://commons.wikimedia.org/wiki/File:LL-Q9176_(kor)-Gaillon27-%EC%95%88%EB%85%95%ED%95%98%EC%84%B8%EC%9A%94.wav"),
 
-        // The tutorial video (kind: .video) and the sound effects (kind: .audio) go here.
+        // The tutorial video: recorded by the author in the iOS Simulator (7 Dec 2026).
+        Credit(kind: .video,
+               title: "Tutorial: one round of GeoDeducr (tutorial.mp4)",
+               author: "German Moll",
+               license: .ownWork,
+               sourceName: "GitHub: mollgerman/GeoDeducr",
+               sourceURL: "https://github.com/mollgerman/GeoDeducr"),
+
+        // The sound effects (kind: .audio) go here.
     ]
 }

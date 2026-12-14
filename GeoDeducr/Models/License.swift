@@ -15,6 +15,8 @@ enum License: String {
     case ccBySA4 = "CC BY-SA 4.0"
     case openFont = "SIL Open Font License 1.1"
     case apache2 = "Apache License 2.0"
+    /// Made by the app's author (the tutorial video): covered by the project's MIT licence.
+    case ownWork = "Own work (MIT)"
 
     /// The page with the licence's text.
     var address: String {
@@ -33,6 +35,7 @@ enum License: String {
         case .ccBySA4:      return "https://creativecommons.org/licenses/by-sa/4.0/"
         case .openFont:     return "https://openfontlicense.org"
         case .apache2:      return "https://www.apache.org/licenses/LICENSE-2.0"
+        case .ownWork:      return "https://github.com/mollgerman/GeoDeducr/blob/main/LICENSE"
         }
     }
 }

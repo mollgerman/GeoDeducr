@@ -20,6 +20,8 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
-This licence covers the source code of GeoDeducr. The photos, sound recordings,
-fonts and data files bundled with the app belong to their authors and keep
-their own licences, listed in docs/CREDITS.md.
+This licence covers the source code of GeoDeducr and the author's own media
+(the tutorial video, the app icon and the globe drawing). The photos, sound
+recordings, fonts and data files bundled with the app belong to their authors
+and keep their own licences, listed in docs/CREDITS.md. The satellite map seen
+in the tutorial video is © Apple and its data providers.

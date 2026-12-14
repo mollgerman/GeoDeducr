@@ -3,9 +3,9 @@ import OSLog
 import SwiftData
 import SwiftUI
 
-/// The "Data" section of Settings: one red button that deletes the saved progress
+/// The "Data" card of Settings: one red button that deletes the saved progress
 /// (Passport stamps in SwiftData, scores in UserDefaults) after the player confirms it.
-struct ResetProgressSection: View {
+struct ResetProgressCard: View {
     /// The SwiftData context of the app's model container. The stamps are deleted through it.
     @Environment(\.modelContext) private var modelContext
 
@@ -22,9 +22,11 @@ struct ResetProgressSection: View {
     @State private var hasResetFailed = false
 
     var body: some View {
-        Section {
-            // role: .destructive draws the title in red. The button only asks; the dialog's button deletes.
-            Button("Reset progress", role: .destructive) {
+        SettingsCard(title: "Data", note: "Deletes your Passport stamps and scores. This can't be undone.") {
+            // role: .destructive marks the action that deletes data; the red colour shows it on screen.
+            // The button only asks; the dialog's button deletes (HIG, Alerts and Action sheets).
+            SettingsRowButton(title: "Reset progress", systemImage: "trash.fill",
+                              color: .feedbackDanger, role: .destructive) {
                 isConfirmingReset = true
             }
             .confirmationDialog("Reset progress?", isPresented: $isConfirmingReset, titleVisibility: .visible) {
@@ -40,10 +42,6 @@ struct ResetProgressSection: View {
             } message: {
                 Text("Nothing was deleted. Please try again.")
             }
-        } header: {
-            Text("Data")
-        } footer: {
-            Text("Deletes your Passport stamps and scores. This can't be undone.")
         }
     }
 
@@ -70,8 +68,7 @@ struct ResetProgressSection: View {
 }
 
 #Preview {
-    Form {
-        ResetProgressSection()
-    }
-    .modelContainer(for: CityStamp.self, inMemory: true)   // a throw-away database, only in memory
+    ResetProgressCard()
+        .padding()
+        .modelContainer(for: CityStamp.self, inMemory: true)   // a throw-away database, only in memory
 }

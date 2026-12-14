@@ -137,3 +137,9 @@ The "hello" recordings, downloaded from Wikimedia Commons and converted on 2026-
 | `Resources/Audio/hello_istanbul.m4a` | "merhaba" (Turkish): LL-Q256 (tur)-ToprakM-merhaba.wav | ToprakM | https://commons.wikimedia.org/wiki/File:LL-Q256_(tur)-ToprakM-merhaba.wav | CC BY 4.0 (https://creativecommons.org/licenses/by/4.0); converted to AAC, mono, metadata removed | 2026-11-30 |
 | `Resources/Audio/hello_cape-town.m4a` | "hallo" (Afrikaans): LL-Q14196 (afr)-Oesjaar-hallo.wav | Oesjaar | https://commons.wikimedia.org/wiki/File:LL-Q14196_(afr)-Oesjaar-hallo.wav | CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0); converted to AAC, mono, metadata removed | 2026-11-30 |
 | `Resources/Audio/hello_seoul.m4a` | "안녕하세요 / annyeonghaseyo" (Korean): LL-Q9176 (kor)-Gaillon27-안녕하세요.wav | Gaillon27 | https://commons.wikimedia.org/wiki/File:LL-Q9176_(kor)-Gaillon27-%EC%95%88%EB%85%95%ED%95%98%EC%84%B8%EC%9A%94.wav | CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0); converted to AAC, mono, metadata removed | 2026-11-30 |
+
+## Video
+
+| File | Title | Author | Source | License | Made |
+|---|---|---|---|---|---|
+| `Resources/Video/tutorial.mp4` | Tutorial: one round of GeoDeducr | German Moll (own screen recording in the iOS Simulator) | this repository | Own work, MIT (see LICENSE). The satellite map in it is (c) Apple and its data providers (MapKit "Legal" link visible). Converted on 2026-12-14 with ffmpeg to HEVC (`hvc1`), CRF 28, 30 fps, no audio, metadata removed: 63 MB to 4 MB (lecture W3: `ffmpeg -c:v libx265 -crf 28 -tag:v hvc1`, `exiftool -all=`) | 2026-12-07 |

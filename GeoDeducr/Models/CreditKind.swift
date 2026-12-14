@@ -22,7 +22,8 @@ enum CreditKind: CaseIterable, Identifiable {
         switch self {
         case .photos: return "All photos were resized and their metadata was removed."
         case .audio:  return "All recordings were converted to AAC (.m4a), mono."
-        case .data, .fonts, .video: return nil
+        case .video:  return "A screen recording of this app. The satellite map in it is © Apple and its data providers (see the map's Legal link)."
+        case .data, .fonts: return nil
         }
     }
 }
