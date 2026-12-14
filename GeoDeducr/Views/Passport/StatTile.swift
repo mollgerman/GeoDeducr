@@ -17,7 +17,7 @@ struct StatTile: View {
                 .font(.gdCaption)
                 .foregroundStyle(Color.textSecondary)
                 .lineLimit(1)
-                .minimumScaleFactor(0.92)   // 12 pt × 0.92 = 11 pt, the minimum text size (lecture W4)
+                .minimumScaleFactor(0.92)   // 12 pt Ã— 0.92 = 11 pt, the minimum text size (lecture W4)
         }
         .frame(maxWidth: .infinity)   // tiles in an HStack share its width equally
         .padding(.horizontal, 6)
