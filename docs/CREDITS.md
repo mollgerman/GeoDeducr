@@ -138,6 +138,16 @@ The "hello" recordings, downloaded from Wikimedia Commons and converted on 2026-
 | `Resources/Audio/hello_cape-town.m4a` | "hallo" (Afrikaans): LL-Q14196 (afr)-Oesjaar-hallo.wav | Oesjaar | https://commons.wikimedia.org/wiki/File:LL-Q14196_(afr)-Oesjaar-hallo.wav | CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0); converted to AAC, mono, metadata removed | 2026-11-30 |
 | `Resources/Audio/hello_seoul.m4a` | "안녕하세요 / annyeonghaseyo" (Korean): LL-Q9176 (kor)-Gaillon27-안녕하세요.wav | Gaillon27 | https://commons.wikimedia.org/wiki/File:LL-Q9176_(kor)-Gaillon27-%EC%95%88%EB%85%95%ED%95%98%EC%84%B8%EC%9A%94.wav | CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0); converted to AAC, mono, metadata removed | 2026-11-30 |
 
+## Sound effects (Freesound): converted `.m4a` files in `GeoDeducr/Resources/Audio`
+
+Downloaded from Freesound by the student on 2026-12-14 and converted the same day with ffmpeg to AAC `.m4a` (mono, 44.1 kHz, 96 kbit/s, metadata removed). The volume of each was set so the loudest point is about -1 dB (lecture W3 p.32: Freesound has CC0, CC BY and CC BY-NC sounds, so each licence was checked; none is NC).
+
+| File | Title | Author | Source | License | Downloaded |
+|---|---|---|---|---|---|
+| `Resources/Audio/pin_drop.m4a` | The dart hits the target.wav | tosha73 | https://freesound.org/s/654082/ | CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/); only the first of the three hits (0.5 s, short fade-out), volume -3 dB, converted to AAC, mono, metadata removed | 2026-12-14 |
+| `Resources/Audio/clue_reveal.m4a` | slideCard05 | SilverDubloons | https://freesound.org/s/817580/ | CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/); volume +7 dB, converted to AAC, mono, metadata removed | 2026-12-14 |
+| `Resources/Audio/round_result.m4a` | Level Up 01 | rhodesmas | https://freesound.org/s/320655/ | CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/); volume -3 dB, converted to AAC, mono, metadata removed | 2026-12-14 |
+
 ## Video
 
 | File | Title | Author | Source | License | Made |

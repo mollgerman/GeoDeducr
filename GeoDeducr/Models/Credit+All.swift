@@ -728,6 +728,24 @@ extension Credit {
                sourceName: "GitHub: mollgerman/GeoDeducr",
                sourceURL: "https://github.com/mollgerman/GeoDeducr"),
 
-        // The sound effects (kind: .audio) go here.
+        // The three sound effects, from Freesound (lecture W3 p.32: check each licence; no NC).
+        Credit(kind: .audio,
+               title: "Pin drop: The dart hits the target.wav (first hit only)",
+               author: "tosha73",
+               license: .ccBy4,
+               sourceName: "Freesound",
+               sourceURL: "https://freesound.org/s/654082/"),
+        Credit(kind: .audio,
+               title: "Clue reveal: slideCard05",
+               author: "SilverDubloons",
+               license: .cc0,
+               sourceName: "Freesound",
+               sourceURL: "https://freesound.org/s/817580/"),
+        Credit(kind: .audio,
+               title: "Round result: Level Up 01",
+               author: "rhodesmas",
+               license: .ccBy4,
+               sourceName: "Freesound",
+               sourceURL: "https://freesound.org/s/320655/"),
     ]
 }
