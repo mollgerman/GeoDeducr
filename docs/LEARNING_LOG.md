@@ -84,3 +84,8 @@ Single source of truth between sessions. Read this first in every new session.
 - First build on a Mac away from the lab: GitHub Actions with Xcode 27.1. Builds without warnings; tests and a scripted run on 13 mini, 17 and 18 Pro Max pass. The screenshots led to seven fixes (see HANDOFF).
 - New: Daily Challenge (GKMersenneTwisterRandomSource with the day number as seed, TimelineView on the Home card), License enum with links, app icon and splash globe from the Figma drawing, Passport grouped by continent.
 - New topics to teach and quiz: seeded random numbers, TimelineView, ViewThatFits, onGeometryChange, MKMapView layoutMargins and edgePadding, SwiftData (@Model, @Query, ModelContext), Duration formatting.
+
+### 2026-12-14 (class 10, Claude Code session)
+- Three read-only reviews (lecture slides, Apple API docs, HIG) and their fixes on `feature/review-fixes`; start animation with KeyframeAnimator; launch screen colour.
+- Tests split into 7 suites, one per tested type (W4 slide 32), with a parameterized test for the stars.
+- New topics to teach and quiz: KeyframeAnimator / KeyframeTrack / SpringKeyframe, launch screen vs splash (HIG Launching), Info.plist keys (UILaunchScreen, UIUserInterfaceStyle), privacy manifest and required-reason APIs, AVAudioSession categories (.ambient vs .playback), AccessibilityNotification.Announcement, Logger privacy, registerForTraitChanges, Swift Testing: @Test(arguments:), #require, suites as structs.
