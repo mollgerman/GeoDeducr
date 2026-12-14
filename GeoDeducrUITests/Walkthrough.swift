@@ -49,7 +49,7 @@ final class Walkthrough: XCTestCase {
         tapMap(0.5, 0.35); shot("pin")
         XCTAssertTrue(tap("Confirm guess")); sleep(4); shot("result")
         XCTAssertTrue(tap("Pause")); sleep(1); shot("pause")
-        tap("Quit to Home"); sleep(2); shot("home_after_quit")
+        tap("Quit to Home"); sleep(1); shot("quit_confirm"); tap("Quit game"); sleep(2); shot("home_after_quit")
 
         // Daily: the whole game, then the card must be closed
         app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Daily'")).firstMatch.tap()
@@ -114,7 +114,7 @@ final class ZLargestText: XCTestCase {
         tap("Confirm guess"); sleep(4); shot("result")
         app.swipeUp(); sleep(1); shot("result_scrolled")
         tap("Pause"); sleep(1); shot("pause")
-        tap("Quit to Home"); sleep(2)
+        tap("Quit to Home"); sleep(1); shot("quit_confirm"); tap("Quit game"); sleep(2)
         tap("Settings"); sleep(1)
         app.swipeUp(); sleep(1)
         tap("Replay tutorial"); sleep(2); shot("onboarding_video")
