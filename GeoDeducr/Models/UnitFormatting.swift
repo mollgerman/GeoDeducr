@@ -6,7 +6,7 @@ import Foundation
 /// A caseless enum is used as a namespace, like Scoring.
 enum UnitFormatting {
     /// One international mile is exactly 1.609344 km (1,609.344 m).
-    static let kilometresPerMile = 1.609344
+    private static let kilometresPerMile = 1.609344
 
     /// The distance as a whole number with its unit: "412 km", or "256 mi" when `usesMiles` is true.
     /// formatted() adds the thousands separator of the player's region, e.g. "1,234 km".
@@ -28,12 +28,12 @@ enum UnitFormatting {
     }
 
     /// 412 km → 256.0016… miles
-    static func miles(fromKm km: Double) -> Double {
+    private static func miles(fromKm km: Double) -> Double {
         km / kilometresPerMile
     }
 
     /// °F = °C × 9/5 + 32, so 0°C → 32°F and 100°C → 212°F
-    static func fahrenheit(fromCelsius celsius: Double) -> Double {
+    private static func fahrenheit(fromCelsius celsius: Double) -> Double {
         celsius * 9 / 5 + 32
     }
 }

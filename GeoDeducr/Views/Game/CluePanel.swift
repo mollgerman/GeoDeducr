@@ -27,6 +27,7 @@ struct CluePanel: View {
             if let result = viewModel.lastResult {
                 RoundResultView(
                     result: result,
+                    distanceText: viewModel.distanceText(for: result),
                     isLastRound: viewModel.isLastRound,
                     totalScore: viewModel.totalScore,
                     onNext: { viewModel.nextRound() },
@@ -145,7 +146,8 @@ struct CluePanel: View {
                     clueListHeight = newHeight
                 }
         }
-        .defaultScrollAnchor(.bottom)         // starts at the newest clue, and stays there when one is added
+        .defaultScrollAnchor(.bottom)                    // starts at the newest clue
+        .defaultScrollAnchor(.bottom, for: .sizeChanges) // and keeps the bottom in view when a clue is added
         .scrollBounceBehavior(.basedOnSize)   // no bounce when all the clues fit
         // 8 points of tolerance, so the hint is gone as soon as the last clue is fully visible
         .onScrollGeometryChange(for: Bool.self) { geometry in

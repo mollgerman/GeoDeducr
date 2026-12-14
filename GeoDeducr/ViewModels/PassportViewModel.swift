@@ -43,7 +43,7 @@ final class PassportViewModel {
             state = .loaded
         } catch {
             state = .failed("The cities could not be loaded.")
-            Logger.cities.error("Loading the Passport failed: \(error.localizedDescription)")
+            Logger.cities.error("Loading the Passport failed: \(error.localizedDescription, privacy: .public)")
         }
     }
 
@@ -58,9 +58,20 @@ final class PassportViewModel {
         }
     }
 
+    /// Only the cities the player has found: the List view and the "found" count.
+    /// Filtering is done here, not in the View (lecture W5: "The search filter is here, not in the View").
+    func foundEntries(in entries: [PassportEntry]) -> [PassportEntry] {
+        entries.filter { $0.isFound }
+    }
+
+    /// The entries of one continent, for its card of stamps.
+    func entries(_ entries: [PassportEntry], on continent: String) -> [PassportEntry] {
+        entries.filter { $0.city.continent == continent }
+    }
+
     /// "Hear hello" in City detail: plays the city's greeting. Does nothing for a city without a clip.
     func playHello(for city: City) {
         guard let fileName = city.helloAudio else { return }
-        soundPlayer.play(fileNamed: fileName)
+        soundPlayer.playHello(fileNamed: fileName)
     }
 }

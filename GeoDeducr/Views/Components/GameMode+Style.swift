@@ -1,10 +1,3 @@
-//
-//  GameMode+Style.swift
-//  GeoDeducr
-//
-//  Created by stud on 17/11/2026.
-//
-
 import SwiftUI
 
 /// How each mode looks. Colours are UI, so they live with the views.

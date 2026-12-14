@@ -21,7 +21,7 @@ extension GameMapView {
         /// (MapKit's flat-map unit): 6,000,000 points are about 900 km at the equator.
         private static let cityMargin = 6_000_000.0
         /// On an iPhone held upright, the flat map can't zoom out further than about 85 of the
-        /// world's 360 degrees of longitude.
+        /// world's 360 degrees of longitude. Measured in the simulator, not a documented value.
         private static let widestResult = MKMapSize.world.width * 85 / 360
 
         /// Reduce Motion (Settings → Accessibility → Motion) turns the map's own animations off.
@@ -40,8 +40,11 @@ extension GameMapView {
             onTap(mapView.convert(point, toCoordinateFrom: mapView))
         }
 
-        /// UIGestureRecognizerDelegate: a double tap zooms the map. Our single tap waits until the
-        /// map's double-tap recognizer has failed, so zooming in does not also move the pin.
+        /// UIGestureRecognizerDelegate: a double tap zooms the map. Our single tap waits until any
+        /// double-tap recognizer on the map has failed, so zooming in does not also move the pin.
+        /// MKMapView's own recognizers are not documented: that the map uses a double-tap
+        /// recognizer is observed behaviour. The delegate method itself is documented:
+        /// https://developer.apple.com/documentation/uikit/uigesturerecognizerdelegate/gesturerecognizer(_:shouldrequirefailureof:)
         func gestureRecognizer(_ gestureRecognizer: UIGestureRecognizer,
                                shouldRequireFailureOf otherGestureRecognizer: UIGestureRecognizer) -> Bool {
             guard let otherTap = otherGestureRecognizer as? UITapGestureRecognizer else { return false }
@@ -141,8 +144,9 @@ extension GameMapView {
             framedDrawerTop = drawerTop
 
             // edgePadding = space to keep free around the rectangle: the pause button and the marker's
-            // balloon at the top, and at the bottom what the card covers. The map adds its own layout
-            // margins to the padding (see placeLegalLink), so that part is taken off here.
+            // balloon at the top, and at the bottom what the card covers. In the simulator the map also
+            // kept its layout margins free (see placeLegalLink), so that part is taken off here.
+            // Observed behaviour: Apple's documentation of setVisibleMapRect does not mention the margins.
             let coveredHeight = max(mapView.bounds.height - drawerTop - mapView.layoutMargins.bottom, 0)
             mapView.setVisibleMapRect(
                 resultRect,
@@ -153,12 +157,15 @@ extension GameMapView {
 
         /// HIG, Maps: "Help people see the Apple logo and legal link". Both stay 10 points above the
         /// lowest position of the drawer. The drawer starts there, so the first measured position is used.
+        /// That MKMapView places its logo and legal link inside its layoutMargins was observed in the
+        /// simulator; Apple documents layoutMargins for every UIView, but not this use by MapKit.
         private func placeLegalLink(on mapView: MKMapView, drawerTop: CGFloat) {
             guard !hasPlacedLegalLink, drawerTop > 0, mapView.bounds.height > 0 else { return }
             hasPlacedLegalLink = true
             mapView.layoutMargins = UIEdgeInsets(top: 0, left: 7,
                                                  bottom: mapView.bounds.height - drawerTop + 10, right: 7)
-            // The map centres its region between the margins: show the start region again, now above the drawer.
+            // Observed in the simulator (not documented): the map centres its region between the margins.
+            // So the start region is set again, and appears above the drawer.
             mapView.setRegion(GameMapView.worldRegion, animated: false)
         }
 

@@ -4,6 +4,8 @@ import SwiftUI
 /// city photo, distance and the points breakdown (Module 1 design, screen 5).
 struct RoundResultView: View {
     let result: RoundResult
+    /// "412 km", prepared by GameViewModel; nil when the time ran out without a pin.
+    let distanceText: String?
     let isLastRound: Bool
     let totalScore: Int
     let onNext: () -> Void
@@ -13,8 +15,6 @@ struct RoundResultView: View {
     /// so the digits roll up to it.
     @State private var shownScore = 0
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
-    /// The distance unit chosen in Settings (false = kilometres).
-    @AppStorage(StorageKey.usesMiles) private var usesMiles = false
 
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
@@ -47,7 +47,7 @@ struct RoundResultView: View {
                 Text(result.city.country)
                     .font(.gdSubheadline)
                     .foregroundStyle(Color.textSecondary)
-                Text(distanceText)
+                Text(distanceLine)
                     .font(.gdCallout)
             }
         }
@@ -75,9 +75,9 @@ struct RoundResultView: View {
     }
 
     /// "412 km away", or what happened when a timed round ended without a pin.
-    private var distanceText: String {
-        guard let km = result.distanceKm else { return "Time ran out: no pin" }
-        return "\(UnitFormatting.distanceText(km: km, usesMiles: usesMiles)) away"
+    private var distanceLine: String {
+        guard let distanceText else { return "Time ran out: no pin" }
+        return "\(distanceText) away"
     }
 
     /// The photo from Assets on top of a placeholder; the placeholder shows until the photo is added.
@@ -108,7 +108,7 @@ struct RoundResultView: View {
 }
 
 #Preview {
-    RoundResultView(result: RoundResult.previewSamples[0], isLastRound: false, totalScore: 2_838,
+    RoundResultView(result: RoundResult.previewSamples[0], distanceText: "412 km", isLastRound: false, totalScore: 2_838,
                     onNext: { }, onFinish: { })
         .padding()
 }

@@ -30,7 +30,7 @@ Read this file first, then `docs/HANDOFF.md` (current state + next tasks), `docs
 - Saving: settings → `@AppStorage`; app data (passport) → **SwiftData**.
 - `NavigationStack` (never `NavigationView`), `TabView` with the `Tab(…, systemImage:)` API.
 - Icons = SF Symbols (never in the app icon). Tappable things are `Button`s. HIG 44×44 pt tap targets. Accessibility labels on custom controls.
-- Design system only: fonts `Font.gd…` (Utils/Theme.swift), Color Sets from Assets (`Color.outline`, `.surfaceCard`, `.accent` …), `.chunkyBackground(fill:lip:cornerRadius:lineWidth:lipHeight:)` for the toy look (shadow on the shape, never on text).
+- Design system only: fonts `Font.gd…` (Utils/Font+Theme.swift), Color Sets from Assets (`Color.outline`, `.surfaceCard`, `.accent` …), `.chunkyBackground(fill:lip:cornerRadius:lineWidth:lipHeight:)` for the toy look (shadow on the shape, never on text).
 - Media: see `docs/PROFESSOR_RULES.md` §4; every file in `docs/CREDITS.md` (TASL + date).
 
 ## Environment facts (important)

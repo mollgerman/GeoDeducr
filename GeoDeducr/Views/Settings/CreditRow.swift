@@ -28,6 +28,10 @@ struct CreditRow: View {
         if let url = URL(string: address) {
             Link(title, destination: url)
                 .font(.gdSubheadline)
+                // HIG, Accessibility: a control should be 44 × 44 pt, so each link gets that height
+                // (the two links used to be only 4 pt apart).
+                .frame(minHeight: 44, alignment: .leading)
+                .contentShape(.rect)
         } else {
             Text(title)
                 .font(.gdSubheadline)

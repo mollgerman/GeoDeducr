@@ -1,10 +1,13 @@
 import SwiftUI
 
-/// The countdown of a timed round in the clue panel header, e.g. "0:24".
+/// The countdown of a timed round in the pill at the top of the map, e.g. "0:24".
 /// Red in the last seconds (design: Danger colour for the low timer).
 struct CountdownLabel: View {
     let secondsLeft: Int
     let isLow: Bool
+
+    /// Reduce Motion also stops the pulse: HIG, Accessibility, "reducing automatic and repetitive animations".
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     var body: some View {
         Label {
@@ -15,7 +18,7 @@ struct CountdownLabel: View {
             // so the colour is never the only signal (HIG: don't rely on colour alone).
             Image(systemName: "stopwatch.fill")
                 .foregroundStyle(isLow ? Color.feedbackDanger : Color.accent)
-                .symbolEffect(.pulse, isActive: isLow)   // the clock pulses in the last seconds
+                .symbolEffect(.pulse, isActive: isLow && !reduceMotion)   // the clock pulses in the last seconds
         }
         .monospacedDigit()   // digits of equal width, so the label doesn't jump every second
         .accessibilityLabel("\(secondsLeft) seconds left")

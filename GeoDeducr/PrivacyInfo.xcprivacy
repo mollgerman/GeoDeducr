@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!--
+  The app's privacy manifest (lecture W3: "App Privacy labels + privacy manifest").
+  https://developer.apple.com/documentation/bundleresources/privacy-manifest-files
+  - No tracking and no tracking domains.
+  - No data is collected: scores and stamps stay on the iPhone. The weather request sends only
+    a city's coordinates to Open-Meteo, never anything about the player.
+  - UserDefaults (@AppStorage) is a "required reason" API. CA92.1 = read and write information
+    that is only accessible to the app itself.
+-->
+<plist version="1.0">
+<dict>
+	<key>NSPrivacyTracking</key>
+	<false/>
+	<key>NSPrivacyTrackingDomains</key>
+	<array/>
+	<key>NSPrivacyCollectedDataTypes</key>
+	<array/>
+	<key>NSPrivacyAccessedAPITypes</key>
+	<array>
+		<dict>
+			<key>NSPrivacyAccessedAPIType</key>
+			<string>NSPrivacyAccessedAPICategoryUserDefaults</string>
+			<key>NSPrivacyAccessedAPITypeReasons</key>
+			<array>
+				<string>CA92.1</string>
+			</array>
+		</dict>
+	</array>
+</dict>
+</plist>

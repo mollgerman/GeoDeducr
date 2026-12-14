@@ -56,8 +56,9 @@ struct StampGrid: View {
             Text(entry.isFound ? entry.city.name : "???")
                 .font(.gdCaption)
                 .foregroundStyle(Color.textPrimary)
-                .lineLimit(1)
-                .minimumScaleFactor(0.7)   // "Rio de Janeiro" shrinks a little instead of being cut off
+                .multilineTextAlignment(.center)
+                .lineLimit(2)                // "Rio de Janeiro" goes on two lines instead of being cut off
+                .minimumScaleFactor(0.92)    // 12 pt × 0.92 = 11 pt, the minimum text size (lecture W4)
         }
         .frame(maxWidth: .infinity)   // the whole cell is the tap target, wider than 44 pt
         .accessibilityElement(children: .ignore)

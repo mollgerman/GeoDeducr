@@ -55,7 +55,7 @@ struct PassportView: View {
             errorView(message)
         case .loaded:
             let entries = viewModel.entries(stamps: stamps)   // every city, with its stamp if there is one
-            let found = entries.filter { $0.isFound }
+            let found = viewModel.foundEntries(in: entries)
             if found.isEmpty {
                 emptyView
             } else {
@@ -84,7 +84,7 @@ struct PassportView: View {
                     VStack(spacing: 20) {
                         ForEach(viewModel.continents, id: \.self) { continent in
                             StampGrid(title: continent,
-                                      entries: entries.filter { $0.city.continent == continent })
+                                      entries: viewModel.entries(entries, on: continent))
                         }
                     }
                     .padding(.horizontal, 20)

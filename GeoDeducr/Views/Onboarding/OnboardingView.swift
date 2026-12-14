@@ -3,6 +3,8 @@ import SwiftUI
 /// The tutorial of the first launch (Module 1 design, screen 2): the video, then three rule cards.
 /// The player swipes or taps "Next". "Skip" and "Let's play!" both end it by calling `onFinish`.
 struct OnboardingView: View {
+    /// Settings → Accessibility → Motion → Reduce Motion.
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     /// What to do when the tutorial ends. The parent view decides (RootView saves "hasSeenOnboarding").
     let onFinish: () -> Void
 
@@ -25,7 +27,9 @@ struct OnboardingView: View {
                 if isLastPage {
                     onFinish()
                 } else {
-                    withAnimation { page += 1 }   // slides to the next page
+                    // Slides to the next page; with Reduce Motion it changes without the slide
+                    // (HIG, Accessibility: "Replacing transitions in x-, y-, and z-axes with fades").
+                    withAnimation(reduceMotion ? nil : .default) { page += 1 }
                 }
             }
             .padding(.horizontal, 60)
