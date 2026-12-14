@@ -8,15 +8,26 @@ struct SettingsRowLabel: View {
     var color: Color = .textPrimary
     var showsChevron = false
 
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+
     var body: some View {
         HStack(spacing: 12) {
-            Image(systemName: systemImage)
-                .font(.gdTitle3)
-                .foregroundStyle(color)
-                .accessibilityHidden(true)   // decoration: the title says what the row does
+            // At the accessibility text sizes the icon is left out, so the title gets the room
+            // (it is decoration only; the title says what the row does).
+            if !dynamicTypeSize.isAccessibilitySize {
+                Image(systemName: systemImage)
+                    .font(.gdTitle3)
+                    .foregroundStyle(color)
+                    .accessibilityHidden(true)
+            }
             Text(title)
                 .font(.gdBody)
                 .foregroundStyle(color)
+                // A title of several words wraps between the words. A single long word
+                // ("Acknowledgements") would be split in the middle at the largest sizes,
+                // so it stays on one line and shrinks instead.
+                .lineLimit(title.contains(" ") ? nil : 1)
+                .minimumScaleFactor(title.contains(" ") ? 1 : 0.5)
             Spacer(minLength: 8)
             if showsChevron {
                 Image(systemName: "chevron.forward")   // "forward" flips for right-to-left languages
