@@ -1,6 +1,15 @@
-# GeoDeducr – handoff (updated 2026-12-07)
+# GeoDeducr – handoff (updated 2026-12-14)
 
 **Read this section first. Everything from "0. Update, 30 Nov" on is history** and describes older states of the code.
+
+## Update, 14 Dec 2026 (class 10)
+- Branch `feature/review-fixes` (on top of `feature/start-animation`), not merged into `main` yet:
+  - **Start animation:** the splash's globe grows in and the logo jumps into place (`KeyframeAnimator`, W3 slide 11; `Views/Splash/SplashIntro.swift`). 1 s as in the design, a tap skips it, Reduce Motion shows it without movement. The system launch screen is the `skyTop` colour (`Info.plist` → `UILaunchScreen` → `UIColorName`) and the app is light-only in `Info.plist` (`UIUserInterfaceStyle`), as HIG Launching asks.
+  - **Three reviews** (slides, Apple API docs, HIG) and their fixes: MVVM (new `HomeViewModel`, `GameViewModel.distanceText(for:)`, Passport filtering in the ViewModel), real Commons titles in the in-app credits, text never below 11 pt, privacy manifest (`PrivacyInfo.xcprivacy`, UserDefaults CA92.1), `Font+Theme.swift`, hello clips play in silent mode (`.playback`), VoiceOver announcements, Reduce Motion, 28/44 pt links, comments on undocumented MapKit behaviour now say "observed", weather task cancelled on close, `privacy: .public` in logs.
+- **Tests:** 7 suites, one per tested type (W4 slide 32), ready in `build-check/GeoDeducrTests/`. To move them to `main`, the student creates the target in Xcode (File → New → Target → Unit Testing Bundle, Swift Testing, `GeoDeducrTests`) and pushes; then the files replace Xcode's template.
+- **Sound effects:** Epidemic Sound is not on W3 p.32's list and its plans are for videos/podcasts; use Freesound (CC0 / CC BY, no NC) or own recordings (GarageBand).
+- **Review points not changed, to decide or defend:** Quit/Restart without confirmation (student's decision; HIG Modality advises a confirmation before data loss); light-only (design; HIG Dark Mode says people expect both); Swift 5 language mode (W4 p.5 shows Swift 6); possible text overflow at the largest accessibility sizes in the result card (not checked yet); the green tab bar over the green lawn (HIG Tab bars); Las Vegas photo shows a casino logo, Hanoi photo two visitors (W3 p.48, p.31); Bold Text not followed by the custom fonts; no VoiceOver way to drop a pin.
+- CI flake: on GitHub's simulators the pause card over the round result can time out (material blur over a live map, no GPU). Passed on rerun before; check on a real iPhone.
 
 ## Current state (7 Dec 2026)
 - `main` holds everything (`feature/hundred-cities` and `feature/clue-scroll-hint` were merged on 7 Dec).
@@ -23,7 +32,7 @@
 Stamp within 100 km; City detail is pushed, not a sheet; the Daily Challenge has no "Restart" or "Play again" (the answers would be known), but quitting it halfway still allows another try; no music toggle.
 
 ## Left for Module 2
-1. **The student:** push `tutorial.mp4` (recorded on 7 Dec, so far only on the Mac; then check format, size, metadata and add it to CREDITS.md and `Credit+All.swift`); three sound effects (`pin_drop`, `clue_reveal`, `round_result` as `.m4a`; check whether Epidemic Sound's licence allows use inside an app); listen to the 15 hello clips; Team + real bundle identifier + a run on an iPhone with iOS 27.
+1. **The student:** push `tutorial.mp4` (recorded on 7 Dec, so far only on the Mac; then check format, size, metadata and add it to CREDITS.md and `Credit+All.swift`); three sound effects (`pin_drop`, `clue_reveal`, `round_result` as `.m4a`; Freesound CC0/CC BY or own recordings; Epidemic Sound is not on W3's list); listen to the 15 hello clips; Team + real bundle identifier + a run on an iPhone with iOS 27.
 2. **Module 2 PDF** (project structure), including the changes since the Module 1 design: no Share, no world map on the summary, no music, clue cards without audio or pictures, satellite map with a 5 km zoom limit, restart game instead of round.
 3. **Teaching and mock defence** for everything in LEARNING_LOG's "not yet taught" list.
 
