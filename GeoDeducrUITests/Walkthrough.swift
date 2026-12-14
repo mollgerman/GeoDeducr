@@ -68,5 +68,56 @@ final class Walkthrough: XCTestCase {
         XCTAssertTrue(app.descendants(matching: .any).matching(today).firstMatch.exists)
         XCTAssertFalse(app.buttons.matching(today).firstMatch.exists)
         tap("Passport"); sleep(1); shot("passport_after")
+        tap("List"); sleep(1); shot("passport_list")
+        tap("Settings"); sleep(1); shot("settings_top")
+        app.swipeUp(); sleep(1); shot("settings_bottom")
+    }
+}
+
+/// Runs after Walkthrough (classes run in name order): the main screens at the largest text size.
+final class ZLargestText: XCTestCase {
+    let app = XCUIApplication()
+    var n = 0
+
+    @MainActor func shot(_ name: String) {
+        n += 1
+        let a = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
+        a.name = String(format: "ax%02d_%@", n, name)
+        a.lifetime = .keepAlways
+        add(a)
+    }
+    @MainActor @discardableResult func tap(_ label: String, _ wait: Double = 5) -> Bool {
+        let b = app.buttons[label].firstMatch
+        guard b.waitForExistence(timeout: wait), b.isHittable else { print("NOT TAPPABLE:", label); return false }
+        b.tap(); return true
+    }
+
+    @MainActor func testScreens() {
+        continueAfterFailure = true
+        app.launchArguments += ["-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXXXL"]
+        app.launch()
+        sleep(4); shot("home")
+        app.swipeUp(); sleep(1); shot("home_scrolled")
+        tap("Passport"); sleep(1); shot("passport")
+        tap("List"); sleep(1); shot("passport_list")
+        tap("Settings"); sleep(1); shot("settings")
+        app.swipeUp(); sleep(1); shot("settings_2")
+        app.swipeUp(); sleep(1); shot("settings_3")
+        tap("Home"); sleep(1)
+        app.swipeDown(); sleep(1)
+        app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Classic'")).firstMatch.tap()
+        sleep(8); shot("classic_start")
+        tap("Show all clues"); sleep(1); shot("drawer_open")
+        tap("Minimize the clues"); sleep(1)
+        app.windows.firstMatch.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.3)).tap(); sleep(1)
+        shot("pin")
+        tap("Confirm guess"); sleep(4); shot("result")
+        app.swipeUp(); sleep(1); shot("result_scrolled")
+        tap("Pause"); sleep(1); shot("pause")
+        tap("Quit to Home"); sleep(2)
+        tap("Settings"); sleep(1)
+        app.swipeUp(); sleep(1)
+        tap("Replay tutorial"); sleep(2); shot("onboarding_video")
+        for i in 1...3 { tap("Next"); sleep(1); shot("onboarding_rule\(i)") }
     }
 }
