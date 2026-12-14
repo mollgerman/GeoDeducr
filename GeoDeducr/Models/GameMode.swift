@@ -1,10 +1,3 @@
-//
-//  GameMode.swift
-//  GeoDeducr
-//
-//  Created by stud on 17/11/2026.
-//
-
 /// The five ways to play (Module 1 design, "Game modes" table).
 enum GameMode: String, CaseIterable, Identifiable {
     case daily, classic, speedRun, fewHints, blitz   // this order = order on the Home screen
@@ -14,7 +7,7 @@ enum GameMode: String, CaseIterable, Identifiable {
 
     var title: String {
         switch self {
-        case .daily:    return "Daily Challenge"
+        case .daily:    return "Daily challenge"   // sentence case like the other modes (design, HIG Writing)
         case .classic:  return "Classic"
         case .speedRun: return "Speed run"
         case .fewHints: return "Few hints"

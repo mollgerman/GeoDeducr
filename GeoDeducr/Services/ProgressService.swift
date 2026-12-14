@@ -32,7 +32,7 @@ struct ProgressService {
             try saveStamps(results)
         } catch {
             // The totals are already saved; only the stamps of this game are lost.
-            Logger.game.error("Saving the stamps failed: \(error.localizedDescription)")
+            Logger.game.error("Saving the stamps failed: \(error.localizedDescription, privacy: .public)")
         }
     }
 

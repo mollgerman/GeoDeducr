@@ -49,6 +49,10 @@ struct ClueCard: View {
             Link(CurrentWeather.creditText, destination: url)
                 .font(.gdCaption)
                 .tint(Color.modeHintsFill)
+                // HIG, Accessibility: controls need at least 28 × 28 pt (44 × 44 by default).
+                // The drawer has little room, so the small text gets the minimum height.
+                .frame(minHeight: 28)
+                .contentShape(.rect)
         }
     }
 }

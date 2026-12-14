@@ -15,30 +15,42 @@ final class SoundPlayer {
         UserDefaults.standard.object(forKey: StorageKey.isSoundOn) as? Bool ?? true
     }
 
-    init() {
-        // .ambient = "the app also works with the sound turned off" (Apple): our sounds mix with
-        // the player's music instead of stopping it, and the iPhone's Silent switch silences them.
-        do {
-            try AVAudioSession.sharedInstance().setCategory(.ambient)
-        } catch {
-            Logger.audio.error("Setting the audio session category failed: \(error.localizedDescription)")
-        }
-    }
-
     /// Plays one of the game's sound effects, e.g. `play(.pinDrop)`.
+    /// The "Sound effects" switch in Settings can turn them off.
+    /// .ambient = "the app also works with the sound turned off" (Apple): the effects mix with
+    /// the player's music instead of stopping it, and the iPhone's Silent switch silences them.
     func play(_ effect: SoundEffect) {
+        guard isSoundOn else { return }
+        setCategory(.ambient, options: [])
         play(fileNamed: effect.rawValue)
     }
 
-    /// Plays a bundled .m4a file by its name, e.g. a city's greeting: `play(fileNamed: "hello_paris")`.
-    func play(fileNamed name: String) {
-        guard isSoundOn else { return }
+    /// "Hear hello": plays a city's greeting, e.g. `playHello(fileNamed: "hello_paris")`.
+    /// The player asked for it with a button, so it plays even with the Silent switch on and with
+    /// the sound effects turned off. HIG, Playing audio: "When a device is in silent mode, it plays
+    /// only the audio that people explicitly initiate". .playback is the category whose audio
+    /// "continues with the Silent switch set to silent"; .mixWithOthers keeps the player's music going.
+    func playHello(fileNamed name: String) {
+        setCategory(.playback, options: .mixWithOthers)
+        play(fileNamed: name)
+    }
+
+    private func setCategory(_ category: AVAudioSession.Category, options: AVAudioSession.CategoryOptions) {
+        do {
+            try AVAudioSession.sharedInstance().setCategory(category, options: options)
+        } catch {
+            Logger.audio.error("Setting the audio session category failed: \(error.localizedDescription, privacy: .public)")
+        }
+    }
+
+    /// Plays a bundled .m4a file by its name.
+    private func play(fileNamed name: String) {
 
         // cities.json may say "hello_paris" or "hello_paris.m4a": both work
         let baseName = name.hasSuffix(".m4a") ? String(name.dropLast(4)) : name
 
         guard let url = Bundle.main.url(forResource: baseName, withExtension: "m4a") else {
-            Logger.audio.error("\(baseName).m4a is missing from the app bundle")
+            Logger.audio.error("\(baseName, privacy: .public).m4a is missing from the app bundle")
             return
         }
 
@@ -46,10 +58,10 @@ final class SoundPlayer {
             let newPlayer = try AVAudioPlayer(contentsOf: url)
             player = newPlayer   // replaces (and so stops) the sound that was playing before
             if !newPlayer.play() {
-                Logger.audio.error("\(baseName).m4a could not start playing")
+                Logger.audio.error("\(baseName, privacy: .public).m4a could not start playing")
             }
         } catch {
-            Logger.audio.error("Opening \(baseName).m4a failed: \(error.localizedDescription)")
+            Logger.audio.error("Opening \(baseName, privacy: .public).m4a failed: \(error.localizedDescription, privacy: .public)")
         }
     }
 }

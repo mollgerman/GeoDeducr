@@ -1,6 +1,15 @@
-# GeoDeducr – handoff (updated 2026-12-07)
+# GeoDeducr – handoff (updated 2026-12-14)
 
 **Read this section first. Everything from "0. Update, 30 Nov" on is history** and describes older states of the code.
+
+## Update, 14 Dec 2026 (class 10)
+- Branch `feature/review-fixes` (on top of `feature/start-animation`), not merged into `main` yet:
+  - **Start animation:** the splash's globe grows in and the logo jumps into place (`KeyframeAnimator`, W3 slide 11; `Views/Splash/SplashIntro.swift`). 1 s as in the design, a tap skips it, Reduce Motion shows it without movement. The system launch screen is the `skyTop` colour (`Info.plist` → `UILaunchScreen` → `UIColorName`) and the app is light-only in `Info.plist` (`UIUserInterfaceStyle`), as HIG Launching asks.
+  - **Three reviews** (slides, Apple API docs, HIG) and their fixes: MVVM (new `HomeViewModel`, `GameViewModel.distanceText(for:)`, Passport filtering in the ViewModel), real Commons titles in the in-app credits, text never below 11 pt, privacy manifest (`PrivacyInfo.xcprivacy`, UserDefaults CA92.1), `Font+Theme.swift`, hello clips play in silent mode (`.playback`), VoiceOver announcements, Reduce Motion, 28/44 pt links, comments on undocumented MapKit behaviour now say "observed", weather task cancelled on close, `privacy: .public` in logs.
+- **Tests:** 7 suites, one per tested type (W4 slide 32), ready in `build-check/GeoDeducrTests/`. To move them to `main`, the student creates the target in Xcode (File → New → Target → Unit Testing Bundle, Swift Testing, `GeoDeducrTests`) and pushes; then the files replace Xcode's template.
+- **Sound effects:** Epidemic Sound is not on W3 p.32's list and its plans are for videos/podcasts; use Freesound (CC0 / CC BY, no NC) or own recordings (GarageBand).
+- **Review points not changed, to decide or defend:** Quit/Restart without confirmation (student's decision; HIG Modality advises a confirmation before data loss); light-only (design; HIG Dark Mode says people expect both); Swift 5 language mode (W4 p.5 shows Swift 6); possible text overflow at the largest accessibility sizes in the result card (not checked yet); the green tab bar over the green lawn (HIG Tab bars); Las Vegas photo shows a casino logo, Hanoi photo two visitors (W3 p.48, p.31); Bold Text not followed by the custom fonts; no VoiceOver way to drop a pin.
+- CI flake: on GitHub's simulators the pause card over the round result can time out (material blur over a live map, no GPU). Passed on rerun before; check on a real iPhone.
 
 ## Current state (7 Dec 2026)
 - `main` holds everything (`feature/hundred-cities` and `feature/clue-scroll-hint` were merged on 7 Dec).
@@ -23,7 +32,7 @@
 Stamp within 100 km; City detail is pushed, not a sheet; the Daily Challenge has no "Restart" or "Play again" (the answers would be known), but quitting it halfway still allows another try; no music toggle.
 
 ## Left for Module 2
-1. **The student:** push `tutorial.mp4` (recorded on 7 Dec, so far only on the Mac; then check format, size, metadata and add it to CREDITS.md and `Credit+All.swift`); three sound effects (`pin_drop`, `clue_reveal`, `round_result` as `.m4a`; check whether Epidemic Sound's licence allows use inside an app); listen to the 15 hello clips; Team + real bundle identifier + a run on an iPhone with iOS 27.
+1. **The student:** push `tutorial.mp4` (recorded on 7 Dec, so far only on the Mac; then check format, size, metadata and add it to CREDITS.md and `Credit+All.swift`); three sound effects (`pin_drop`, `clue_reveal`, `round_result` as `.m4a`; Freesound CC0/CC BY or own recordings; Epidemic Sound is not on W3's list); listen to the 15 hello clips; Team + real bundle identifier + a run on an iPhone with iOS 27.
 2. **Module 2 PDF** (project structure), including the changes since the Module 1 design: no Share, no world map on the summary, no music, clue cards without audio or pictures, satellite map with a 5 km zoom limit, restart game instead of round.
 3. **Teaching and mock defence** for everything in LEARNING_LOG's "not yet taught" list.
 
@@ -104,7 +113,7 @@ GeoDeducr/
 │                                 Actions: startGame(), unlockNextClue(), placePin(at:), confirmGuess(), nextRound().
 │                                 Countries load failure is only logged (borders are decoration).
 ├── Utils/
-│   ├── Theme.swift               Font.gdLogo (LuckiestGuy 52), gdLargeTitle (Nunito-Black 34), gdTitle1 28 / gdTitle2 22 /
+│   ├── Font+Theme.swift          Font.gdLogo (LuckiestGuy 52), gdLargeTitle (Nunito-Black 34), gdTitle1 28 / gdTitle2 22 /
 │   │                             gdTitle3 20 / gdHeadline 17 (ExtraBold), gdBody 17 / gdCallout 16 (SemiBold),
 │   │                             gdSubheadline 15 / gdFootnote 13 (Bold), gdCaption 12 (ExtraBold); all relativeTo: Dynamic Type
 │   └── Logger+App.swift          Logger.cities / .game / .map (subsystem = bundle id)
@@ -150,7 +159,7 @@ Not yet existing: SoundPlayer, Onboarding, Splash, GameSummary, Pause, timer, We
 - v1 (22 Nov): SwiftUI `Map` + `MapReader` tap-to-pin + `MapCameraBounds` + `.mapStyle(.imagery)`. Worked.
 - v2 (23 Nov): + Natural Earth borders as ~290 `MapPolygon`s + country names as SwiftUI `Annotation`s (zoom-dependent by label rank). **App froze** (button stays pressed, satellite never loads). Also: `.annotationTitles(.hidden)` is a **MapContent** modifier, not a View modifier (compile error fixed); `.automatic` camera frames all content (whole world with borders), so a custom framing rect was needed.
 - Research: many separate MapKit overlays are a known performance problem; Apple's answer is **one `MKMultiPolygon` + `MKMultiPolygonRenderer`**, which **SwiftUI's Map cannot take** (Apple Frameworks Engineer, forum thread 756877) → only UIKit's `MKMapView`.
-- Rejected: Apple standard/hybrid styles (always show city names; no option to hide only city labels); InteractiveMap / FSInteractiveMap SVG libraries (tap gives region id, **no lat/lon**, so km scoring impossible); **Mapbox** (proprietary Terms of Service since Dec 2020 → breaks lecturer's MIT/BSD/Apache rule; needs access token in a public repo; mandatory wordmark + telemetry opt-out); own `Canvas` map (no satellite imagery); **MapLibre + EOX Sentinel-2 cloudless** (possible: BSD engine, EOX CC BY-NC-SA acceptable, but third-party SDK + 2 online services (imagery + label glyphs) and not Apple docs). Student prefers Apple-official.
+- Rejected: Apple standard/hybrid styles (always show city names; no option to hide only city labels); InteractiveMap / FSInteractiveMap SVG libraries (tap gives region id, **no lat/lon**, so km scoring impossible); **Mapbox** (proprietary Terms of Service since Dec 2020 → breaks lecturer's MIT/BSD/Apache rule; needs access token in a public repo; mandatory wordmark + telemetry opt-out); own `Canvas` map (no satellite imagery); **MapLibre + EOX Sentinel-2 cloudless** (BSD engine is fine, but the EOX imagery is CC BY-NC-SA: NC was rejected, because lecture W3 p.43 says an app with ads or paid features is commercial, so avoid NC; also a third-party SDK + 2 online services (imagery + label glyphs) and not Apple docs). Student prefers Apple-official.
 - **v3 (30 Nov, current, uncompiled):** `GameMapView: UIViewRepresentable` around `MKMapView`:
   - `preferredConfiguration = MKImageryMapConfiguration()` (satellite, no labels), `cameraZoomRange` min 5,000 m, compass hidden, region = world (center 30,10; span 100×140).
   - Coordinator (`MKMapViewDelegate`): `UITapGestureRecognizer` → `mapView.convert(_:toCoordinateFrom:)` → `onTap` → `viewModel.placePin(at:)`; borders added once as **one `MKMultiPolygon`** (white 0.8 alpha, 1 pt, clear fill) at `.aboveLabels`; one `CountryLabelAnnotation` per country, view `CountryLabelView` (UILabel Nunito-ExtraBold 12 white + shadow, `collisionMode = .rectangle`, `isEnabled = false`, `displayPriority = 1000 − rank×100`); pin = `GameMarkerAnnotation(.guess)` red `mappin`, moved by setting `coordinate`; result = green `star.fill` marker + dashed `MKPolyline` (outline colour, 3 pt, [8,6]) + `setVisibleMapRect(line rect inset −50,000, edgePadding top 120 / sides 60 / **bottom 380** for the panel)`; new round → back to world region. Markers `displayPriority = .required`.

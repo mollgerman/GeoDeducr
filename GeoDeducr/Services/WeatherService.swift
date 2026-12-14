@@ -55,7 +55,7 @@ struct WeatherService {
             // Log every failure (no internet, bad status, unexpected JSON), then pass it on to the caller.
             // A cancelled download (the round changed before the answer came) is normal, so it is not logged.
             if !Task.isCancelled {
-                Logger.weather.error("Loading the weather failed: \(String(describing: error))")
+                Logger.weather.error("Loading the weather failed: \(String(describing: error), privacy: .public)")
             }
             throw error
         }

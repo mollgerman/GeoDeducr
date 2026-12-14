@@ -1,10 +1,3 @@
-//
-//  SkyBackground.swift
-//  GeoDeducr
-//
-//  Created by stud on 17/11/2026.
-//
-
 import SwiftUI
 
 /// Sky gradient with a sun and a green lawn (Home, Splash, Game summary).

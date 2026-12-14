@@ -6,7 +6,8 @@ import SwiftData
 
 /// Runs one game: 5 rounds, the clues of each round, the pin, the countdown and the scores.
 /// MVVM (lectures W4/W5): GameView shows this state and calls these methods;
-/// it never calls Scoring or a service itself. (Views do show model values, e.g. a RoundResult's city.)
+/// it never calls Scoring, UnitFormatting or a service itself. (Views do show model values,
+/// e.g. a RoundResult's city.)
 @MainActor
 @Observable
 final class GameViewModel {
@@ -105,6 +106,16 @@ final class GameViewModel {
         return min(max(waited / secondsPerClue, 0), 1)         // kept between 0 and 1
     }
 
+    /// The distance of a round in the unit chosen in Settings, e.g. "412 km" or "256 mi";
+    /// nil when the round ended without a pin. The ViewModel turns raw data into text for the
+    /// View (lecture W4, MVVM), so the Views never call UnitFormatting themselves.
+    func distanceText(for result: RoundResult) -> String? {
+        guard let km = result.distanceKm else { return nil }
+        // bool(forKey:) is false (kilometres) until the player changes the setting.
+        let usesMiles = UserDefaults.standard.bool(forKey: StorageKey.usesMiles)
+        return UnitFormatting.distanceText(km: km, usesMiles: usesMiles)
+    }
+
     // MARK: - Actions (called by the View)
 
     /// Loads the cities, chooses 5 of them and starts round 1.
@@ -127,7 +138,7 @@ final class GameViewModel {
             startRound()
         } catch {
             errorMessage = "The cities could not be loaded."
-            Logger.game.error("Starting a game failed: \(error.localizedDescription)")
+            Logger.game.error("Starting a game failed: \(error.localizedDescription, privacy: .public)")
         }
     }
 
@@ -175,6 +186,14 @@ final class GameViewModel {
     func saveProgress(in modelContext: ModelContext) {
         guard isGameOver else { return }
         ProgressService(modelContext: modelContext).saveGame(results, dailyDay: dailyDay)
+    }
+
+    /// The game screen is closing: a weather download still running is not needed any more.
+    /// "A task runs regardless of whether you keep a reference to it"
+    /// (https://developer.apple.com/documentation/swift/task), so it is cancelled here.
+    func stop() {
+        weatherTask?.cancel()
+        weatherTask = nil
     }
 
     /// Opens the pause card. The countdown stops because tick(now:) ignores a paused game.
@@ -250,7 +269,7 @@ final class GameViewModel {
         do {
             countries = try countryService.loadCountries()
         } catch {
-            Logger.map.error("Loading country borders failed: \(error.localizedDescription)")
+            Logger.map.error("Loading country borders failed: \(error.localizedDescription, privacy: .public)")
         }
     }
 

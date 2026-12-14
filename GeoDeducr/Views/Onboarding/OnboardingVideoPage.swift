@@ -85,7 +85,7 @@ struct OnboardingVideoPage: View {
             guard abs(shownSize.height) > 0 else { return }
             videoRatio = abs(shownSize.width / shownSize.height)   // abs: the rotation can give negative sides
         } catch {
-            Logger.onboarding.error("Reading the size of tutorial.mp4 failed: \(error.localizedDescription)")
+            Logger.onboarding.error("Reading the size of tutorial.mp4 failed: \(error.localizedDescription, privacy: .public)")
         }
     }
 }

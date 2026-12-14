@@ -14,8 +14,10 @@ struct CityStampView: View {
             .font(isSmall ? .gdCaption : .gdHeadline)
             .foregroundStyle(entry.isFound ? Color.surfaceBoard : Color.textSecondary)
             .lineLimit(1)
-            .minimumScaleFactor(0.5)   // with a large text size the code shrinks to stay inside the ring
-            .padding(.horizontal, 10)
+            // With a large text size the code shrinks to stay inside the ring,
+            // but never below 11 pt at the standard size (lecture W4): 12 × 0.92 and 17 × 0.65.
+            .minimumScaleFactor(isSmall ? 0.92 : 0.65)
+            .padding(.horizontal, isSmall ? 6 : 10)
             .frame(width: diameter, height: diameter)
             // A corner radius of half the size turns the chunky rounded rectangle into a circle.
             .chunkyBackground(fill: entry.isFound ? .surfaceCard : .surfaceLip, lip: .outline,

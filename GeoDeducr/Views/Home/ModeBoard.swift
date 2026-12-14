@@ -1,10 +1,3 @@
-//
-//  ModeBoard.swift
-//  GeoDeducr
-//
-//  Created by stud on 17/11/2026.
-//
-
 import Foundation
 import SwiftUI
 
@@ -12,6 +5,8 @@ import SwiftUI
 struct ModeBoard: View {
     /// The mode the player tapped. HomeView owns it (@State); the board only changes it (@Binding).
     @Binding var selectedMode: GameMode?
+
+    @State private var viewModel = HomeViewModel()
 
     // The last finished Daily Challenge, saved by ProgressService.
     @AppStorage(StorageKey.dailyDay) private var dailyDay = 0
@@ -45,8 +40,8 @@ struct ModeBoard: View {
     /// Today's finished Daily Challenge only shows its result, so it is the card without a button.
     @ViewBuilder
     private func card(for mode: GameMode, now: Date) -> some View {
-        if mode == .daily && dailyDay == DailyChallenge.dayNumber(for: now) {
-            ModeCard(title: "Today: \(dailyScore.formatted()) pts", subtitle: nextChallengeText(now: now),
+        if mode == .daily && viewModel.isDailyPlayed(lastDailyDay: dailyDay, now: now) {
+            ModeCard(title: "Today: \(dailyScore.formatted()) pts", subtitle: viewModel.nextChallengeText(now: now),
                      icon: "trophy.fill", fill: mode.fill, lip: mode.lip, textColor: mode.textColor)
         } else {
             Button {
@@ -57,12 +52,6 @@ struct ModeBoard: View {
             }
             .buttonStyle(.plain)   // keep our own look instead of the default blue button style
         }
-    }
-
-    /// Design, "Mode=Daily Played": the card shows today's score and the time to the next challenge.
-    private func nextChallengeText(now: Date) -> String {
-        let time = DailyChallenge.timeUntilNext(from: now)
-        return "Next challenge in \(time.formatted(.units(allowed: [.hours, .minutes], width: .narrow)))"   // 6h 12m
     }
 
     /// Four nails, one in each corner of the board.
