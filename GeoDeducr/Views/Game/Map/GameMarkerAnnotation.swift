@@ -19,7 +19,9 @@ nonisolated final class GameMarkerAnnotation: MKPointAnnotation {
     }
 
     /// Our design-system colours, converted from SwiftUI's Color to UIKit's UIColor.
-    var tint: UIColor {
+    /// @MainActor: the colours Xcode generates from the asset catalog belong to the main actor
+    /// (the app's default isolation); the map's Coordinator reads this on the main actor anyway.
+    @MainActor var tint: UIColor {
         kind == .guess ? UIColor(Color.feedbackDanger) : UIColor(Color.feedbackSuccess)
     }
 
