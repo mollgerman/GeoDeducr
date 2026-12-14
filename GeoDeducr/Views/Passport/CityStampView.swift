@@ -15,7 +15,7 @@ struct CityStampView: View {
             .foregroundStyle(entry.isFound ? Color.surfaceBoard : Color.textSecondary)
             .lineLimit(1)
             // With a large text size the code shrinks to stay inside the ring,
-            // but never below 11 pt at the standard size (lecture W4): 12 × 0.92 and 17 × 0.65.
+            // but never below 11 pt at the standard size (lecture W4): 12 Ã— 0.92 and 17 Ã— 0.65.
             .minimumScaleFactor(isSmall ? 0.92 : 0.65)
             .padding(.horizontal, isSmall ? 6 : 10)
             .frame(width: diameter, height: diameter)
