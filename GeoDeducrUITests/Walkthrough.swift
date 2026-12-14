@@ -1,6 +1,6 @@
 import XCTest
 
-final class Walkthrough: XCTestCase {
+@MainActor final class Walkthrough: XCTestCase {
     let app = XCUIApplication()
     var n = 0
 
@@ -75,7 +75,7 @@ final class Walkthrough: XCTestCase {
 }
 
 /// Runs after Walkthrough (classes run in name order): the main screens at the largest text size.
-final class ZLargestText: XCTestCase {
+@MainActor final class ZLargestText: XCTestCase {
     let app = XCUIApplication()
     var n = 0
 
