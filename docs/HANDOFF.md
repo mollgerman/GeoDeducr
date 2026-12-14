@@ -3,8 +3,8 @@
 **Read this section first. Everything from "0. Update, 30 Nov" on is history** and describes older states of the code.
 
 ## Current state (7 Dec 2026)
-- Branch `feature/hundred-cities` holds the newest work; `main` is at `cfb7731` (30 Nov) until it is merged.
-- **Verified with Xcode 27.1 on GitHub's macOS runner** (temporary branch `build-check`, not for `main`): the app builds without errors or compiler warnings, 10 Swift Testing tests pass, and a scripted run plays the app on iPhone 13 mini, 17 and 18 Pro Max and takes screenshots. A real iPhone has not been tried yet.
+- `main` holds everything (`feature/hundred-cities` and `feature/clue-scroll-hint` were merged on 7 Dec).
+- **Verified with Xcode 27.1 on GitHub's macOS runner** (temporary branch `build-check`, not for `main`): the app builds without errors or compiler warnings, 11 Swift Testing tests pass (one starts all 15 hello clips), and a scripted run plays the app on iPhone 13 mini, 17 and 18 Pro Max and takes screenshots. A real iPhone has not been tried yet.
 - **Done:** Class 3 and Class 4 (saving, Passport by continent, Settings, Acknowledgements), app icon, MIT licence, hello clips for 15 cities, Daily Challenge (same 5 random cities for everyone, once a day; `Models/DailyChallenge.swift`, GameplayKit's seeded random source).
 - **100 cities** with checked clues, one licensed photo each and their credits (30 Europe, 25 Asia, 14 North America, 13 Africa, 11 South America, 7 Oceania). Only the first 15 have a hello clip.
 
@@ -14,6 +14,7 @@
 - The Apple Maps logo and "Legal" link were behind the drawer (HIG, Maps): placed with `layoutMargins`.
 - The status bar was unreadable on the satellite photos (HIG, Status bars): a material strip behind it.
 - Home did not fit on the 13 mini: `ViewThatFits` drops the tagline there.
+- Found by the student: the open drawer gave no sign that it scrolls → `ScrollHint` (HIG, Scroll views) and `defaultScrollAnchor(.bottom)`; the tutorial video had black bars → its frame takes the proportions from the file (HIG, Playing video).
 
 ## Decisions by the student
 0.4 points per km beyond 25 km; every revealed clue costs 1,000 (also automatic ones); pause card restarts the whole game; no second quit confirmation; 100 cities; Wikimedia Commons downloads approved; MIT; no attribution lines in commits.
@@ -22,7 +23,7 @@
 Stamp within 100 km; City detail is pushed, not a sheet; the Daily Challenge has no "Restart" or "Play again" (the answers would be known), but quitting it halfway still allows another try; no music toggle.
 
 ## Left for Module 2
-1. **The student:** `tutorial.mp4`; three sound effects (`pin_drop`, `clue_reveal`, `round_result` as `.m4a`; check whether Epidemic Sound's licence allows use inside an app); listen to the 15 hello clips; Team + real bundle identifier + a run on an iPhone with iOS 27.
+1. **The student:** push `tutorial.mp4` (recorded on 7 Dec, so far only on the Mac; then check format, size, metadata and add it to CREDITS.md and `Credit+All.swift`); three sound effects (`pin_drop`, `clue_reveal`, `round_result` as `.m4a`; check whether Epidemic Sound's licence allows use inside an app); listen to the 15 hello clips; Team + real bundle identifier + a run on an iPhone with iOS 27.
 2. **Module 2 PDF** (project structure), including the changes since the Module 1 design: no Share, no world map on the summary, no music, clue cards without audio or pictures, satellite map with a 5 km zoom limit, restart game instead of round.
 3. **Teaching and mock defence** for everything in LEARNING_LOG's "not yet taught" list.
 
