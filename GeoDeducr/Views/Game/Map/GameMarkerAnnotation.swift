@@ -2,7 +2,8 @@ import SwiftUI
 import MapKit
 
 /// The player's pin (red) or the real city (green star), shown as a marker balloon.
-final class GameMarkerAnnotation: MKPointAnnotation {
+/// nonisolated: for the same reason as CountryLabelAnnotation (Swift 6 language mode).
+nonisolated final class GameMarkerAnnotation: MKPointAnnotation {
     enum Kind {
         case guess
         case city
